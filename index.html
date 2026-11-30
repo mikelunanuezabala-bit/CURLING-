@@ -87,6 +87,7 @@ td input{padding:8px;text-align:center}
   </div>
   <div class="lbl">Hoja del Excel</div>
   <select id="smode"><option value="4">4 jugadores</option><option value="2">2 jugadores</option></select>
+  <div class="row"><div><div class="lbl">Técnico/a (opcional)</div><input id="stec" placeholder="Nombre"></div><div><div class="lbl">Estadísticas (opcional)</div><input id="sest" placeholder="Quién las toma"></div></div>
   <div class="lbl">Hammer en el end 1</div>
   <select id="sham"><option value="">Aún no se sabe</option><option value="0">Equipo 1</option><option value="1">Equipo 2</option></select>
   <button class="big" id="go">Empezar</button>
@@ -116,6 +117,13 @@ td input{padding:8px;text-align:center}
   </details>
  </div>
 
+ <div class="card hide" id="setcard" style="border:2px solid #f0a020">
+  <div class="lbl" id="settit" style="font-weight:600;color:var(--tx)"></div>
+  <div class="lbl">Hammer en este end</div><div class="chips" id="c-sham"></div>
+  <div class="lbl">Tipo de end</div><div class="chips" id="c-spp"></div>
+  <div id="sidew"><div class="lbl">Lado del power play (visto desde quien lanza)</div><div class="chips" id="c-sside"></div></div>
+  <div class="msg" id="setmsg"></div>
+ </div>
  <div class="card res hide" id="rescard">
   <div class="lbl" id="restit" style="font-weight:600;color:var(--tx)"></div>
   <div class="lbl">¿Quién puntúa?</div><div class="chips" id="c-rwho"></div>
@@ -172,6 +180,7 @@ td input{padding:8px;text-align:center}
   <div class="lbl">Tipo (Práctica, Partido…)</div><input id="tipo">
   <div class="lbl">Dibujar la piedra en cada tiro</div><select id="drawafter"><option value="1">Sí</option><option value="0">No</option></select>
   <div class="row"><div><div class="lbl">Fecha</div><input id="fecha" placeholder="dd/mm/aaaa"></div><div><div class="lbl">Lugar/Pista</div><input id="lugar"></div></div>
+  <div class="row"><div><div class="lbl">Técnico/a</div><input id="tecnico"></div><div><div class="lbl">Estadísticas</div><input id="estad"></div></div>
  </div>
  <div class="card"><div class="lbl">Efectividad por jugador/a</div><div id="stats"></div></div>
  <button class="big" id="xl">Descargar Excel</button>
@@ -195,12 +204,12 @@ var COLK=Object.keys(COLS);
 var KEY="statsCurling2";
 // Geometría de la hoja (pies): tee en 0, backline en -6, zona de piedras fuera de juego hasta -13, hog en 21
 var YB=-6,YOUT=-6.6,YMIN=-13,YHOG=21,YMAX=22.5;
-function fresh(){return{v:3,mode:"4",teams:["",""],players:[{},{}],reserves:["",""],subs:[],colors:["rojo","amarillo"],info:{partido:"",tipo:"Practica",fecha:"",lugar:""},hammer:{},ends:{},boards:{},view:"full",bsel:-1,draw:1,shots:[],sel:{end:"1",team:0,stone:"1",player:"Lead",cat:"",type:"",score:"",rot:"",nj:"",nb:"",ns:"",tp:""}}}
+function fresh(){return{v:3,mode:"4",teams:["",""],players:[{},{}],reserves:["",""],subs:[],colors:["rojo","amarillo"],info:{partido:"",tipo:"Practica",fecha:"",lugar:"",tecnico:"",estad:""},endset:{},hammer:{},ends:{},boards:{},view:"full",bsel:-1,draw:1,shots:[],sel:{end:"1",team:0,stone:"1",player:"Lead",cat:"",type:"",score:"",rot:"",nj:"",nb:"",ns:"",tp:""}}}
 var S=fresh();
 try{var raw=localStorage.getItem(KEY);if(raw){S=Object.assign(fresh(),JSON.parse(raw))}}catch(e){}
 if(!S.colors||S.colors.length!==2)S.colors=["rojo","amarillo"];
 if(typeof S.bsel!=="number")S.bsel=-1;
-if(!S.players||S.players.length!==2)S.players=[{},{}];if(!S.subs)S.subs=[];if(!S.reserves)S.reserves=["",""];
+if(!S.players||S.players.length!==2)S.players=[{},{}];if(!S.subs)S.subs=[];if(!S.endset)S.endset={};if(!S.reserves)S.reserves=["",""];
 if(S.view!=="full"&&S.view!=="casa")S.view="full";
 S.v=3;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -279,7 +288,7 @@ function draw(){
   d.innerHTML="<div><b>End "+x.end+"</b> · "+dot(x.t)+esc(tn(x.t))+" · "+esc(x.name?x.player+" ("+x.name+")":x.player)+" · P"+x.stone+"<small>"+esc(x.type)+" → "+x.score+(x.rot?" · "+(x.rot.indexOf("IN")===0?"IN":"OUT"):"")+"</small></div>";
   var b=document.createElement("button");b.textContent="✕";b.onclick=function(){removeShot(i)};
   d.appendChild(b);l.appendChild(d)});
- drawResult();drawBoard();drawStats();drawLineup();
+ drawResult();drawSetup();drawBoard();drawStats();drawLineup();
  $("h0").textContent=tn(0);$("h1").textContent=tn(1);$("l0").textContent=tn(0);$("l1").textContent=tn(1);
  $("boardcard").className=S.draw===0?"card hide":"card";
 }
@@ -320,9 +329,17 @@ function drawEnds(){
   var h=document.createElement("td"),b=document.createElement("button");b.dataset.e=e;b.className="hbtn";
   b.onclick=function(){var c=S.hammer[e];if(c===0)S.hammer[e]=1;else if(c===1)delete S.hammer[e];else S.hammer[e]=0;save();updHam()};
   h.appendChild(b);tr.appendChild(h);
-  ["a","b"].forEach(function(k){var td=document.createElement("td"),i=document.createElement("input");
+  var ins={};
+  ["a","b"].forEach(function(k){var td=document.createElement("td"),i=document.createElement("input");ins[k]=i;
    i.setAttribute("inputmode","numeric");i.value=r[k]||"";
-   i.oninput=function(){S.ends[e]=S.ends[e]||{};S.ends[e][k]=i.value;save();tot();updHam()};
+   i.oninput=function(){
+    // Solo resultados X-0 o 0-0: al poner puntos en un equipo, el otro pasa a 0
+    var v=i.value.replace(/[^0-9]/g,"").slice(0,1),o=k==="a"?"b":"a";i.value=v;
+    S.ends[e]=S.ends[e]||{};S.ends[e][k]=v;
+    if(v!==""&&+v>0){S.ends[e][o]="0";ins[o].value="0"}
+    else if(v==="0"&&(S.ends[e][o]===undefined||S.ends[e][o]==="")){S.ends[e][o]="0";ins[o].value="0"}
+    else if(v===""&&S.ends[e][o]==="0"){S.ends[e][o]="";ins[o].value=""}
+    save();tot();updHam()};
    td.appendChild(i);tr.appendChild(td)});
   tb.appendChild(tr)});
  tot();updHam()
@@ -362,10 +379,10 @@ $("o-type").onchange=function(){S.sel.type=this.value;save()};
  var o={rot:ROT,nj:NJ,nb:NB,ns:NS,tp:TP}[k],el=$("o-"+k);
  el.innerHTML='<option value="">—</option>'+o.map(function(v){return'<option value="'+esc(v)+'">'+esc(v)+"</option>"}).join("");
  el.onchange=function(){S.sel[k]=this.value;save()}});
-function loadInfo(){$("drawafter").value=S.draw===0?"0":"1";$("mode").value=S.mode;$("t0").value=S.teams[0];$("t1").value=S.teams[1];$("partidoN").value=S.info.partido;$("tipo").value=S.info.tipo;$("fecha").value=S.info.fecha;$("lugar").value=S.info.lugar}
+function loadInfo(){$("drawafter").value=S.draw===0?"0":"1";$("mode").value=S.mode;$("t0").value=S.teams[0];$("t1").value=S.teams[1];$("partidoN").value=S.info.partido;$("tipo").value=S.info.tipo;$("fecha").value=S.info.fecha;$("lugar").value=S.info.lugar;$("tecnico").value=S.info.tecnico||"";$("estad").value=S.info.estad||""}
 $("drawafter").onchange=function(){S.draw=+this.value;save();draw()};
 $("mode").onchange=function(){S.mode=this.value;advanceFrom(S.sel.end);save();draw()};
-[["partidoN","partido"],["tipo","tipo"],["fecha","fecha"],["lugar","lugar"]].forEach(function(p){$(p[0]).oninput=function(){S.info[p[1]]=this.value;save()}});
+[["partidoN","partido"],["tipo","tipo"],["fecha","fecha"],["lugar","lugar"],["tecnico","tecnico"],["estad","estad"]].forEach(function(p){$(p[0]).oninput=function(){S.info[p[1]]=this.value;save()}});
 [0,1].forEach(function(i){$("t"+i).oninput=function(){S.teams[i]=this.value.trim();save();draw()}});
 
 /* ---------- Pantalla de inicio ---------- */
@@ -375,10 +392,10 @@ function startColors(){[0,1].forEach(function(t){var el=$("sc"+t);el.innerHTML="
   b.onclick=function(){if(SC[1-t]===k)SC[1-t]=SC[t];SC[t]=k;startColors()};el.appendChild(b)})})}
 function startPlayers(){var md=$("smode").value,rl=md==="2"?["Lead","Second"]:ROLES4;
  [0,1].forEach(function(t){var el=$("sp"+t),old={};el.querySelectorAll("input").forEach(function(i){old[i.dataset.r]=i.value});el.innerHTML="";
-  rl.concat(["Reserva"]).forEach(function(r){var sp=document.createElement("span");sp.textContent=r;var i=document.createElement("input");i.dataset.r=r;i.placeholder=r==="Reserva"?"Opcional":"Nombre";i.value=old[r]||"";el.appendChild(sp);el.appendChild(i)})})}
+  (md==="2"?rl:rl.concat(["Reserva"])).forEach(function(r){var sp=document.createElement("span");sp.textContent=r;var i=document.createElement("input");i.dataset.r=r;i.placeholder=r==="Reserva"?"Opcional":"Nombre";i.value=old[r]||"";el.appendChild(sp);el.appendChild(i)})})}
 $("smode").onchange=startPlayers;
 function showStart(){
- $("s0").value="";$("s1").value="";$("smode").value=S.mode;$("sp0").innerHTML="";$("sp1").innerHTML="";startPlayers();$("sham").value="";$("smsg").textContent="";SC=["rojo","amarillo"];startColors();
+ $("s0").value="";$("s1").value="";$("smode").value=S.mode;$("sp0").innerHTML="";$("sp1").innerHTML="";startPlayers();$("sham").value="";$("stec").value="";$("sest").value="";$("smsg").textContent="";SC=["rojo","amarillo"];startColors();
  var has=S.shots.length>0||Object.keys(S.ends).length>0;
  var c=$("cont");c.className=has?"big sec":"big sec hide";c.textContent="Continuar el partido anterior ("+tn(0)+" - "+tn(1)+")";
  $("start").className=""
@@ -386,7 +403,7 @@ function showStart(){
 $("go").onclick=function(){
  var a=$("s0").value.trim(),b=$("s1").value.trim();
  if(!a||!b){$("smsg").textContent="Escribe el nombre de los dos equipos.";return}
- S=fresh();S.mode=$("smode").value;S.teams=[a,b];S.colors=SC.slice();
+ S=fresh();S.mode=$("smode").value;S.teams=[a,b];S.colors=SC.slice();S.info.tecnico=$("stec").value.trim();S.info.estad=$("sest").value.trim();
  [0,1].forEach(function(t){$("sp"+t).querySelectorAll("input").forEach(function(i){var v=i.value.trim();if(i.dataset.r==="Reserva")S.reserves[t]=v;else if(v)S.players[t][i.dataset.r]=v})});
  var h=$("sham").value;if(h!=="")S.hammer["1"]=+h;
  setSel("1",firstTeam("1"),1);save();loadInfo();draw();drawEnds();$("start").className="hide";showTab("tiros")
@@ -427,7 +444,6 @@ function drawBoard(){
  chips("c-bview",[["full","Hoja"],["casa","Casa"]],S.view,function(v){S.view=v;save();drawBoard()});
  var has=S.bsel>=0;$("bdel").disabled=!has;$("bout").disabled=!has;
  $("bclr").disabled=!L.length;
- $("hstat").className=S.mode==="2"?"big sec":"big sec hide";
 }
 (function(){
  var bd=$("board"),drag=-1,moved=false;
@@ -471,6 +487,7 @@ function drawLineup(){
  S.subs.forEach(function(c,i){var d=document.createElement("div");d.className="sub";
   d.innerHTML="End "+c.end+" · "+dot(c.t)+esc(tn(c.t))+" · "+c.role+": entra <b>"+esc(c.inn)+"</b> por "+esc(c.out||"—")+' <button style="border:0;background:none;color:var(--bad)">✕</button>';
   d.querySelector("button").onclick=function(){S.subs.splice(i,1);save();drawLineup()};sl.appendChild(d)});
+ $("subbtn").className=S.mode==="2"?"hide":"big sec";
  if($("subform").className!=="hide")drawSubForm();
 }
 function drawSubForm(){
@@ -480,12 +497,45 @@ function drawSubForm(){
  $("sout").innerHTML="Sale: <b>"+esc(pn(SF.t,SF.r)||"(sin nombre)")+"</b> · desde el tiro siguiente (End "+S.sel.end+")";
  $("sres").innerHTML=S.reserves[SF.t]?'<option value="'+esc(S.reserves[SF.t])+'">':"";
 }
+$("subbtn").className=S.mode==="2"?"hide":"big sec";
 $("subbtn").onclick=function(){SF.t=S.sel.team;SF.r=S.sel.player;$("sin").value="";$("subform").className="";drawSubForm()};
 $("scancel").onclick=function(){$("subform").className="hide"};
 $("sok").onclick=function(){var v=$("sin").value.trim();if(!v){$("sout").textContent="Escribe el nombre de quien entra.";return}
  var out=pn(SF.t,SF.r);S.subs.push({t:SF.t,role:SF.r,out:out,inn:v,end:S.sel.end,at:S.shots.length});
  S.players[SF.t][SF.r]=v;if(S.reserves[SF.t]===v)S.reserves[SF.t]=out;
  $("subform").className="hide";save();draw()};
+
+/* ---------- Dobles mixto: piedras colocadas (normal / power play) ---------- */
+// Normal: piedra del hammer con su borde trasero en el borde trasero del 4 pies; guardia central a medio camino entre la hog y la casa.
+// Power play: piedra del hammer con el borde trasero en la T-line, partida entre el 8 y el 12 pies; guardia en la línea piedra-hack, misma distancia.
+var SR=0.48,GY=(YHOG+6)/2,HACK=126;
+function placeSet(e){
+ var h=hammerOf(e),cfg=S.endset[e]||{pp:0};if(h!==0&&h!==1)return false;
+ var L=(S.boards[e]||[]).filter(function(x){return x.n!==0}),hs,gs;
+ if(cfg.pp){var sd=cfg.side==="R"?1:-1;hs={x:4*sd,y:SR};gs={x:Math.round(4*sd*(HACK-GY)/(HACK-SR)*100)/100,y:GY}}
+ else{hs={x:0,y:-2+SR};gs={x:0,y:GY}}
+ L.unshift({t:h,n:0,x:hs.x,y:hs.y},{t:1-h,n:0,x:gs.x,y:gs.y});S.boards[e]=L;S.bsel=-1;return true
+}
+function ppUsed(t,except){var r=null;Object.keys(S.endset).forEach(function(e){var c=S.endset[e];if(e!==except&&c&&c.pp&&hammerOf(e)===t)r=e});return r}
+function drawSetup(){
+ var c=$("setcard");if(S.mode!=="2"){c.className="card hide";return}
+ var e=S.sel.end,h=hammerOf(e),cfg=S.endset[e];
+ c.className="card";$("settit").textContent="Preparación del End "+e+" (dobles mixto)";
+ // Coloca automáticamente la posición normal al empezar un end nuevo
+ if(!cfg&&(h===0||h===1)&&!endHasShots(e)){S.endset[e]={pp:0};placeSet(e);save();cfg=S.endset[e]}
+ cfg=cfg||{pp:0};
+ chips("c-sham",[[0,dot(0)+esc(tn(0))],[1,dot(1)+esc(tn(1))]],h,function(v){S.hammer[e]=v;S.endset[e]=S.endset[e]||{pp:0};placeSet(e);
+  if(!endHasShots(e))setSel(e,firstTeam(e),1);save();draw()});
+ chips("c-spp",[[0,"Normal"],[1,"Power play"]],S.endset[e]?cfg.pp:null,function(v){
+  S.endset[e]={pp:v,side:v?(cfg.side||"L"):undefined};if(!placeSet(e)){$("setmsg").textContent="Marca primero quién tiene el hammer.";return}save();draw()});
+ $("sidew").className=cfg.pp?"":"hide";
+ chips("c-sside",[["L","⬅ Izquierda"],["R","Derecha ➡"]],cfg.side,function(v){S.endset[e].side=v;placeSet(e);save();draw()});
+ var msg="";
+ if(h!==0&&h!==1)msg="Marca quién tiene el hammer para colocar las piedras.";
+ else if(cfg.pp){var u=ppUsed(h,e);msg="Power play de "+tn(h)+(u?" · ¡Ojo! ya lo usó en el End "+u+" (solo hay uno por partido)":"")}
+ else msg="Piedras colocadas: "+tn(h)+" en el 4 pies, "+tn(1-h)+" de guardia central. Empieza "+tn(1-h)+".";
+ $("setmsg").textContent=msg;
+}
 /*XLSX-START*/
 var CT=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 function crc(b){var c=0xFFFFFFFF;for(var i=0;i<b.length;i++)c=CT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
@@ -509,14 +559,14 @@ function zip(files){
 }
 function ex(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function buildXlsx(S){
- var rows={},L="ABCDEFGHIJKLMNOPQR";
+ var rows={},L="ABCDEFGHIJKLMNOPQRS";
  function put(r,c,v,st){if(v===""||v==null)return;(rows[r]=rows[r]||{})[c]={v:v,s:st||0}}
  function num(v){return isNaN(parseFloat(v))?v:+v}
  function tn(i){return S.teams[i]||("Equipo "+(i+1))}
  put(1,0,"HOJA DE PARTIDO: "+S.info.partido,1);
- put(3,2,S.info.tipo);put(3,5,"Fecha",1);put(3,6,S.info.fecha);put(3,7,"Lugar/Pista:",1);put(3,8,S.info.lugar);
+ put(3,2,S.info.tipo);put(3,5,"Fecha",1);put(3,6,S.info.fecha);put(3,7,"Lugar/Pista:",1);put(3,8,S.info.lugar);put(4,5,"Técnico/a:",1);put(4,6,S.info.tecnico);put(4,7,"Estadísticas:",1);put(4,8,S.info.estad);
  ["Entrada (End)","Equipo","Jugador / A","Piedra N°","Rotación","Categoría tiro","Típo de tiro","Puntuación (0-4)","% Efectividad","Notas / Observaciones lanzador/a","Notas / Observaciones Barredores/as","Notas / Observaciones Skip","Turning Point"].forEach(function(h,i){put(6,i,h,1)});
- put(6,13,"Nombre jugador/a",1);put(6,14,"Resultado",1);put(6,15,"Hammer",1);put(6,16,tn(0),1);put(6,17,tn(1),1);
+ put(6,13,"Nombre jugador/a",1);put(6,14,"Resultado",1);put(6,15,"Hammer",1);put(6,16,tn(0),1);put(6,17,tn(1),1);if(S.mode==="2")put(6,18,"Tipo de end",1);
  S.shots.forEach(function(s,i){var r=7+i;
   put(r,0,num(s.end));put(r,1,tn(s.t));put(r,2,s.player);put(r,3,+s.stone);put(r,4,s.rot);put(r,5,s.cat);put(r,6,s.type);
   put(r,7,num(s.score));put(r,8,{f:'IF(ISNUMBER(H'+r+'),H'+r+'/4,"")'},2);
@@ -528,9 +578,9 @@ function buildXlsx(S){
   put(r,14,e==="Extra"?"Extra":"End"+e);
   if(h===0||h===1)put(r,15,tn(h));
   if(d.a!==""&&d.a!=null)put(r,16,num(d.a));
-  if(d.b!==""&&d.b!=null)put(r,17,num(d.b))});
+  if(d.b!==""&&d.b!=null)put(r,17,num(d.b));var es=S.endset&&S.endset[e];if(S.mode==="2"&&es)put(r,18,es.pp?"Power play "+(es.side==="R"?"derecha":"izquierda"):"Normal")});
  if(S.subs&&S.subs.length){put(20,14,"Cambios de jugador/a",1);S.subs.forEach(function(c,i){put(21+i,14,"End "+c.end+" · "+tn(c.t)+" · "+c.role+": entra "+c.inn+" por "+(c.out||"-"))})}
- var x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="2" width="14" customWidth="1"/><col min="3" max="4" width="11" customWidth="1"/><col min="5" max="5" width="22" customWidth="1"/><col min="6" max="6" width="30" customWidth="1"/><col min="7" max="7" width="22" customWidth="1"/><col min="8" max="9" width="14" customWidth="1"/><col min="10" max="12" width="30" customWidth="1"/><col min="13" max="13" width="26" customWidth="1"/><col min="14" max="14" width="20" customWidth="1"/><col min="15" max="18" width="14" customWidth="1"/></cols><sheetData>';
+ var x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="2" width="14" customWidth="1"/><col min="3" max="4" width="11" customWidth="1"/><col min="5" max="5" width="22" customWidth="1"/><col min="6" max="6" width="30" customWidth="1"/><col min="7" max="7" width="22" customWidth="1"/><col min="8" max="9" width="14" customWidth="1"/><col min="10" max="12" width="30" customWidth="1"/><col min="13" max="13" width="26" customWidth="1"/><col min="14" max="14" width="20" customWidth="1"/><col min="15" max="18" width="14" customWidth="1"/><col min="19" max="19" width="22" customWidth="1"/></cols><sheetData>';
  Object.keys(rows).map(Number).sort(function(a,b){return a-b}).forEach(function(r){
   x+='<row r="'+r+'">';
   Object.keys(rows[r]).map(Number).sort(function(a,b){return a-b}).forEach(function(c){
@@ -598,17 +648,17 @@ function buildPdf(S){
  ENDSP.forEach(function(e){var d=S.ends[e]||{};ta+=parseInt(d.a)||0;tb+=parseInt(d.b)||0});
  np();
  P.txt(40,y,"HOJA DE PARTIDO"+(S.info.partido?": "+S.info.partido:""),16,1);y-=22;
- [S.info.tipo,S.info.fecha?"Fecha: "+S.info.fecha:"",S.info.lugar?"Lugar/Pista: "+S.info.lugar:"","Hoja: "+(S.mode==="2"?"2 jugadores":"4 jugadores")].forEach(function(t){if(t){P.txt(40,y,t,10);y-=14}});
+ [S.info.tipo,S.info.fecha?"Fecha: "+S.info.fecha:"",S.info.lugar?"Lugar/Pista: "+S.info.lugar:"",S.info.tecnico?"Técnico/a: "+S.info.tecnico:"",S.info.estad?"Estadísticas: "+S.info.estad:"","Hoja: "+(S.mode==="2"?"2 jugadores":"4 jugadores")].forEach(function(t){if(t){P.txt(40,y,t,10);y-=14}});
  y-=6;P.fill(C(0)[1]);P.stk("#222222");P.lw(0.6);P.circ(46,y+4,5,"B");var pre=tn(0)+"   "+ta+" - "+tb+"   ";P.txt(56,y,pre,14,1);
  var wx=56+pre.length*14*0.55+2;P.fill(C(1)[1]);P.stk("#222222");P.circ(wx,y+4,5,"B");P.txt(wx+10,y,tn(1),14,1);y-=26;
  [0,1].forEach(function(t){var rl=S.mode==="2"?["Lead","Second"]:["Lead","Second","Third","Fourth"],ps=rl.map(function(r){var n=S.players&&S.players[t]&&S.players[t][r];return n?r+": "+n:""}).filter(Boolean);
   if(ps.length){P.fill(C(t)[1]);P.stk("#222222");P.lw(0.4);P.circ(44,y+3,3,"B");P.txt(52,y,cut(tn(t)+" - "+ps.join(" · "),100),8.5);y-=12}});
  if(S.subs&&S.subs.length){y-=2;P.txt(40,y,"Cambios:",8.5,1);y-=11;S.subs.forEach(function(c){P.txt(50,y,cut("End "+c.end+" · "+tn(c.t)+" · "+c.role+": entra "+c.inn+" por "+(c.out||"-"),100),8.5);y-=11})}
  y-=8;P.txt(40,y,"Resultado por end",11,1);y-=16;
- [[40,"End"],[100,"Hammer"],[240,tn(0)],[390,tn(1)]].forEach(function(c){P.txt(c[0],y,cut(c[1],22),9,1)});y-=4;
+ [[40,"End"],[100,"Hammer"],[240,tn(0)],[340,tn(1)]].concat(S.mode==="2"?[[440,"Tipo de end"]]:[]).forEach(function(c){P.txt(c[0],y,cut(c[1],22),9,1)});y-=4;
  P.stk("#999999");P.lw(0.5);P.line(40,y,540,y);y-=12;
  ENDSP.forEach(function(e){var d=S.ends[e]||{},h=hammerOf(e),has=(h===0||h===1)&&(d.a||d.b||S.shots.some(function(x){return x.end===e}))||d.a||d.b;if(!has)return;need(14);
-  P.txt(40,y,e,10);if(h===0||h===1)P.txt(100,y,cut(tn(h),24),10);P.txt(240,y,String(d.a||""),10);P.txt(390,y,String(d.b||""),10);y-=14});
+  P.txt(40,y,e,10);if(h===0||h===1)P.txt(100,y,cut(tn(h),24),10);P.txt(240,y,String(d.a||""),10);P.txt(340,y,String(d.b||""),10);var es=S.endset&&S.endset[e];if(S.mode==="2"&&es)P.txt(440,y,es.pp?"Power play "+(es.side==="R"?"dcha.":"izda."):"Normal",10);y-=14});
  y-=12;need(60);P.txt(40,y,"Efectividad por jugador/a (100% = 4 puntos)",11,1);y-=18;
  var keys=Object.keys(by).sort();
  if(!keys.length){P.txt(40,y,"Aún no hay tiros con puntuación.",10);y-=16}
@@ -634,7 +684,7 @@ function buildPdf(S){
   if((!L||!L.length)&&!sh.length)return;
   np();var d=S.ends[e]||{},h=hammerOf(e);
   P.txt(40,815,"End "+e+" · posición final",16,1);
-  P.txt(40,798,cut(tn(0),20)+" "+(d.a||"-")+"  -  "+(d.b||"-")+" "+cut(tn(1),20)+((h===0||h===1)?"      Hammer: "+cut(tn(h),20):""),10);
+  P.txt(40,798,cut(tn(0),20)+" "+(d.a||"-")+"  -  "+(d.b||"-")+" "+cut(tn(1),20)+((h===0||h===1)?"      Hammer: "+cut(tn(h),20):"")+(S.mode==="2"&&S.endset&&S.endset[e]?"      "+(S.endset[e].pp?"Power play "+(S.endset[e].side==="R"?"derecha":"izquierda"):"End normal"):""),10);
   var w=290,r=sheet((595-w)/2,785,w,L||[],true);
   P.fill(C(0)[1]);P.stk("#222222");P.lw(0.8);P.circ(60,48,6,"B");P.txt(72,45,cut(tn(0),22)+": "+r.inP[0]+" en juego, "+r.out[0]+" fuera",9);
   P.fill(C(1)[1]);P.circ(320,48,6,"B");P.txt(332,45,cut(tn(1),22)+": "+r.inP[1]+" en juego, "+r.out[1]+" fuera",9);
