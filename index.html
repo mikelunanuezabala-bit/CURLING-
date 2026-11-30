@@ -33,6 +33,9 @@ main{padding:12px;max-width:640px;margin:auto}
 .list button.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
 .list button.on small{color:#e6eeff}
 details summary{padding:10px 0;color:var(--ac);font-weight:600;cursor:pointer}
+.xbox{border:2px dashed var(--ac)!important;background:var(--ac2)!important}
+.xbox summary{font-size:16px}
+input[type=date]{min-height:44px}
 .pl{display:grid;grid-template-columns:70px 1fr;gap:6px 8px;align-items:center;margin-top:8px}
 .pl span{font-size:13px;color:var(--mu)}
 .pl input{padding:8px}
@@ -96,9 +99,10 @@ td input{padding:8px;text-align:center}
   </div>
   <div class="lbl">Hoja del Excel</div>
   <select id="smode"><option value="4">4 jugadores</option><option value="2">2 jugadores</option></select>
+  <div class="lbl">Fecha</div><input id="sfecha" type="date">
   <div class="row"><div><div class="lbl">Técnico/a (opcional)</div><input id="stec" placeholder="Nombre"></div><div><div class="lbl">Estadísticas (opcional)</div><input id="sest" placeholder="Quién las toma"></div></div>
-  <details class="card" style="padding:8px 12px"><summary>Draw Shot Challenge (opcional)</summary><div id="sdsc"></div></details>
-  <details class="card" style="padding:8px 12px"><summary>Condiciones del hielo (opcional)</summary><div id="sice"></div></details>
+  <details class="card xbox" style="padding:8px 12px"><summary>🎯 Draw Shot Challenge – DSC (opcional, toca para abrir)</summary><div id="sdsc"></div></details>
+  <details class="card xbox" style="padding:8px 12px"><summary>❄️ Condiciones del hielo (opcional, toca para abrir)</summary><div id="sice"></div></details>
   <div class="lbl">Hammer en el end 1</div>
   <select id="sham"><option value="">Aún no se sabe</option><option value="0">Equipo 1</option><option value="1">Equipo 2</option></select>
   <button class="big" id="go">Empezar</button>
@@ -190,11 +194,11 @@ td input{padding:8px;text-align:center}
   <div class="lbl">Título de la hoja</div><input id="partidoN" placeholder="Ej.: España - Turquía">
   <div class="lbl">Tipo (Práctica, Partido…)</div><input id="tipo">
   <div class="lbl">Dibujar la piedra en cada tiro</div><select id="drawafter"><option value="1">Sí</option><option value="0">No</option></select>
-  <div class="row"><div><div class="lbl">Fecha</div><input id="fecha" placeholder="dd/mm/aaaa"></div><div><div class="lbl">Lugar/Pista</div><input id="lugar"></div></div>
+  <div class="row"><div><div class="lbl">Fecha</div><input id="fecha" type="date"></div><div><div class="lbl">Lugar/Pista</div><input id="lugar"></div></div>
   <div class="row"><div><div class="lbl">Técnico/a</div><input id="tecnico"></div><div><div class="lbl">Estadísticas</div><input id="estad"></div></div>
  </div>
- <details class="card"><summary>Draw Shot Challenge</summary><div id="pdsc"></div></details>
- <details class="card"><summary>Condiciones del hielo</summary><div id="pice"></div></details>
+ <details class="card xbox" open><summary>🎯 Draw Shot Challenge – DSC</summary><div id="pdsc"></div></details>
+ <details class="card xbox" open><summary>❄️ Condiciones del hielo</summary><div id="pice"></div></details>
  <div class="card"><div class="lbl">Efectividad por jugador/a</div><div id="stats"></div></div>
  <button class="big" id="xl">Descargar Excel</button>
  <button class="big" id="pdf">Descargar PDF (datos + hojas)</button>
@@ -393,10 +397,15 @@ $("o-type").onchange=function(){S.sel.type=this.value;save()};
  var o={rot:ROT,nj:NJ,nb:NB,ns:NS,tp:TP}[k],el=$("o-"+k);
  el.innerHTML='<option value="">—</option>'+o.map(function(v){return'<option value="'+esc(v)+'">'+esc(v)+"</option>"}).join("");
  el.onchange=function(){S.sel[k]=this.value;save()}});
-function loadInfo(){extras("pdsc","pice",S,false);$("drawafter").value=S.draw===0?"0":"1";$("mode").value=S.mode;$("t0").value=S.teams[0];$("t1").value=S.teams[1];$("partidoN").value=S.info.partido;$("tipo").value=S.info.tipo;$("fecha").value=S.info.fecha;$("lugar").value=S.info.lugar;$("tecnico").value=S.info.tecnico||"";$("estad").value=S.info.estad||""}
+// Fecha: el calendario trabaja en aaaa-mm-dd; se guarda y exporta como dd/mm/aaaa
+function toISO(d){var m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(d||"");return m?m[3]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[1]).slice(-2):(/^\d{4}-\d{2}-\d{2}$/.test(d||"")?d:"")}
+function fromISO(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");return m?m[3]+"/"+m[2]+"/"+m[1]:""}
+function todayISO(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+$("fecha").onchange=$("fecha").oninput=function(){S.info.fecha=fromISO(this.value);save()};
+function loadInfo(){extras("pdsc","pice",S,false);$("drawafter").value=S.draw===0?"0":"1";$("mode").value=S.mode;$("t0").value=S.teams[0];$("t1").value=S.teams[1];$("partidoN").value=S.info.partido;$("tipo").value=S.info.tipo;$("fecha").value=toISO(S.info.fecha);$("lugar").value=S.info.lugar;$("tecnico").value=S.info.tecnico||"";$("estad").value=S.info.estad||""}
 $("drawafter").onchange=function(){S.draw=+this.value;save();draw()};
 $("mode").onchange=function(){S.mode=this.value;advanceFrom(S.sel.end);save();draw()};
-[["partidoN","partido"],["tipo","tipo"],["fecha","fecha"],["lugar","lugar"],["tecnico","tecnico"],["estad","estad"]].forEach(function(p){$(p[0]).oninput=function(){S.info[p[1]]=this.value;save()}});
+[["partidoN","partido"],["tipo","tipo"],["lugar","lugar"],["tecnico","tecnico"],["estad","estad"]].forEach(function(p){$(p[0]).oninput=function(){S.info[p[1]]=this.value;save()}});
 [0,1].forEach(function(i){$("t"+i).oninput=function(){S.teams[i]=this.value.trim();save();draw()}});
 
 /* ---------- Pantalla de inicio ---------- */
@@ -409,7 +418,7 @@ function startPlayers(){var md=$("smode").value,rl=md==="2"?["Lead","Second"]:RO
   (md==="2"?rl:rl.concat(["Reserva"])).forEach(function(r){var sp=document.createElement("span");sp.textContent=r;var i=document.createElement("input");i.dataset.r=r;i.placeholder=r==="Reserva"?"Opcional":"Nombre";i.value=old[r]||"";el.appendChild(sp);el.appendChild(i)})})}
 $("smode").onchange=startPlayers;
 function showStart(){
- $("s0").value="";$("s1").value="";$("smode").value=S.mode;$("sp0").innerHTML="";$("sp1").innerHTML="";startPlayers();$("sham").value="";ST={dsc:[{cw:"",ccw:""},{cw:"",ccw:""}],ice:{surf:"",air:"",dew:"",hum:""}};extras("sdsc","sice",ST,true);$("stec").value="";$("sest").value="";$("smsg").textContent="";SC=["rojo","amarillo"];startColors();
+ $("s0").value="";$("s1").value="";$("smode").value=S.mode;$("sp0").innerHTML="";$("sp1").innerHTML="";startPlayers();$("sfecha").value=todayISO();$("sham").value="";ST={dsc:[{cw:"",ccw:""},{cw:"",ccw:""}],ice:{surf:"",air:"",dew:"",hum:""}};extras("sdsc","sice",ST,true);$("stec").value="";$("sest").value="";$("smsg").textContent="";SC=["rojo","amarillo"];startColors();
  var has=S.shots.length>0||Object.keys(S.ends).length>0;
  var c=$("cont");c.className=has?"big sec":"big sec hide";c.textContent="Continuar el partido anterior ("+tn(0)+" - "+tn(1)+")";
  $("start").className=""
@@ -417,7 +426,7 @@ function showStart(){
 $("go").onclick=function(){
  var a=$("s0").value.trim(),b=$("s1").value.trim();
  if(!a||!b){$("smsg").textContent="Escribe el nombre de los dos equipos.";return}
- S=fresh();S.mode=$("smode").value;S.teams=[a,b];S.colors=SC.slice();S.info.tecnico=$("stec").value.trim();S.dsc=JSON.parse(JSON.stringify(ST.dsc));S.ice=JSON.parse(JSON.stringify(ST.ice));
+ S=fresh();S.mode=$("smode").value;S.teams=[a,b];S.colors=SC.slice();S.info.tecnico=$("stec").value.trim();S.info.fecha=fromISO($("sfecha").value);S.dsc=JSON.parse(JSON.stringify(ST.dsc));S.ice=JSON.parse(JSON.stringify(ST.ice));
  var hl=lsdHam(S.dsc);S.info.estad=$("sest").value.trim();
  [0,1].forEach(function(t){$("sp"+t).querySelectorAll("input").forEach(function(i){var v=i.value.trim();if(i.dataset.r==="Reserva")S.reserves[t]=v;else if(v)S.players[t][i.dataset.r]=v})});
  var h=$("sham").value;if(h!=="")S.hammer["1"]=+h;else if(hl===0||hl===1)S.hammer["1"]=hl;
