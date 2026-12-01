@@ -444,6 +444,11 @@ function bview(){return S.view==="full"?[YMIN,YMAX]:[YMIN,9]}
 function curBoard(){return S.boards[S.sel.end]=S.boards[S.sel.end]||[]}
 function outSlots(){var r=[];for(var y=YOUT-0.75;y>YMIN+0.4;y-=1.15)for(var x=-6.4;x<=6.45;x+=1.07)r.push([Math.round(x*100)/100,Math.round(y*100)/100]);return r}
 function freeSlot(L,skip){var sl=outSlots();for(var i=0;i<sl.length;i++){var ok=L.every(function(s,j){return j===skip||Math.hypot(s.x-sl[i][0],s.y-sl[i][1])>0.9});if(ok)return sl[i]}return sl[sl.length-1]}
+// Posiciones de referencia: cómo estaban las piedras al terminar el tiro anterior del mismo end
+function basePos(e,upto){var r=null,n=upto==null?S.shots.length:upto;for(var i=n-1;i>=0;i--){var x=S.shots[i];if(x.end===e&&x.pos){r=x.pos;break}}
+ return r||(S.base&&S.base[e])||[]}
+function moves(prev,cur){var out=[];(cur||[]).forEach(function(st){if(!(st.n>=0))return;
+ for(var i=0;i<prev.length;i++){var p=prev[i];if(p.t===st.t&&p.n===st.n){if(Math.hypot(p.x-st.x,p.y-st.y)>0.25)out.push({t:st.t,x0:p.x,y0:p.y,x1:st.x,y1:st.y});break}}});return out}
 function drawBoard(){
  var s=S.sel,v=bview(),y0=v[0],y1=v[1],L=S.boards[s.end]||[],h="";
  if(S.bsel>=L.length)S.bsel=-1;
@@ -454,6 +459,9 @@ function drawBoard(){
  [[6,"#cfe0f5"],[4,"#ffffff"],[2,"#f7c6c6"],[0.5,"#ffffff"]].forEach(function(r){h+='<circle cx="0" cy="0" r="'+r[0]+'" fill="'+r[1]+'" stroke="#7a8fa8" stroke-width="0.08"/>'});
  h+=ln(0,YB,0,y1,"#7a8fa8",0.08)+ln(-7.25,0,7.25,0,"#7a8fa8",0.08)+ln(-7.25,YB,7.25,YB,"#33475f",0.14);
  if(y1>=YHOG)h+=ln(-7.25,YHOG,7.25,YHOG,"#c33",0.14);
+ moves(basePos(s.end),L).forEach(function(mv){var c=col(mv.t);
+  h+='<circle cx="'+mv.x0+'" cy="'+mv.y0+'" r="0.48" fill="'+c[1]+'" fill-opacity="0.18" stroke="'+c[1]+'" stroke-opacity="0.6" stroke-width="0.06" stroke-dasharray="0.15 0.12"/>';
+  h+='<line x1="'+mv.x0+'" y1="'+mv.y0+'" x2="'+mv.x1+'" y2="'+mv.y1+'" stroke="#333" stroke-width="0.09" stroke-dasharray="0.3 0.22" stroke-linecap="round"/>'});
  L.forEach(function(st,i){var c=COLS[S.colors[st.t]]||col(st.t),cur=(st.t===s.team&&st.n===+s.stone);
   h+='<circle cx="'+st.x+'" cy="'+st.y+'" r="0.48" fill="'+c[1]+'" stroke="#222" stroke-width="'+(cur?0.14:0.07)+'"/><circle cx="'+st.x+'" cy="'+st.y+'" r="0.27" fill="'+c[2]+'"/>';
   var lb=st.n>0?String(st.n):(st.n===0?"E":"");
@@ -538,7 +546,7 @@ function placeSet(e){
  var L=(S.boards[e]||[]).filter(function(x){return x.n!==0}),hs,gs;
  if(cfg.pp){var sd=cfg.side==="R"?1:-1;hs={x:4*sd,y:SR};gs={x:Math.round(4*sd*(HACK-GY)/(HACK-SR)*100)/100,y:GY}}
  else{hs={x:0,y:-2+SR};gs={x:0,y:GY}}
- L.unshift({t:h,n:0,x:hs.x,y:hs.y},{t:1-h,n:0,x:gs.x,y:gs.y});S.boards[e]=L;S.bsel=-1;return true
+ L.unshift({t:h,n:0,x:hs.x,y:hs.y},{t:1-h,n:0,x:gs.x,y:gs.y});S.boards[e]=L;S.base=S.base||{};S.base[e]=JSON.parse(JSON.stringify(L.filter(function(x){return x.n===0})));S.bsel=-1;return true
 }
 function ppUsed(t,except){var r=null;Object.keys(S.endset).forEach(function(e){var c=S.endset[e];if(e!==except&&c&&c.pp&&hammerOf(e)===t)r=e});return r}
 function drawSetup(){
@@ -690,7 +698,7 @@ function buildPdf(S){
  };
  function need(h){if(y-h<50)np()}
  // Dibuja la hoja: x0 = izquierda, top = borde superior (en coordenadas PDF), w = ancho
- function sheet(x0,top,w,L,big,hl){
+ function sheet(x0,top,w,L,big,hl,mv){
   var sc=w/14.5,ymin=YMIN,ymax=YMAX,H=(ymax-ymin)*sc;
   function X(wx){return x0+(wx+7.25)*sc}function Y(wy){return top-(wy-ymin)*sc}
   P.lw(big?1:0.5);P.stk("#999999");P.fill("#ffffff");P.rect(x0,top-H,w,H,"B");
@@ -701,6 +709,8 @@ function buildPdf(S){
   P.line(X(0),Y(YB),X(0),Y(ymax));P.line(X(-7.25),Y(0),X(7.25),Y(0));
   P.stk("#33475f");P.lw(big?1:0.5);P.line(X(-7.25),Y(YB),X(7.25),Y(YB));
   P.stk("#cc3333");P.lw(big?1.2:0.6);P.line(X(-7.25),Y(YHOG),X(7.25),Y(YHOG));if(big)P.txt(x0+4,Y(YHOG)-9,"Línea de hog",7);
+  (mv||[]).forEach(function(q){var c=C(q.t);P.stk(c[1]);P.lw(big?0.5:0.3);P.fill("#ffffff");cur.push("[1.2 1] 0 d");P.circ(X(q.x0),Y(q.y0),0.48*sc,"S");
+   P.stk("#333333");P.lw(big?0.9:0.55);cur.push("[2 1.5] 0 d");P.line(X(q.x0),Y(q.y0),X(q.x1),Y(q.y1));cur.push("[] 0 d")});
   var cc=[0,0],oo=[0,0];
   (L||[]).forEach(function(s){if(s.y<YB)oo[s.t]++;else cc[s.t]++;var c=C(s.t),isH=hl&&s.t===hl.t&&s.n===hl.n;
    P.fill(c[1]);P.stk(isH?"#1f6feb":"#222222");P.lw(isH?(big?2:1.2):(big?0.8:0.4));P.circ(X(s.x),Y(s.y),0.48*sc,"B");
@@ -767,7 +777,7 @@ function buildPdf(S){
    P.fill(C(s.t)[1]);P.stk("#222222");P.lw(0.4);P.circ(x+4,top+20,3.5,"B");
    P.txt(x+11,top+17,cut((i+1)+". "+tn(s.t),20),7.5,1);
    P.txt(x,top+7,cut(s.player+" · P"+s.stone+" · "+abbr(s.type)+" → "+s.score+(s.rot?" · "+(s.rot.indexOf("IN")===0?"IN":"OUT"):""),30),7);
-   sheet(x,top,tw,s.pos,false,{t:s.t,n:+s.stone})})
+   sheet(x,top,tw,s.pos,false,{t:s.t,n:+s.stone},moves(basePos(e,S.shots.indexOf(s)),s.pos))})
  });
  var objs=[],n=pages.length;
  objs[1]="<</Type/Catalog/Pages 2 0 R>>";
