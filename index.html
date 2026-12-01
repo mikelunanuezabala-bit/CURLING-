@@ -295,7 +295,8 @@ function draw(){
  var ot=$("o-type"),lst=s.cat==="slow"?SLOWT:s.cat==="fast"?FASTT:[];
  ot.innerHTML='<option value="">'+(s.cat?"— elige tipo —":"Elige antes la categoría")+'</option>'+lst.map(function(t){return'<option value="'+t+'">'+t+"</option>"}).join("");
  ot.disabled=!s.cat;ot.value=lst.indexOf(s.type)>=0?s.type:"";
- chips("c-score",["x","0","1","2","3","4","5"].map(function(v){return[v,v]}),s.score,function(v){s.score=s.score===v?"":v;save();draw()});
+ function pct(v){var n=parseFloat(v);return isNaN(n)?"":Math.round(n/4*100)+"%"}
+ chips("c-score",["x","0","1","2","3","4","5"].map(function(v){return[v,v+"<small>"+(pct(v)||"—")+"</small>"]}),s.score,function(v){s.score=s.score===v?"":v;save();draw()});
  [["rot"],["nj"],["nb"],["ns"],["tp"]].forEach(function(k){$("o-"+k[0]).value=s[k[0]]||""});
  $("now").innerHTML="Ahora: End "+s.end+" · "+dot(s.team)+esc(tn(s.team))+" · Piedra "+s.stone+" · "+esc(pname(s.team,s.player));
  // lista de tiros
@@ -303,7 +304,7 @@ function draw(){
  var l=$("list");l.innerHTML="";
  S.shots.slice().reverse().forEach(function(x,ri){var i=S.shots.length-1-ri;
   var d=document.createElement("div");d.className="shot";
-  d.innerHTML="<div><b>End "+x.end+"</b> · "+dot(x.t)+esc(tn(x.t))+" · "+esc(x.name?x.player+" ("+x.name+")":x.player)+" · P"+x.stone+"<small>"+esc(x.type)+" → "+x.score+(x.rot?" · "+(x.rot.indexOf("IN")===0?"IN":"OUT"):"")+"</small></div>";
+  d.innerHTML="<div><b>End "+x.end+"</b> · "+dot(x.t)+esc(tn(x.t))+" · "+esc(x.name?x.player+" ("+x.name+")":x.player)+" · P"+x.stone+"<small>"+esc(x.type)+" → "+x.score+(pct(x.score)?" ("+pct(x.score)+")":"")+(x.rot?" · "+(x.rot.indexOf("IN")===0?"IN":"OUT"):"")+"</small></div>";
   var b=document.createElement("button");b.textContent="✕";b.onclick=function(){removeShot(i)};
   d.appendChild(b);l.appendChild(d)});
  drawResult();drawSetup();drawBoard();drawStats();drawLineup();
@@ -637,7 +638,7 @@ function buildXlsx(S){
  put(6,13,"Nombre jugador/a",1);put(6,14,"Resultado",1);put(6,15,"Hammer",1);put(6,16,tn(0),1);put(6,17,tn(1),1);if(S.mode==="2")put(6,18,"Tipo de end",1);
  S.shots.forEach(function(s,i){var r=7+i;
   put(r,0,num(s.end));put(r,1,tn(s.t));put(r,2,s.player);put(r,3,+s.stone);put(r,4,s.rot);put(r,5,s.cat);put(r,6,s.type);
-  put(r,7,num(s.score));put(r,8,{f:'IF(ISNUMBER(H'+r+'),H'+r+'/4,"")'},2);
+  put(r,7,num(s.score));var sn=parseFloat(s.score);put(r,8,{f:'IF(ISNUMBER(H'+r+'),H'+r+'/4,"")',c:isNaN(sn)?null:sn/4},2);
   put(r,9,s.nj);put(r,10,s.nb);put(r,11,s.ns);put(r,12,s.tp);put(r,13,s.name)});
  var ORDER=["1","2","3","4","5","6","7","8","Extra","9","10"];
  ORDER.forEach(function(e,i){var r=7+i,d=S.ends[e]||{},h=hammerOf(e);
@@ -660,7 +661,7 @@ function buildXlsx(S){
   x+='<row r="'+r+'">';
   Object.keys(rows[r]).map(Number).sort(function(a,b){return a-b}).forEach(function(c){
    var o=rows[r][c],ref=L[c]+r,st=o.s?' s="'+o.s+'"':'';
-   if(o.v&&o.v.f)x+='<c r="'+ref+'"'+st+'><f>'+ex(o.v.f)+'</f></c>';
+   if(o.v&&o.v.f)x+='<c r="'+ref+'"'+st+(o.v.c==null?' t="str"':'')+'><f>'+ex(o.v.f)+'</f><v>'+(o.v.c==null?'':o.v.c)+'</v></c>';
    else if(typeof o.v==="number")x+='<c r="'+ref+'"'+st+'><v>'+o.v+'</v></c>';
    else x+='<c r="'+ref+'"'+st+' t="inlineStr"><is><t>'+ex(o.v)+'</t></is></c>'});
   x+='</row>'});
