@@ -156,6 +156,27 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
 .u-pending{background:#fff4d6;color:#8a5a00}.u-approved{background:#e6f4ea;color:#1e6b34}.u-rejected,.u-disabled{background:#fde8e8;color:#b42318}
 .hitem .hb .pri{background:var(--ac);color:#fff;border-color:var(--ac)}.hitem .hb .del{color:var(--bad);border-color:var(--bad)}
 .sess{font-size:13px;color:var(--mu);margin-top:12px;text-align:center}.sess a{margin-left:6px}
+#tiros{display:flex;flex-direction:column}.tcol{display:contents}#tiros .c-form{order:6}#tiros .c-list{order:7}#boardcard{order:5}
+.kbh{display:none;font-weight:400;font-size:12px;color:var(--mu)}
+@media (min-width:900px) and (orientation:landscape){
+ main{max-width:1500px;padding:12px 16px}
+ #tiros{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,44%);gap:0 14px;align-items:start}
+ .tcol{display:block}.tr{position:sticky;top:var(--hh,70px)}
+ #board{height:calc(100vh - var(--hh,70px) - 300px);min-height:340px;max-height:none}
+ .c-sel{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:6px 8px}.c-sel .now{grid-column:1/-1}.c-sel .lbl{margin:0}
+ #boardcard .row .big{padding:9px;margin-top:6px}
+ #boardcard .msg{margin:4px 0!important}
+ .chips{gap:5px}.chips button{min-height:38px;padding:4px 10px}
+ .c-form .opt .mhalf{grid-column:auto!important}
+ .lbl{margin-top:8px}.card{padding:10px 12px;margin-bottom:10px}
+ .kbh{display:inline}
+ #partido{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}
+ #partido>.card,#partido>details{margin-bottom:10px}
+ #partido>.big,#partido>.msg,#partido>.sess{margin-top:0}
+ #partido>#notesState,#partido>.sess{grid-column:1/-1}
+ #start>div{max-width:920px!important;display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+ #start>div>*{grid-column:1/-1}#start>div>:nth-child(2){grid-column:1}#start>div>:nth-child(3){grid-column:2}
+}
 .hcur{display:inline-block;font-size:11px;background:#e6f4ea;color:#1e6b34;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
 .row .camb{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .camb.hold{background:var(--bad);border-color:var(--bad)}
@@ -340,6 +361,7 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
 </div></div>
 <main>
 <section id="tiros">
+<div class="tcol tl">
  <div class="card teams">
   <div class="lbl">Equipos de este partido</div>
   <div class="row"><select id="tc0c" class="cty"></select><select id="tc1c" class="cty"></select></div>
@@ -373,7 +395,7 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
   <div id="rptsw"><div class="lbl">Puntos</div><div class="chips" id="c-rpts"></div></div>
  </div>
 
- <div class="card">
+ <div class="card c-sel">
   <div class="now" id="now"></div>
   <div class="lbl">End</div><div class="chips" id="c-end"></div>
   <div class="lbl">Equipo</div><div class="chips" id="c-team"></div>
@@ -381,20 +403,10 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
   <div class="lbl">Jugador/a</div><div class="chips" id="c-player"></div>
  </div>
 
- <div class="card" id="boardcard">
-  <div class="row" style="align-items:center"><div class="lbl" style="margin:0">Jugada · End <span id="bend"></span></div><div class="chips" id="c-bview" style="justify-content:flex-end"></div></div>
-  <button class="flipb" id="bflip">⟲ Casa arriba</button>
-  <div class="msg" id="bhint" style="margin:6px 0 8px"></div>
-  <div class="bwrap"><svg id="board" viewBox="-7.25 -13 14.5 35.5" preserveAspectRatio="xMidYMid meet"></svg><button class="lnb" id="blines" title="Mostrar u ocultar trayectorias"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 21 C5 13 9 9 15 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="3 2.4" stroke-linecap="round"/><circle cx="17.5" cy="5" r="3.3" fill="currentColor"/><line class="slash" x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
-  <div class="msg" id="bcount"></div>
-  <div class="row"><button class="big sec" id="bout">Sacar del juego</button><button class="big sec" id="bdel">Borrar seleccionada</button></div>
-  <div class="row"><button class="big sec hide" id="hstat">Piedras estacionarias</button><button class="big danger" id="bclr">Vaciar este end</button></div>
- </div>
-
- <div class="card">
+ <div class="card c-form">
   <div class="opt"><div><div class="lbl">Categoría de tiro</div><select id="o-cat"><option value="">—</option><option value="slow">Slow stones</option><option value="fast">Fast stones</option></select></div><div><div class="lbl">Tipo de tiro</div><select id="o-type"></select></div></div>
   <button class="gbtn hide" id="gbtn">📖 Guía: cómo se puntúa este tiro</button>
-  <div class="lbl">Puntuación</div><div class="chips" id="c-score"></div>
+  <div class="lbl">Puntuación <span class="kbh">(teclado: 0–5, X = sin valorar, Intro = añadir tiro)</span></div><div class="chips" id="c-score"></div>
   <div class="msg" id="scmsg" style="display:none;color:var(--bad);font-weight:600"></div>
   <div class="msg" id="exchint" style="display:none;color:#b8860b">★ Tiro excepcional: queda marcado en los informes, pero en las estadísticas cuenta como 4 (100 %).</div>
   <div class="lbl" style="margin-top:14px">Más datos (opcional)</div>
@@ -402,8 +414,8 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
    <div><div class="lbl">Rotación</div><select id="o-rot"></select></div>
    <div><div class="lbl">Turning point</div><select id="o-tp"></select></div>
    <div style="grid-column:1/-1"><div class="lbl">Notas lanzador/a <small>(puedes marcar varias)</small></div><div class="chips mch" id="o-nj"></div></div>
-   <div style="grid-column:1/-1"><div class="lbl">Notas barredores/as <small>(puedes marcar varias)</small></div><div class="chips mch" id="o-nb"></div></div>
-   <div style="grid-column:1/-1"><div class="lbl">Notas skip <small>(puedes marcar varias)</small></div><div class="chips mch" id="o-ns"></div></div>
+   <div class="mhalf" style="grid-column:1/-1"><div class="lbl">Notas barredores/as <small>(puedes marcar varias)</small></div><div class="chips mch" id="o-nb"></div></div>
+   <div class="mhalf" style="grid-column:1/-1"><div class="lbl">Notas skip <small>(puedes marcar varias)</small></div><div class="chips mch" id="o-ns"></div></div>
    <div style="grid-column:1/-1"><div class="lbl">Otras notas (texto libre, opcional)</div>
     <div class="row" style="align-items:stretch"><textarea id="o-otras" rows="2" maxlength="200" placeholder="Solo si no encaja en las opciones de arriba"></textarea><button id="mic" class="micb" title="Dictar">🎤</button><button id="cam" class="micb camb" title="Toque: foto · Pulsación larga: vídeo">📷</button></div>
     <input type="file" id="camP" accept="image/*" capture="environment" class="hide"><input type="file" id="camV" accept="video/*" capture="environment" class="hide">
@@ -414,7 +426,20 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
   <button class="big" id="add">Añadir tiro</button>
   <div class="msg" id="addmsg"></div>
  </div>
- <div class="card"><div class="lbl">Tiros registrados (<span id="n">0</span>)</div><div id="list"></div></div>
+ <div class="card c-list"><div class="lbl">Tiros registrados (<span id="n">0</span>)</div><div id="list"></div></div>
+</div>
+<div class="tcol tr">
+ <div class="card" id="boardcard">
+  <div class="row" style="align-items:center"><div class="lbl" style="margin:0">Jugada · End <span id="bend"></span></div><div class="chips" id="c-bview" style="justify-content:flex-end"></div></div>
+  <button class="flipb" id="bflip">⟲ Casa arriba</button>
+  <div class="msg" id="bhint" style="margin:6px 0 8px"></div>
+  <div class="bwrap"><svg id="board" viewBox="-7.25 -13 14.5 35.5" preserveAspectRatio="xMidYMid meet"></svg><button class="lnb" id="blines" title="Mostrar u ocultar trayectorias"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 21 C5 13 9 9 15 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="3 2.4" stroke-linecap="round"/><circle cx="17.5" cy="5" r="3.3" fill="currentColor"/><line class="slash" x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+  <div class="msg" id="bcount"></div>
+  <div class="row"><button class="big sec" id="bout">Sacar del juego</button><button class="big sec" id="bdel">Borrar seleccionada</button></div>
+  <div class="row"><button class="big sec hide" id="hstat">Piedras estacionarias</button><button class="big danger" id="bclr">Vaciar este end</button></div>
+ </div>
+
+</div>
 </section>
 
 <section id="ends" class="hide">
@@ -1454,7 +1479,7 @@ function dscData(c,R){var rr=R.ms.filter(function(m){return m.isRR}),freq={},alt
  var vals=L.map(function(x){return x.v}),done=c.rr?rr.length>=c.rr:false,pen=[];if(done)for(var i=0;i<miss;i++)pen.push(DSCMAX);
  return{L:L,roster:roster,alts:Object.keys(alts),P:P,req:req,nRR:nRR,played:rr.length,left:c.rr?Math.max(0,c.rr-rr.length):null,miss:miss,noP:L.filter(function(x){return!x.p}).length,
   avg:dscAvg(vals),avgPen:pen.length?dscAvg(vals.concat(pen)):null,done:done}}
-function pct(o){return o&&o.n?Math.round(o.s/o.n/4*100):null}
+function pctO(o){return o&&o.n?Math.round(o.s/o.n/4*100):null}
 function f1c(v,d){return String(Math.round(v*Math.pow(10,d||0))/Math.pow(10,d||0)).replace(".",",")}
 // Panel DSC
 function dscOpen(c){archiveCurrent();var R=compData(c),D=R.dsc,b=$("cdb");$("cdtit").textContent="🎯 DSC · "+c.name;
@@ -1554,9 +1579,9 @@ function compPdf(R,P,np,need,gy,sy,cut,fx){var c=R.c,y,team=R.ms.length?R.ms[0].
  P.fill("#f4f7fb");P.stk("#c9d3df");P.lw(1);P.rect(300,y-62,255,70,"B");P.txt(312,y-10,"Draw Shot Challenge",9,1);
  P.txt(312,y-46,D.avg?f1c(D.avg.avg,2)+" cm":"-",24,1,"#1f6feb");P.txt(312,y-58,D.avg?"Media de "+D.avg.n+" LSD"+(D.avg.drop?" sin "+(D.avg.drop===1?"el peor":"los 2 peores"):""):"Sin LSD",8,0,"#555555");y-=82;
  N(40);P.txt(40,y,"Efectividad por jugador/a (100% = 4 puntos)",11,1);y-=16;
- Object.keys(R.pl).sort(function(a,b){return pct(R.pl[b])-pct(R.pl[a])}).forEach(function(n){var p=R.pl[n];N(14);P.txt(40,y,cut(n+" ("+Object.keys(p.pos).join("/")+")",34),8.5);bar(200,y,pct(p));P.txt(470,y,p.n+" tiros",8.5,0,"#555555");y-=14});
- y-=8;N(30);P.txt(40,y,"Por posición",11,1);y-=16;["Lead","Second","Third","Fourth"].forEach(function(k){var p=R.pos[k];if(!p)return;N(14);P.txt(40,y,k,8.5);bar(200,y,pct(p));P.txt(470,y,p.n+" tiros",8.5,0,"#555555");y-=14});
- y-=8;N(30);P.txt(40,y,"Por tipo de tiro",11,1);y-=16;TYPES.forEach(function(t){var p=R.ty[t];if(!p)return;N(14);P.txt(40,y,cut(t,30),8.5);bar(200,y,pct(p));P.txt(470,y,p.n+" tiros",8.5,0,"#555555");y-=14});
+ Object.keys(R.pl).sort(function(a,b){return pctO(R.pl[b])-pctO(R.pl[a])}).forEach(function(n){var p=R.pl[n];N(14);P.txt(40,y,cut(n+" ("+Object.keys(p.pos).join("/")+")",34),8.5);bar(200,y,pctO(p));P.txt(470,y,p.n+" tiros",8.5,0,"#555555");y-=14});
+ y-=8;N(30);P.txt(40,y,"Por posición",11,1);y-=16;["Lead","Second","Third","Fourth"].forEach(function(k){var p=R.pos[k];if(!p)return;N(14);P.txt(40,y,k,8.5);bar(200,y,pctO(p));P.txt(470,y,p.n+" tiros",8.5,0,"#555555");y-=14});
+ y-=8;N(30);P.txt(40,y,"Por tipo de tiro",11,1);y-=16;TYPES.forEach(function(t){var p=R.ty[t];if(!p)return;N(14);P.txt(40,y,cut(t,30),8.5);bar(200,y,pctO(p));P.txt(470,y,p.n+" tiros",8.5,0,"#555555");y-=14});
  if(R.exc.length){y-=8;N(30);P.txt(40,y,"Tiros excepcionales (5)",11,1);y-=15;R.exc.forEach(function(e){N(12);P.txt(44,y,cut("P"+e.k+" vs "+e.rival+" · End "+e.s.end+" · "+(e.s.name?e.s.player+" ("+e.s.name+")":e.s.player)+" · piedra "+e.s.stone+" · "+e.s.type,110),8.5);y-=12})}
  // DSC
  y-=12;N(80);P.txt(40,y,"Draw Shot Challenge · LSD por jugador/a",11,1);y-=14;
@@ -1587,6 +1612,20 @@ $("gl-reg").onclick=function(e){e.preventDefault();GATE.view("reg")};
 $("gr-back").onclick=function(e){e.preventDefault();GATE.view("login")};
 (function(){var c=GATE.cache();if(c&&c.status==="approved"){$("gate").className="hide";$("sess").textContent="Sesión: "+c.email}else GATE.view("load");
  setTimeout(function(){if(!window.FBOK&&$("gate").className!=="hide")GATE.view("load","Para entrar la primera vez necesitas conexión a internet. Conéctate y vuelve a abrir la app.")},12000)})();
+
+/* ---------- Pantalla ancha (ordenador o tableta en horizontal) y atajos de teclado ---------- */
+function setHH(){var hh=document.querySelector("header");if(hh)document.documentElement.style.setProperty("--hh",(hh.offsetHeight+10)+"px")}
+window.addEventListener("resize",setHH);setHH();
+document.addEventListener("keydown",function(e){
+ if(e.ctrlKey||e.metaKey||e.altKey)return;var t=e.target,tg=t&&t.tagName;
+ if(tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT"||(t&&t.isContentEditable))return;
+ if($("tiros").classList.contains("hide"))return;
+ var ov=["gate","start","hist","vidm","attv","cform","cdsc","uadmv","tform","dlg","guide"];for(var i=0;i<ov.length;i++){var el=$(ov[i]);if(el&&!el.classList.contains("hide")&&el.offsetParent!==null)return}
+ var k=e.key,idx={"x":0,"X":0,"0":1,"1":2,"2":3,"3":4,"4":5,"5":6}[k];
+ if(idx!==undefined){var b=document.querySelectorAll("#c-score button")[idx];if(!b)return;e.preventDefault();
+  if(b.classList.contains("off")){var mm=$("scmsg");mm.textContent="Esa puntuación no existe para este tiro según la guía.";mm.style.display="block";return}
+  b.click();return}
+ if(k==="Enter"){e.preventDefault();$("add").click()}});
 /*XLSX-START*/
 var CT=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 function crc(b){var c=0xFFFFFFFF;for(var i=0;i<b.length;i++)c=CT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
