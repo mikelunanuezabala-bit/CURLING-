@@ -1626,6 +1626,12 @@ document.addEventListener("keydown",function(e){
   if(b.classList.contains("off")){var mm=$("scmsg");mm.textContent="Esa puntuación no existe para este tiro según la guía.";mm.style.display="block";return}
   b.click();return}
  if(k==="Enter"){e.preventDefault();$("add").click()}});
+
+/* ---------- Bloqueo del scroll de fondo: solo mientras haya una ventana encima abierta ---------- */
+(function(){var OV=["gate","start","hist","vidm","guide","tform","attv","cform","cdsc","uadmv"];
+ function sync(){var any=OV.some(function(id){var e=$(id);return e&&!e.classList.contains("hide")});var v=any?"hidden":"";if(document.body.style.overflow!==v)document.body.style.overflow=v}
+ var mo=new MutationObserver(sync);OV.forEach(function(id){var e=$(id);if(e)mo.observe(e,{attributes:true,attributeFilter:["class"]})});
+ mo.observe(document.body,{attributes:true,attributeFilter:["style"]});sync()})();
 /*XLSX-START*/
 var CT=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 function crc(b){var c=0xFFFFFFFF;for(var i=0;i<b.length;i++)c=CT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
