@@ -381,13 +381,17 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
   <div class="gor">o con correo y contraseña</div>
   <div class="lbl">Nombre y apellidos</div><input id="gr-name" autocomplete="name"><div class="lbl">Club o federación</div><input id="gr-club" placeholder="Ej.: FEDHIELO"><div class="lbl">Función</div><select id="gr-role"><option value="">Función…</option><option>Técnico/a</option><option>Jugador/a</option><option>Estadístico/a</option><option>Otro</option></select><div class="lbl">Correo electrónico</div><input id="gr-mail" type="email" autocomplete="email" inputmode="email"><div class="lbl">Contraseña (mínimo 6 caracteres)</div><input id="gr-pass" type="password" autocomplete="new-password"><label class="gchk"><input type="checkbox" id="gr-ok"> He leído y acepto el aviso de privacidad</label><details class="gpriv"><summary>Aviso de privacidad</summary><div>
 <p><b>Responsable:</b> Mikel Unanue Zabala · mikel.unanue.zabala@gmail.com</p>
-<p><b>Para qué:</b> gestionar las cuentas de acceso a Stats Curling y saber quién usa la aplicación.</p>
-<p><b>Qué datos:</b> nombre y apellidos, club o federación, función, correo electrónico, fecha de alta y de último acceso, y datos de uso: número de aperturas, días con actividad y, de cada dispositivo (identificado con un código anónimo), su tipo (por ejemplo Android o Windows), el navegador y si la app está instalada. No se guardan ni la ubicación ni la dirección IP. Los partidos, estadísticas, fotos y vídeos <b>no</b> se envían: se quedan solo en tu dispositivo.</p>
-<p><b>Base legal:</b> tu consentimiento, que das al marcar la casilla y puedes retirar cuando quieras.</p>
-<p><b>Dónde:</b> en Google Firebase (base de datos en la Unión Europea). El inicio de sesión lo gestiona Google, que puede tratar datos fuera de la UE con las garantías previstas en el RGPD.</p>
-<p><b>Cuánto tiempo:</b> mientras tengas cuenta. Si pides la baja, se borran tus datos.</p>
-<p><b>Tus derechos:</b> acceso, rectificación, supresión, oposición, limitación y portabilidad, escribiendo al correo de arriba. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
-<p>No se ceden datos a terceros ni se usan con fines comerciales.</p></div></details>
+<p><b>Para qué se usan tus datos:</b> (1) gestionar tu cuenta y tu acceso a Estadísticas y competición y al Benchmark (solicitud, aprobación, plan y fecha de acceso); (2) saber quién usa la aplicación y cómo (estadísticas de uso); (3) guardar tus benchmarks, mostrarte tu evolución y enviarte por correo tu informe PDF acumulado cada vez que envías uno; (4) el seguimiento deportivo y la planificación del Plan Nacional por parte del responsable y del equipo técnico de la Federación Española de Deportes de Hielo (FEDHIELO).</p>
+<p><b>Qué datos:</b> nombre y apellidos, club o federación, función, correo electrónico, foto de perfil (solo si la subes), fechas de alta, de aceptación de este aviso y de último acceso, plan y fecha de acceso, y datos de uso: número de aperturas, días con actividad y, de cada dispositivo (identificado con un código anónimo), su tipo (por ejemplo Android o Windows), el navegador y si la app está instalada. Del <b>Benchmark</b>: lugar, fecha, rotación, auxiliares, medición, repeticiones y resultados. No se guardan ni la ubicación ni la dirección IP.</p>
+<p><b>Lo que no sale de tu dispositivo:</b> los partidos, estadísticas, competiciones, pizarras, fotos y vídeos de Estadísticas y de la Pizarra se quedan solo en tu dispositivo. La Pizarra no necesita cuenta.</p>
+<p><b>Quién los ve:</b> tú (tus benchmarks e informes), el responsable y los técnicos y técnicas de la <b>FEDHIELO</b> que participan en el Plan Nacional, que los usan solo para el seguimiento deportivo, con deber de confidencialidad. Aparte de ellos, no se ceden a terceros, no se publican y no se usan con fines comerciales ni publicitarios.</p>
+<p><b>Base legal:</b> tu consentimiento, que das al marcar la casilla y puedes retirar cuando quieras (sin que afecte a lo tratado antes).</p>
+<p><b>Menores de edad:</b> si tienes menos de 14 años, tu madre, padre o tutor/a debe dar el consentimiento por ti, escribiendo al correo del responsable antes de usar la cuenta.</p>
+<p><b>Dónde se guardan:</b> en servicios de Google que actúan como encargados del tratamiento: Firebase (inicio de sesión y base de datos en la Unión Europea), Google Sheets/Drive (hoja de resultados del Benchmark) y Gmail (envío del informe). Google puede tratar datos fuera de la UE con las garantías previstas en el RGPD (cláusulas contractuales tipo y Marco de Privacidad de Datos UE-EE. UU.).</p>
+<p><b>Cuánto tiempo:</b> mientras tengas cuenta. Si pides la baja, se borran tu cuenta, tu ficha y tus benchmarks en un plazo máximo de un mes. Los correos ya enviados quedan en tu buzón.</p>
+<p><b>Seguridad:</b> acceso con contraseña o con tu cuenta de Google, conexión cifrada y reglas que solo te dejan ver tus propios datos.</p>
+<p><b>Tus derechos:</b> acceso, rectificación, supresión, oposición, limitación y portabilidad, escribiendo al correo de arriba (también desde «Mi perfil › Pedir la baja»). Si no te atendemos bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+<p style="font-size:11px">Versión del aviso: diciembre de 2026 (2).</p></div></details>
   <button class="big" id="gr-go">Enviar solicitud</button>
   <div class="glinks"><a href="#" id="gr-back">← Volver a entrar</a></div>
  </div>
@@ -395,13 +399,17 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
   <h2>Completa tu solicitud</h2><div class="xt">Cuenta: <b id="gp-mail"></b></div>
   <div class="lbl">Nombre y apellidos</div><input id="gp-name" autocomplete="name"><div class="lbl">Club o federación</div><input id="gp-club" placeholder="Ej.: FEDHIELO"><div class="lbl">Función</div><select id="gp-role"><option value="">Función…</option><option>Técnico/a</option><option>Jugador/a</option><option>Estadístico/a</option><option>Otro</option></select><label class="gchk"><input type="checkbox" id="gp-ok"> He leído y acepto el aviso de privacidad</label><details class="gpriv"><summary>Aviso de privacidad</summary><div>
 <p><b>Responsable:</b> Mikel Unanue Zabala · mikel.unanue.zabala@gmail.com</p>
-<p><b>Para qué:</b> gestionar las cuentas de acceso a Stats Curling y saber quién usa la aplicación.</p>
-<p><b>Qué datos:</b> nombre y apellidos, club o federación, función, correo electrónico, fecha de alta y de último acceso, y datos de uso: número de aperturas, días con actividad y, de cada dispositivo (identificado con un código anónimo), su tipo (por ejemplo Android o Windows), el navegador y si la app está instalada. No se guardan ni la ubicación ni la dirección IP. Los partidos, estadísticas, fotos y vídeos <b>no</b> se envían: se quedan solo en tu dispositivo.</p>
-<p><b>Base legal:</b> tu consentimiento, que das al marcar la casilla y puedes retirar cuando quieras.</p>
-<p><b>Dónde:</b> en Google Firebase (base de datos en la Unión Europea). El inicio de sesión lo gestiona Google, que puede tratar datos fuera de la UE con las garantías previstas en el RGPD.</p>
-<p><b>Cuánto tiempo:</b> mientras tengas cuenta. Si pides la baja, se borran tus datos.</p>
-<p><b>Tus derechos:</b> acceso, rectificación, supresión, oposición, limitación y portabilidad, escribiendo al correo de arriba. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
-<p>No se ceden datos a terceros ni se usan con fines comerciales.</p></div></details>
+<p><b>Para qué se usan tus datos:</b> (1) gestionar tu cuenta y tu acceso a Estadísticas y competición y al Benchmark (solicitud, aprobación, plan y fecha de acceso); (2) saber quién usa la aplicación y cómo (estadísticas de uso); (3) guardar tus benchmarks, mostrarte tu evolución y enviarte por correo tu informe PDF acumulado cada vez que envías uno; (4) el seguimiento deportivo y la planificación del Plan Nacional por parte del responsable y del equipo técnico de la Federación Española de Deportes de Hielo (FEDHIELO).</p>
+<p><b>Qué datos:</b> nombre y apellidos, club o federación, función, correo electrónico, foto de perfil (solo si la subes), fechas de alta, de aceptación de este aviso y de último acceso, plan y fecha de acceso, y datos de uso: número de aperturas, días con actividad y, de cada dispositivo (identificado con un código anónimo), su tipo (por ejemplo Android o Windows), el navegador y si la app está instalada. Del <b>Benchmark</b>: lugar, fecha, rotación, auxiliares, medición, repeticiones y resultados. No se guardan ni la ubicación ni la dirección IP.</p>
+<p><b>Lo que no sale de tu dispositivo:</b> los partidos, estadísticas, competiciones, pizarras, fotos y vídeos de Estadísticas y de la Pizarra se quedan solo en tu dispositivo. La Pizarra no necesita cuenta.</p>
+<p><b>Quién los ve:</b> tú (tus benchmarks e informes), el responsable y los técnicos y técnicas de la <b>FEDHIELO</b> que participan en el Plan Nacional, que los usan solo para el seguimiento deportivo, con deber de confidencialidad. Aparte de ellos, no se ceden a terceros, no se publican y no se usan con fines comerciales ni publicitarios.</p>
+<p><b>Base legal:</b> tu consentimiento, que das al marcar la casilla y puedes retirar cuando quieras (sin que afecte a lo tratado antes).</p>
+<p><b>Menores de edad:</b> si tienes menos de 14 años, tu madre, padre o tutor/a debe dar el consentimiento por ti, escribiendo al correo del responsable antes de usar la cuenta.</p>
+<p><b>Dónde se guardan:</b> en servicios de Google que actúan como encargados del tratamiento: Firebase (inicio de sesión y base de datos en la Unión Europea), Google Sheets/Drive (hoja de resultados del Benchmark) y Gmail (envío del informe). Google puede tratar datos fuera de la UE con las garantías previstas en el RGPD (cláusulas contractuales tipo y Marco de Privacidad de Datos UE-EE. UU.).</p>
+<p><b>Cuánto tiempo:</b> mientras tengas cuenta. Si pides la baja, se borran tu cuenta, tu ficha y tus benchmarks en un plazo máximo de un mes. Los correos ya enviados quedan en tu buzón.</p>
+<p><b>Seguridad:</b> acceso con contraseña o con tu cuenta de Google, conexión cifrada y reglas que solo te dejan ver tus propios datos.</p>
+<p><b>Tus derechos:</b> acceso, rectificación, supresión, oposición, limitación y portabilidad, escribiendo al correo de arriba (también desde «Mi perfil › Pedir la baja»). Si no te atendemos bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+<p style="font-size:11px">Versión del aviso: diciembre de 2026 (2).</p></div></details>
   <button class="big" id="gp-go">Enviar solicitud</button>
   <button class="big sec g-out">Salir</button>
  </div>
@@ -504,6 +512,20 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
  <div class="xt" id="avmail"></div>
  <div class="msg" id="avmsg"></div>
  <div class="row" style="margin-top:8px"><button id="avno">Cancelar</button><button id="avok" class="pri">Guardar</button></div>
+ <details class="gpriv" style="margin-top:12px"><summary>🔒 Aviso de privacidad</summary><div>
+<p><b>Responsable:</b> Mikel Unanue Zabala · mikel.unanue.zabala@gmail.com</p>
+<p><b>Para qué se usan tus datos:</b> (1) gestionar tu cuenta y tu acceso a Estadísticas y competición y al Benchmark (solicitud, aprobación, plan y fecha de acceso); (2) saber quién usa la aplicación y cómo (estadísticas de uso); (3) guardar tus benchmarks, mostrarte tu evolución y enviarte por correo tu informe PDF acumulado cada vez que envías uno; (4) el seguimiento deportivo y la planificación del Plan Nacional por parte del responsable y del equipo técnico de la Federación Española de Deportes de Hielo (FEDHIELO).</p>
+<p><b>Qué datos:</b> nombre y apellidos, club o federación, función, correo electrónico, foto de perfil (solo si la subes), fechas de alta, de aceptación de este aviso y de último acceso, plan y fecha de acceso, y datos de uso: número de aperturas, días con actividad y, de cada dispositivo (identificado con un código anónimo), su tipo (por ejemplo Android o Windows), el navegador y si la app está instalada. Del <b>Benchmark</b>: lugar, fecha, rotación, auxiliares, medición, repeticiones y resultados. No se guardan ni la ubicación ni la dirección IP.</p>
+<p><b>Lo que no sale de tu dispositivo:</b> los partidos, estadísticas, competiciones, pizarras, fotos y vídeos de Estadísticas y de la Pizarra se quedan solo en tu dispositivo. La Pizarra no necesita cuenta.</p>
+<p><b>Quién los ve:</b> tú (tus benchmarks e informes), el responsable y los técnicos y técnicas de la <b>FEDHIELO</b> que participan en el Plan Nacional, que los usan solo para el seguimiento deportivo, con deber de confidencialidad. Aparte de ellos, no se ceden a terceros, no se publican y no se usan con fines comerciales ni publicitarios.</p>
+<p><b>Base legal:</b> tu consentimiento, que das al marcar la casilla y puedes retirar cuando quieras (sin que afecte a lo tratado antes).</p>
+<p><b>Menores de edad:</b> si tienes menos de 14 años, tu madre, padre o tutor/a debe dar el consentimiento por ti, escribiendo al correo del responsable antes de usar la cuenta.</p>
+<p><b>Dónde se guardan:</b> en servicios de Google que actúan como encargados del tratamiento: Firebase (inicio de sesión y base de datos en la Unión Europea), Google Sheets/Drive (hoja de resultados del Benchmark) y Gmail (envío del informe). Google puede tratar datos fuera de la UE con las garantías previstas en el RGPD (cláusulas contractuales tipo y Marco de Privacidad de Datos UE-EE. UU.).</p>
+<p><b>Cuánto tiempo:</b> mientras tengas cuenta. Si pides la baja, se borran tu cuenta, tu ficha y tus benchmarks en un plazo máximo de un mes. Los correos ya enviados quedan en tu buzón.</p>
+<p><b>Seguridad:</b> acceso con contraseña o con tu cuenta de Google, conexión cifrada y reglas que solo te dejan ver tus propios datos.</p>
+<p><b>Tus derechos:</b> acceso, rectificación, supresión, oposición, limitación y portabilidad, escribiendo al correo de arriba (también desde «Mi perfil › Pedir la baja»). Si no te atendemos bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+<p style="font-size:11px">Versión del aviso: diciembre de 2026 (2).</p></div></details>
+ <div class="glinks" style="margin-top:6px"><a id="avbaja" href="mailto:mikel.unanue.zabala@gmail.com?subject=Stats%20Curling%20-%20Solicitud%20de%20baja&amp;body=Hola%2C%20solicito%20la%20baja%20de%20mi%20cuenta%20de%20Stats%20Curling%20y%20el%20borrado%20de%20mis%20datos.%0A%0ACorreo%20de%20la%20cuenta%3A%20">✉️ Pedir la baja y el borrado de mis datos</a></div>
  <button class="big sec g-out" style="margin-top:10px">Cerrar sesión</button>
 </div></div>
 <main>
@@ -1744,6 +1766,12 @@ function compPdf(R,P,np,need,gy,sy,cut,fx){var c=R.c,y,team=R.ms.length?R.ms[0].
  sy(y)}
 
 /* ---------- Puerta de acceso (la lógica de Firebase está en el módulo del final) ---------- */
+var PRIVV="2026-12b";window.PRIVV=PRIVV;
+function privCheck(u,d){if(!u||!d||d.privacyV===PRIVV)return;var k="statsCurlingPrivV_"+u.uid;try{if(localStorage.getItem(k)===PRIVV)return}catch(e){}
+ if(privCheck.on)return;privCheck.on=1;
+ setTimeout(function(){dialog("Aviso de privacidad actualizado","Hemos actualizado el aviso de privacidad (diciembre de 2026). Novedades: tus resultados del Benchmark los usan también los técnicos y técnicas de la FEDHIELO del Plan Nacional para el seguimiento deportivo, recibes tu informe PDF por correo y puedes pedir la baja desde Mi perfil. Para seguir usando la app, léelo y acéptalo.",[{t:"Leer el aviso",v:"r"},{t:"Acepto",v:"a",pri:true}]).then(function(v){privCheck.on=0;
+  if(v==="a"){try{localStorage.setItem(k,PRIVV)}catch(e){}d.privacyV=PRIVV;if(window.FBX&&FBX.acceptPrivacy)FBX.acceptPrivacy().catch(function(){})}
+  else{avOpen();var p=document.querySelector("#avm .gpriv");if(p)p.open=true;var iv=setInterval(function(){if($("avm").className.indexOf("hide")>=0){clearInterval(iv);privCheck(u,d)}},500)}})},400)}
 function benchOk(s){return s==="approved"||s==="bench"||s==="benchpend"}
 var GATE={ADMIN:"mikel.unanue.zabala@gmail.com",KEY:"statsCurlingAuth",esc:esc,
  cache:function(){try{return JSON.parse(localStorage.getItem(this.KEY)||"null")}catch(e){return null}},
@@ -1763,9 +1791,9 @@ var GATE={ADMIN:"mikel.unanue.zabala@gmail.com",KEY:"statsCurlingAuth",esc:esc,
   if(!d){this.view("prof");$("gp-name").value=u.displayName||"";$("gp-mail").textContent=u.email;return}
   if(d.status!=="approved"){try{var cc=this.cache()||{};if(cc.uid!==u.uid||cc.status!=="approved")localStorage.setItem(this.KEY,JSON.stringify({uid:u.uid,email:u.email,name:d.name||"",club:d.club||"",status:d.status,ts:Date.now()}))}catch(e){}}
   if(d.status==="disabled"){this.view("no","Tu acceso está desactivado.");return}
-  if(md==="bench"){if(benchOk(d.status)){if(d.status==="approved")this.enter(u,d,adm);$("gate").className="hide";benchEnter(u,d);if(window.FBX)FBX.track();return}
+  if(md==="bench"){if(benchOk(d.status)){if(d.status==="approved")this.enter(u,d,adm);$("gate").className="hide";benchEnter(u,d);if(window.FBX)FBX.track();privCheck(u,d);return}
    if(d.status==="pending"||d.status==="pendbench"){this.view("wait");$("gw-mail").textContent=u.email}else this.view("no","Tu solicitud de acceso al Benchmark no ha sido aprobada.");return}
-  if(d.status==="approved"){this.enter(u,d,adm);if(md==="stats"&&window.FBX)FBX.track();return}
+  if(d.status==="approved"){this.enter(u,d,adm);if(md==="stats"&&window.FBX)FBX.track();if(md==="stats")privCheck(u,d);return}
   if(!md){this.view("load");return}
   if(d.status==="pending"||d.status==="benchpend"){this.view("wait");$("gw-mail").textContent=u.email}
   else if(d.status==="bench"||d.status==="pendbench")this.view("sreq");
@@ -1996,7 +2024,7 @@ var BM_DEF={
  to:["No toca la piedra o no la saca.","La saca, pero la tuya también sale.","Take out con hit and stay (la saca y la tuya se queda)."],
  peel:["No toca la piedra o no la saca del rango.","La saca del rango, pero no la elimina.","100 % completo: la elimina."],
  c2:["Los dos tiros fallan.","Al menos uno de los dos tiros es perfecto.","Los dos tiros son perfectos."],
- c4:["Más de dos tiros por debajo del 100 %.","Dos tiros al 100 %.","Los cuatro tiros al 100 % (vale 4 puntos)."]};
+ c4:["Más de dos tiros por debajo del 100 %.","Dos tiros al 100 %.","Tres o cuatro tiros al 100 % (vale 4 puntos)."]};
 var BM_MEAS=[["Draw central","ind","draw"],["Draw lateral","ind","draw"],["Guardia central","ind","guard"],["Guardia lateral","ind","guard"],["Take out central","ind","to"],["Take out lateral","ind","to"],["Peel central","ind","peel"],["Peel lateral","ind","peel"],
  ["Guardia/Draw","c2","c2"],["Take out/Draw","c2","c2"],["Take out/Peel","c2","c2"],["Guardia/Peel","c2","c2"],["Guardia/Draw/Take out/Peel","c4","c4"]];
 var BM_TYPE={ind:"Tiro individual",c2:"Combinado de 2 tiros",c4:"Combinado de 4 tiros"};
@@ -2052,7 +2080,7 @@ $("bmsend").onclick=function(){var f=BM.f,r=parseInt(f.reps,10)||0,s=(f.n[0]||0)
  if(f.rot==="Ambas"&&r%2){dialog("Repeticiones","Con rotación «Ambas» se hacen las mismas in-turn que out-turn, así que las repeticiones deben ser un número par.",[{t:"Entendido",v:1,pri:true}]);return}
  if(s!==r){dialog("Los resultados no cuadran","Has puesto "+r+" repeticiones, pero los resultados (0, 1 y 2) suman "+s+". Revisa los números antes de enviar.",[{t:"Revisar",v:1,pri:true}]);return}
  var b=bmCalc({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:f.date,place:f.place.trim(),rot:f.rot,inN:f.rot==="Ambas"?r/2:(f.rot==="In-turn"?r:0),outN:f.rot==="Ambas"?r/2:(f.rot==="Out-turn"?r:0),
-  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v26",at:Date.now(),sent:{fs:false,sheet:false}});
+  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v28",at:Date.now(),sent:{fs:false,sheet:false}});
  var L=bmLocal();L.unshift(b);bmSetLocal(L);BM.hist=L;
  var keep={place:f.place,date:f.date,rot:f.rot,aux:f.aux};BM.f=bmFresh();Object.assign(BM.f,keep);
  bmShow(b);bmFlush()};
@@ -2117,7 +2145,7 @@ function avInitials(n){var p=String(n||"?").trim().split(/\s+/);var t=((p[0]||"?
 function avKey(){var c=GATE.cache();return"statsCurlingAv_"+(c?c.uid:"x")}
 function avCur(){var d=GATE.D||{},c=GATE.cache()||{},a=d.avatar;if(!a){try{a=localStorage.getItem(avKey())}catch(e){}}return a||avInitials(d.name||c.name||c.email)}
 function avPaint(){var src=avCur();document.querySelectorAll(".avimg").forEach(function(i){i.src=src});var d=GATE.D||{},c=GATE.cache()||{};$("bmwho").textContent=d.name||c.name||c.email||""}
-function avOpen(){var d=GATE.D||{},c=GATE.cache()||{};AV.data=d.avatar||null;$("avprev").src=avCur();$("avname").value=d.name||c.name||"";$("avclub").value=d.club||c.club||"";$("avmail").textContent="Cuenta: "+(c.email||(GATE.U&&GATE.U.email)||"");$("avmsg").textContent="";$("avm").className="pzpop"}
+function avOpen(){var d=GATE.D||{},c=GATE.cache()||{};AV.data=d.avatar||null;$("avprev").src=avCur();$("avname").value=d.name||c.name||"";$("avclub").value=d.club||c.club||"";$("avmail").textContent="Cuenta: "+(c.email||(GATE.U&&GATE.U.email)||"");$("avmsg").textContent="";var ab=$("avbaja");ab.href=ab.href.split("Correo%20de%20la%20cuenta%3A%20")[0]+"Correo%20de%20la%20cuenta%3A%20"+encodeURIComponent(c.email||(GATE.U&&GATE.U.email)||"");$("avm").className="pzpop"}
 $("bmav").onclick=avOpen;$("hav").onclick=avOpen;
 $("avclose").onclick=$("avno").onclick=function(){$("avm").className="hide pzpop"};
 $("avpick").onclick=function(){$("avfile").value="";$("avfile").click()};
@@ -2495,7 +2523,7 @@ let REG=null;
 const errTxt=e=>({"auth/invalid-credential":"Correo o contraseña incorrectos.","auth/wrong-password":"Correo o contraseña incorrectos.","auth/user-not-found":"No hay ninguna cuenta con ese correo.","auth/invalid-email":"El correo no es válido.",
  "auth/email-already-in-use":"Ya existe una cuenta con ese correo. Entra con él o recupera la contraseña.","auth/weak-password":"La contraseña debe tener al menos 6 caracteres.","auth/network-request-failed":"Sin conexión a internet. Inténtalo cuando tengas conexión.",
  "auth/too-many-requests":"Demasiados intentos. Espera unos minutos.","auth/popup-closed-by-user":"Has cerrado la ventana de Google antes de terminar."}[e&&e.code]||("No se ha podido completar ("+(e&&e.code||e)+")."));
-async function profile(u,d){await setDoc(doc(db,"users",u.uid),{email:u.email,name:d.name,club:d.club,role:d.role,status:isAdmin(u)?"approved":(G.mode==="bench"?"pendbench":"pending"),createdAt:serverTimestamp(),lastSeen:serverTimestamp(),privacyAt:serverTimestamp()})}
+async function profile(u,d){await setDoc(doc(db,"users",u.uid),{email:u.email,name:d.name,club:d.club,role:d.role,status:isAdmin(u)?"approved":(G.mode==="bench"?"pendbench":"pending"),createdAt:serverTimestamp(),lastSeen:serverTimestamp(),privacyAt:serverTimestamp(),privacyV:window.PRIVV})}
 // Estado de la cuenta → la puerta decide según la zona (Estadísticas o Benchmark)
 async function check(u){
  if(!u){G.route(null,null);return}
@@ -2506,7 +2534,7 @@ async function check(u){
   G.route(u,s.exists()?s.data():null,null,isAdmin(u))
  }catch(e){G.route(u,null,"offline",isAdmin(u))}}
 // Registro de uso: dispositivo (código anónimo), aperturas y días con actividad
-const APPV="v26";
+const APPV="v28";
 function devId(){let k=null;try{k=localStorage.getItem("statsCurlingDev");if(!k){k="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("statsCurlingDev",k)}}catch(e){k="sin-id"}return k}
 function devInfo(){const ua=navigator.userAgent||"",tp=navigator.maxTouchPoints||0;let pl="Otro";
  if(/iPhone|iPod/.test(ua))pl="iPhone";else if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1))pl="iPad";else if(/Android/.test(ua))pl=/Mobile/.test(ua)?"Android (móvil)":"Android (tableta)";
@@ -2541,6 +2569,7 @@ window.FBX={
  idToken:()=>auth.currentUser?auth.currentUser.getIdToken():Promise.reject("sin-sesion"),
  saveProfile:async(v)=>{await updateDoc(doc(db,"users",auth.currentUser.uid),v)},
  saveBench:async(b)=>{const u=auth.currentUser;await setDoc(doc(db,"users",u.uid,"bench",b.id),Object.assign({},b,{createdAt:serverTimestamp()}));await updateDoc(doc(db,"users",u.uid),{benchN:increment(1),lastBench:serverTimestamp()})},
+ acceptPrivacy:async()=>{const u=auth.currentUser;await updateDoc(doc(db,"users",u.uid),{privacyAt:serverTimestamp(),privacyV:window.PRIVV})},
  benchOf:async(uid)=>{const qs=await getDocs(collection(db,"users",uid,"bench")),L=[];qs.forEach(s=>{const x=s.data();delete x.createdAt;L.push(x)});return L},
  listBench:async()=>{const u=auth.currentUser,qs=await getDocs(collection(db,"users",u.uid,"bench")),L=[];qs.forEach(s=>{const x=s.data();delete x.createdAt;L.push(x)});return L},
  config:async()=>{const s=await getDoc(doc(db,"config","app"));return s.exists()?s.data():{}},
@@ -2611,7 +2640,7 @@ $("uaxl").onclick=async function(){const b=this;b.disabled=true;const t0=b.textC
   const mk=(head,rowsArr,cols)=>{const R={1:{}};head.forEach((h,i)=>R[1][i]={v:h,s:1});rowsArr.forEach((r,k)=>{R[k+2]={};r.forEach((v,i)=>{if(v!==""&&v!=null)R[k+2][i]={v:v,s:0}})});
    return'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols>'+cols.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join("")+'</cols><sheetData>'+rowsXml(R,L)+'</sheetData></worksheet>'};
   const accSt=x=>{if(x.email===G.ADMIN)return"Administrador";const t=x.until&&x.until.toDate?x.until.toDate():(x.until&&x.until.seconds?new Date(x.until.seconds*1000):null);if(!t)return"Sin caducidad";const dd=Math.ceil((t-Date.now())/86400000);return dd<0?"Caducado":dd<=15?"Caduca en "+dd+" días":"Vigente"};
-  const s1=mk(["Nombre","Correo","Club o federación","Función","Estado","Plan","Acceso hasta","Situación del acceso","Alta","Último acceso","Accesos","Dispositivos","Último dispositivo","Benchmarks","Último benchmark"],U.map((x,i)=>[x.name||"",x.email||"",x.club||"",x.role||"",ST[x.status]||x.status||"",BO(x)?"":(PLANS[x.plan||""]||""),fd(x.until),BO(x)?(ST[x.status]||""):accSt(x),fd(x.createdAt),fdt(x.lastSeen),x.opens||0,D[i].length,devTxt(x.lastDev),x.benchN||0,fdt(x.lastBench)]),[26,30,24,16,14,14,13,18,12,18,10,12,36,12,18]);
+  const s1=mk(["Nombre","Correo","Club o federación","Función","Estado","Plan","Acceso hasta","Situación del acceso","Alta","Último acceso","Accesos","Dispositivos","Último dispositivo","Benchmarks","Último benchmark","Aviso de privacidad aceptado"],U.map((x,i)=>[x.name||"",x.email||"",x.club||"",x.role||"",ST[x.status]||x.status||"",BO(x)?"":(PLANS[x.plan||""]||""),fd(x.until),BO(x)?(ST[x.status]||""):accSt(x),fd(x.createdAt),fdt(x.lastSeen),x.opens||0,D[i].length,devTxt(x.lastDev),x.benchN||0,fdt(x.lastBench),(x.privacyV===window.PRIVV?"Actual":"Anterior")+" · "+fd(x.privacyAt)]),[26,30,24,16,14,14,13,18,12,18,10,12,36,12,18,24]);
   const r2=[];U.forEach((x,i)=>D[i].forEach(v=>r2.push([x.name||"",x.email||"",v.platform||"",v.browser||"",v.installed?"Instalada":"Navegador",v.opens||0,fd(v.firstSeen),fdt(v.lastSeen),v.appVersion||""])));
   const s2=mk(["Nombre","Correo","Dispositivo","Navegador","Uso","Accesos","Primer uso","Último uso","Versión app"],r2,[26,30,20,16,12,10,12,18,12]);
   const r3=[];U.forEach((x,i)=>Y[i].forEach(z=>r3.push([x.name||"",x.email||"",z.day.split("-").reverse().join("/"),z.n||0,(z.devs||[]).length])));
