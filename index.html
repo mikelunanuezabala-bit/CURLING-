@@ -105,7 +105,7 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
 .bwrap{position:relative}
 .lnb{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:1px solid #c3ccd8;background:rgba(255,255,255,.92);color:#8a96a6;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.15);padding:0}
 .lnb.on{background:#1f6feb;border-color:#1f6feb;color:#fff}.lnb.on .slash{display:none}
-#dlg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:18px}
+#dlg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:18px}
 #dlg .box{background:var(--card);color:var(--tx);border-radius:14px;max-width:420px;width:100%;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.3)}
 #dlg h3{margin:0 0 8px;font-size:18px}#dlg p{margin:0 0 12px;font-size:15px;color:var(--mu);line-height:1.4}
 #dlg .btns{display:flex;flex-direction:column;gap:8px}#dlg .btns button{padding:13px;border-radius:10px;font-size:16px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
@@ -143,8 +143,8 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
 .dtab .bad{color:var(--bad);font-weight:700}.dtab .ok{color:#1e6b34;font-weight:700}
 .dsum{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:10px}
 .dbig{font-size:30px;font-weight:800;color:var(--ac)}
-#gate{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;padding:20px 18px 60px}#gate.hide{display:none}
-#gate .gin{max-width:420px;margin:auto}.ghead{display:flex;align-items:center;gap:12px;margin:10px 0 18px}.ghead img{width:56px;height:56px;border-radius:12px}.ghead h1{font-size:24px;margin:0}
+#gate{position:fixed;inset:0;z-index:170;background:var(--bg);overflow:auto;padding:20px 18px 60px}#gate.hide{display:none}
+#gate .gin{max-width:420px;margin:auto}.ghead{display:flex;align-items:center;gap:12px;margin:10px 0 18px}.ghead>div{flex:1}#ghome{border:1px solid var(--bd);background:var(--card);border-radius:10px;font-size:18px;padding:6px 10px;cursor:pointer}#gintro:empty{display:none}.ghead img{width:56px;height:56px;border-radius:12px}.ghead h1{font-size:24px;margin:0}
 #gate h2{font-size:19px;margin:6px 0 4px}.gor{text-align:center;color:var(--mu);font-size:13px;margin:14px 0 2px}
 .gbtn b{color:#4285f4;font-size:18px;margin-right:6px}.glinks{margin-top:10px;font-size:14px}.gnew{margin-top:16px;font-size:15px}
 .gchk{display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-size:14px}.gchk input{width:auto;min-height:0;margin-top:2px}
@@ -177,6 +177,63 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
  #start>div{max-width:920px!important;display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
  #start>div>*{grid-column:1/-1}#start>div>:nth-child(2){grid-column:1}#start>div>:nth-child(3){grid-column:2}
 }
+.udev{margin-top:6px;border:0;background:none;color:var(--ac);font-size:14px;padding:4px 0}.udl{margin-top:4px}.udl .dtab{font-size:12.5px}
+#snap{float:right;border:1px solid var(--bd);background:var(--card);border-radius:9px;font-size:17px;padding:2px 9px;margin-top:-3px;cursor:pointer}
+#accban{font-size:13px;padding:6px 14px;line-height:1.35}#accban.warn{background:#fff4d6;color:#8a5a00}#accban.bad{background:#fde8e8;color:#b42318}
+.uacc{margin-top:8px;padding:8px;border:1px dashed var(--bd);border-radius:10px;background:#f8fafc}
+.uacc .row{gap:6px;align-items:flex-end}.uacc select,.uacc input{min-height:38px;font-size:14px}
+.uacc .qb{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.uacc .qb button{flex:1;min-width:64px;padding:7px 4px;border:1px solid var(--bd);border-radius:8px;background:var(--card);font-size:13px;color:var(--tx)}
+.uacc .qb .pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+.acc-ok{color:#1e6b34}.acc-warn{color:#8a5a00;font-weight:600}.acc-bad{color:#b42318;font-weight:700}
+#home{border:1px solid var(--bd);background:var(--card);border-radius:9px;font-size:16px;padding:2px 8px;margin:-3px 8px 0 0;cursor:pointer;vertical-align:1px}
+#hub{position:fixed;inset:0;z-index:150;background:var(--bg);overflow:auto;padding:20px 18px 60px}#hub .hin{max-width:560px;margin:auto}
+.htile{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-top:14px;cursor:pointer;color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.htile:active{transform:scale(.99)}.htile .hic{width:64px;height:64px;flex:none}.htile b{display:block;font-size:19px}.htile small{display:block;color:var(--mu);font-size:14px;margin-top:3px;line-height:1.35}
+.tag{display:inline-block;font-style:normal;font-size:12px;font-weight:700;border-radius:7px;padding:2px 8px;margin-top:7px}.tlock{background:#e8f0fe;color:#1f6feb}.tsoon{background:#f3ecff;color:#7b3fbf}.tfree{background:#e6f4ea;color:#1e6b34}
+@media (min-width:900px) and (orientation:landscape){#hub .hin{max-width:1000px}#hub .hin{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}#hub .ghead,#hub .hin>.xt{grid-column:1/-1}.htile{flex-direction:column;text-align:center;align-items:center;padding:22px}.htile .hic{width:96px;height:96px}}
+#pz{position:fixed;inset:0;z-index:150;background:var(--bg);display:flex;flex-direction:column}#pz.hide{display:none}
+.pzbar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--bd)}.pzbar b{flex:1;font-size:17px}
+.pzbar button,.pzrow button,.pzpin button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:9px;padding:8px 10px;font-size:14px;cursor:pointer}
+#pzrec.on{background:#c62828;color:#fff;border-color:#c62828;animation:pzbl 1.2s infinite}@keyframes pzbl{50%{opacity:.75}}
+.pzbar .pri,.pzpin .pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+.pzwrap{flex:1;display:flex;flex-direction:column;min-height:0}
+.pzside{padding:8px 10px 4px;overflow:auto;max-height:46vh}
+.pzbox{flex:1;min-height:0;padding:6px;display:flex;justify-content:center;touch-action:none}#pzsvg{width:100%;height:100%;touch-action:none;background:#dfe6ee;border-radius:10px}
+.pztools{display:flex;gap:5px;overflow-x:auto;flex-wrap:wrap}.pztools button{flex:1;min-width:48px;border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:5px 2px;font-size:18px;cursor:pointer;color:var(--tx)}
+.pztools button small{display:block;font-size:10.5px;color:var(--mu)}.pztools button.on{background:#e8f0fe;border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+.pzrow{gap:6px;margin-top:7px;align-items:center;flex-wrap:wrap}.pzrow>button{flex:1}
+.pzcolors{display:flex;gap:6px;flex:1}.pzcolors button{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--bd);cursor:pointer}.pzcolors button.on{box-shadow:0 0 0 3px var(--ac)}
+#pzw{width:auto;min-height:36px}
+.pztray{display:flex;flex-direction:column;gap:5px;margin-top:8px}#pzmore{margin-top:6px;font-size:14px}#pzmore summary{cursor:pointer;color:var(--ac);padding:4px 0}
+.pzcols{display:flex;gap:6px}.pzcol{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--bd);padding:0;cursor:pointer}.pzcol.on{box-shadow:0 0 0 2px var(--ac)}
+.pzt{display:flex;flex-wrap:wrap;gap:4px;min-height:26px;align-items:center}.pzs{width:26px;height:26px;border-radius:50%;border:3px solid #9aa5b1;font-weight:700;font-size:13px;cursor:pointer;padding:0}.pzs.on{outline:3px solid var(--ac);outline-offset:1px}
+.pzseg{display:flex;flex:1}.pzseg button{flex:1;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 4px;font-size:13px;cursor:pointer}.pzseg button:first-child{border-radius:9px 0 0 9px}.pzseg button:last-child{border-radius:0 9px 9px 0}.pzseg button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.pznl{display:flex;gap:5px;align-items:center;font-size:14px}.pznl input{width:auto;min-height:0}
+.pzpop{position:fixed;inset:0;z-index:160;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:16px}.pzpop.hide{display:none}
+.pzpin{background:var(--card);border-radius:14px;padding:14px;width:100%;max-width:420px;max-height:80vh;overflow:auto}.pzpin .row button{flex:1}
+.pzoi{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-bottom:1px solid var(--bd);padding:8px 0}.pzoi b{flex:1 1 100%}.pzoi small{flex:1;color:var(--mu)}.pzoi .del{color:var(--bad)}
+@media (min-width:900px) and (orientation:landscape){.pzwrap{flex-direction:row}.pzside{width:360px;max-height:none;border-right:1px solid var(--bd)}}
+#bench{position:fixed;inset:0;z-index:150;background:var(--bg);overflow:auto}#bench.hide{display:none}#bench .pzbar{position:sticky;top:0;z-index:2}
+.bmin{max-width:640px;margin:auto;padding:0 12px 90px}#bmtabs button{padding:10px 4px;font-size:14px}
+.bmauxc button{font-size:13.5px}.bmdefs{margin-top:10px;border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.bmd{display:flex;gap:10px;padding:8px 10px;border-top:1px solid var(--bd);font-size:14px;align-items:flex-start}.bmd:first-of-type{border-top:0}.bmd b{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.bmd small{display:block;color:var(--mu);font-size:12px}.bmd0 b,.bmr0 b{background:#c62828}.bmd1 b,.bmr1 b{background:#f07f13}.bmd2 b,.bmr2 b{background:#1e8a46}
+.bmrow{display:flex;align-items:center;gap:8px;margin-top:8px}.bmrow .bmlab{flex:1;font-size:15px}.bmrow .bmlab b{display:inline-flex;width:24px;height:24px;border-radius:50%;color:#fff;align-items:center;justify-content:center;margin-right:6px}
+.bmrow button{width:44px;height:44px;border-radius:10px;border:1px solid var(--bd);background:var(--card);font-size:22px;color:var(--tx);cursor:pointer;flex:none}.bmrow input{width:80px;text-align:center;font-size:18px;flex:none}
+.bmsum{margin-top:10px;font-size:15px}.bmsum .ok,.bmcard .ok{color:#1e6b34;font-weight:700}.bmsum .bad,#bmrotinfo .bad,.bmcard .bad{color:var(--bad);font-weight:700}
+.bmcard{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-top:12px;color:#1b2430}
+.bmhead b{display:block;font-size:20px}.bmhead small{display:block;color:#6b7686;font-size:13px;margin-top:2px}
+.bmkpi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}.bmkpi div{background:#eef4ff;border-radius:12px;padding:10px;text-align:center}.bmkpi span{display:block;font-size:24px;font-weight:800;color:#1f6feb}.bmkpi small{font-size:11.5px;color:#6b7686}
+.bmkpi .k2{background:#e6f4ea}.bmkpi .k2 span{color:#1e8a46}.bmkpi .k0{background:#fde8e8}.bmkpi .k0 span{color:#c62828}
+.bmpts{margin-top:8px;font-size:13px;color:#6b7686}.bmbars{margin-top:10px}.bmbar{display:grid;grid-template-columns:96px 1fr 84px;gap:8px;align-items:center;margin-top:6px;font-size:13px}
+.bmbar .bt{height:14px;background:#eef1f5;border-radius:7px;overflow:hidden}.bmbar i{display:block;height:100%}.bmbar .b2{background:#1e8a46}.bmbar .b1{background:#f07f13}.bmbar .b0{background:#c62828}.bmbar .bn{text-align:right}
+.bmspark{width:100%;height:110px;margin-top:4px}.bmfoot{margin-top:12px;padding-top:8px;border-top:1px solid #d7dde5;font-size:11px;color:#8a96a6;text-align:right}
+.bmhi{cursor:pointer}
+.avb{display:flex;align-items:center;gap:6px;max-width:55%;overflow:hidden}.avb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.avimg{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#cfe0f5;flex:none}
+.avbig{display:flex;gap:14px;align-items:center;margin-top:6px}.avbig img{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#cfe0f5;border:3px solid #fff;box-shadow:0 0 0 1px var(--bd)}.avbig div{display:flex;flex-direction:column;gap:6px;flex:1}
+#hav{float:right;margin:-4px 8px 0 0;padding:0;border:0;background:none;cursor:pointer}#hav img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#cfe0f5;border:2px solid #fff;box-shadow:0 0 0 1px var(--bd)}
+.uav{width:36px;height:36px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px;background:#cfe0f5}
 .hcur{display:inline-block;font-size:11px;background:#e6f4ea;color:#1e6b34;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
 .row .camb{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .camb.hold{background:var(--bad);border-color:var(--bad)}
@@ -194,12 +251,13 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
 </head>
 <body>
 <div id="copy">© 2026 Mikel Unanue. Todos los derechos reservados. Prohibido compartir esta aplicación, su enlace o sus documentos sin el consentimiento del autor.</div>
-<header><h1>Stats Curling</h1>
+<header><h1><button id="home" title="Inicio">🏠</button>Stats Curling<button id="snap" title="Captura de pantalla para descargar o compartir">📸</button><button id="hav" class="hide" title="Mi perfil"><img class="avimg" alt=""></button></h1>
+<div id="accban" class="hide"></div>
 <nav><button data-t="tiros" class="on">Tiros</button><button data-t="ends">Ends</button><button data-t="partido">Partido</button></nav></header>
 
 <div id="start" class="hide" style="position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;padding:20px 20px 90px">
  <div style="max-width:420px;margin:auto">
-  <h1 style="font-size:22px">Nuevo partido</h1>
+  <h1 style="font-size:22px"><button id="shome" title="Inicio" style="border:1px solid var(--bd);background:var(--card);border-radius:10px;font-size:17px;padding:4px 9px;margin-right:8px;cursor:pointer;vertical-align:2px">🏠</button>Nuevo partido</h1>
   <div class="card">
    <div class="lbl">Equipo 1</div>
    <div class="row" style="align-items:center"><select id="steam0" style="flex:3"></select><button class="tbtn" id="snew0" title="Crear un equipo nuevo">+ Nuevo</button><button class="tbtn hide" id="sedit0" title="Editar el equipo guardado">✎</button></div>
@@ -305,7 +363,8 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
  <div id="attvb"></div>
 </div></div>
 <div id="gate"><div class="gin">
- <div class="ghead"><img src="icon-192.png" alt=""><div><h1>Stats Curling</h1><div class="xt">Acceso con cuenta</div></div></div>
+ <div class="ghead"><img src="icon-192.png" alt=""><div><h1>Stats Curling</h1><div class="xt" id="gsub">Acceso con cuenta</div></div><button id="ghome" title="Volver al inicio">🏠</button></div>
+ <div class="gbox" id="gintro" style="margin-bottom:8px"></div>
  <div id="g-load" class="gv"><div class="msg" id="g-loadm">Comprobando tu acceso…</div></div>
  <div id="g-login" class="gv hide">
   <button class="big sec gbtn" id="gl-google"><b>G</b> Entrar con Google</button>
@@ -323,7 +382,7 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
   <div class="lbl">Nombre y apellidos</div><input id="gr-name" autocomplete="name"><div class="lbl">Club o federación</div><input id="gr-club" placeholder="Ej.: FEDHIELO"><div class="lbl">Función</div><select id="gr-role"><option value="">Función…</option><option>Técnico/a</option><option>Jugador/a</option><option>Estadístico/a</option><option>Otro</option></select><div class="lbl">Correo electrónico</div><input id="gr-mail" type="email" autocomplete="email" inputmode="email"><div class="lbl">Contraseña (mínimo 6 caracteres)</div><input id="gr-pass" type="password" autocomplete="new-password"><label class="gchk"><input type="checkbox" id="gr-ok"> He leído y acepto el aviso de privacidad</label><details class="gpriv"><summary>Aviso de privacidad</summary><div>
 <p><b>Responsable:</b> Mikel Unanue Zabala · mikel.unanue.zabala@gmail.com</p>
 <p><b>Para qué:</b> gestionar las cuentas de acceso a Stats Curling y saber quién usa la aplicación.</p>
-<p><b>Qué datos:</b> nombre y apellidos, club o federación, función, correo electrónico, fecha de alta y fecha del último acceso. Los partidos, estadísticas, fotos y vídeos <b>no</b> se envían: se quedan solo en tu dispositivo.</p>
+<p><b>Qué datos:</b> nombre y apellidos, club o federación, función, correo electrónico, fecha de alta y de último acceso, y datos de uso: número de aperturas, días con actividad y, de cada dispositivo (identificado con un código anónimo), su tipo (por ejemplo Android o Windows), el navegador y si la app está instalada. No se guardan ni la ubicación ni la dirección IP. Los partidos, estadísticas, fotos y vídeos <b>no</b> se envían: se quedan solo en tu dispositivo.</p>
 <p><b>Base legal:</b> tu consentimiento, que das al marcar la casilla y puedes retirar cuando quieras.</p>
 <p><b>Dónde:</b> en Google Firebase (base de datos en la Unión Europea). El inicio de sesión lo gestiona Google, que puede tratar datos fuera de la UE con las garantías previstas en el RGPD.</p>
 <p><b>Cuánto tiempo:</b> mientras tengas cuenta. Si pides la baja, se borran tus datos.</p>
@@ -337,7 +396,7 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
   <div class="lbl">Nombre y apellidos</div><input id="gp-name" autocomplete="name"><div class="lbl">Club o federación</div><input id="gp-club" placeholder="Ej.: FEDHIELO"><div class="lbl">Función</div><select id="gp-role"><option value="">Función…</option><option>Técnico/a</option><option>Jugador/a</option><option>Estadístico/a</option><option>Otro</option></select><label class="gchk"><input type="checkbox" id="gp-ok"> He leído y acepto el aviso de privacidad</label><details class="gpriv"><summary>Aviso de privacidad</summary><div>
 <p><b>Responsable:</b> Mikel Unanue Zabala · mikel.unanue.zabala@gmail.com</p>
 <p><b>Para qué:</b> gestionar las cuentas de acceso a Stats Curling y saber quién usa la aplicación.</p>
-<p><b>Qué datos:</b> nombre y apellidos, club o federación, función, correo electrónico, fecha de alta y fecha del último acceso. Los partidos, estadísticas, fotos y vídeos <b>no</b> se envían: se quedan solo en tu dispositivo.</p>
+<p><b>Qué datos:</b> nombre y apellidos, club o federación, función, correo electrónico, fecha de alta y de último acceso, y datos de uso: número de aperturas, días con actividad y, de cada dispositivo (identificado con un código anónimo), su tipo (por ejemplo Android o Windows), el navegador y si la app está instalada. No se guardan ni la ubicación ni la dirección IP. Los partidos, estadísticas, fotos y vídeos <b>no</b> se envían: se quedan solo en tu dispositivo.</p>
 <p><b>Base legal:</b> tu consentimiento, que das al marcar la casilla y puedes retirar cuando quieras.</p>
 <p><b>Dónde:</b> en Google Firebase (base de datos en la Unión Europea). El inicio de sesión lo gestiona Google, que puede tratar datos fuera de la UE con las garantías previstas en el RGPD.</p>
 <p><b>Cuánto tiempo:</b> mientras tengas cuenta. Si pides la baja, se borran tus datos.</p>
@@ -346,6 +405,7 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
   <button class="big" id="gp-go">Enviar solicitud</button>
   <button class="big sec g-out">Salir</button>
  </div>
+ <div id="g-sreq" class="gv hide"><div class="gbox">Tu cuenta está registrada para el <b>Benchmark</b>. <b>Estadísticas y competición</b> necesita su propia aprobación del administrador.</div><button class="big" id="gs-go">Solicitar acceso a Estadísticas</button><button class="big sec g-out">Salir</button></div>
  <div id="g-wait" class="gv hide">
   <div class="gbox">⏳ <b>Solicitud pendiente de aprobación</b><br>Cuenta: <span id="gw-mail"></span><br>Cuando el administrador la apruebe, podrás entrar. Vuelve a abrir la app o pulsa «Comprobar de nuevo».</div>
   <button class="big" id="gw-again">Comprobar de nuevo</button><button class="big sec g-out">Salir</button>
@@ -356,8 +416,95 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
 </div></div>
 <div id="uadmv" class="hide"><div class="in">
  <div class="vhead"><h2>👤 Usuarios</h2><button id="uaclose">✕</button></div>
- <button class="big sec" id="uarefresh">↻ Actualizar lista</button>
+ <div class="row"><button class="big sec" id="uarefresh">↻ Actualizar lista</button><button class="big sec" id="uaxl">⬇ Exportar a Excel</button></div>
+ <details class="card" style="margin-top:10px"><summary><b>🎯 Hoja de Benchmark (Google Sheets)</b></summary>
+  <div class="xt">Dirección del script publicado en la hoja <i>CURLING › Benchmark › Benchmark · Stats Curling</i>. Cada benchmark enviado se añade allí como una fila.</div>
+  <input id="uaurl" placeholder="https://script.google.com/macros/s/…/exec"><button class="big" id="uaurlok">Guardar dirección</button><div class="xt" id="uaurlm"></div></details>
  <div id="uab"></div>
+</div></div>
+<div id="hub" class="hide"><div class="hin">
+ <div class="ghead"><img src="icon-192.png" alt=""><div><h1>Stats Curling</h1><div class="xt">Elige a qué quieres entrar</div></div></div>
+ <button class="htile" data-go="stats"><svg viewBox="0 0 64 64" class="hic"><rect x="6" y="34" width="9" height="22" rx="2" fill="#1f6feb"/><rect x="20" y="24" width="9" height="32" rx="2" fill="#5b9dff"/><rect x="34" y="14" width="9" height="42" rx="2" fill="#1f6feb"/><circle cx="51" cy="18" r="9" fill="#9aa5b1"/><circle cx="51" cy="18" r="6.5" fill="#d62828"/><path d="M47 8 q4-5 8 0" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M6 30 L24 20 L38 11" stroke="#f2c500" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+  <span><b>Estadísticas y competición</b><small>Registro de partidos, efectividad, PDF y Excel, competiciones y DSC.</small><em class="tag tlock">🔒 Requiere cuenta</em></span></button>
+ <button class="htile" data-go="board"><svg viewBox="0 0 64 64" class="hic"><rect x="4" y="4" width="56" height="56" rx="8" fill="#eef4ff"/><circle cx="32" cy="26" r="18" fill="#cfe0f5" stroke="#7a8fa8"/><circle cx="32" cy="26" r="12" fill="#fff" stroke="#7a8fa8"/><circle cx="32" cy="26" r="6" fill="#f7c6c6" stroke="#7a8fa8"/><circle cx="25" cy="22" r="4" fill="#d62828" stroke="#333"/><circle cx="40" cy="30" r="4" fill="#f2c500" stroke="#333"/><path d="M14 54 Q24 40 34 34" stroke="#1f6feb" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 32 l5 1 -2 5" stroke="#1f6feb" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span><b>Pizarra de curling</b><small>Mueve las piedras, dibuja líneas, flechas, círculos y texto, y comparte foto o vídeo.</small><em class="tag tfree">Gratis</em></span></button>
+ <button class="htile" data-go="bench"><svg viewBox="0 0 64 64" class="hic"><circle cx="32" cy="32" r="26" fill="#fff4d6" stroke="#f2c500" stroke-width="3"/><circle cx="32" cy="32" r="17" fill="#fff" stroke="#f07f13" stroke-width="3"/><circle cx="32" cy="32" r="8" fill="#d62828"/><path d="M46 12 L33 31" stroke="#1b2430" stroke-width="3" stroke-linecap="round"/><path d="M44 8 l6 2 -2 6" stroke="#1b2430" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+  <span><b>Benchmark</b><small>Registra tus series de draws, guardias, take outs y peels y mira tu evolución.</small><em class="tag tfree">Gratis · con registro y aprobación</em></span></button>
+ <button class="htile" data-go="labs"><svg viewBox="0 0 64 64" class="hic"><rect x="4" y="4" width="56" height="56" rx="12" fill="#f3ecff"/><path d="M25 10h14M28 10v16L15 49a5 5 0 0 0 4.4 7.5h25.2A5 5 0 0 0 49 49L36 26V10" fill="none" stroke="#7b3fbf" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 44h24l4 7H16z" fill="#c3a1e6"/><circle cx="27" cy="38" r="2.5" fill="#7b3fbf"/><circle cx="35" cy="33" r="2" fill="#7b3fbf"/></svg>
+  <span><b>Labs Curling</b><small>Biomecánica, viaje de la piedra y análisis avanzado.</small><em class="tag tsoon">Próximamente</em></span></button>
+ <div class="xt" style="margin-top:22px">© 2026 Mikel Unanue. Todos los derechos reservados. Prohibido compartir esta aplicación, su enlace o sus documentos sin el consentimiento del autor.</div>
+</div></div>
+<div id="pz" class="hide">
+ <div class="pzbar"><button id="pzhome" title="Inicio">🏠</button><b>Pizarra de curling</b><button id="pzrec" title="Grabar un vídeo de la pizarra">🎥 Vídeo</button><button id="pzsnap" class="pri">📸 Foto</button></div>
+ <div class="pzwrap">
+  <div class="pzside">
+   <div class="pztools" id="pztools">
+    <button data-t="move" title="Mover piedras">✋<small>Mover</small></button><button data-t="free" title="Trazo libre">✏️<small>Trazo</small></button><button data-t="line" title="Línea">➖<small>Línea</small></button><button data-t="arrow" title="Flecha">↗️<small>Flecha</small></button><button data-t="circle" title="Círculo">⭕<small>Círculo</small></button><button data-t="text" title="Texto">🔤<small>Texto</small></button><button data-t="erase" title="Borrar">🧽<small>Borrar</small></button>
+   </div>
+   <div class="row pzrow"><div class="pzcolors" id="pzcolors"><button data-c="#d62828"></button><button data-c="#1f5fd1"></button><button data-c="#1b2430"></button><button data-c="#2a9d4b"></button><button data-c="#f07f13"></button><button data-c="#e64b9a"></button></div>
+    <select id="pzw" title="Grosor"><option value="0.1">Fino</option><option value="0.16" selected>Medio</option><option value="0.28">Grueso</option></select></div>
+   <div class="row pzrow"><button id="pzundo">↶ Deshacer</button><button id="pzclr">Borrar dibujos</button><button id="pzreset">Piedras a la bandeja</button></div>
+   <div class="pztray"><div class="pzt" id="pztr0"></div><div class="pzt" id="pztr1"></div></div>
+   <details id="pzmore"><summary>⚙ Más opciones: vista, colores, guardar y abrir</summary>
+    <div class="row pzrow"><div id="pzview" class="pzseg"><button data-v="casa">Casa</button><button data-v="amp">Casa y guardias</button><button data-v="hog">Hasta la hog</button></div>
+     <label class="pznl"><input type="checkbox" id="pznum"> Números</label></div>
+    <div class="lbl">Color de las piedras</div><div class="pzcols" id="pzc0"></div><div class="pzcols" id="pzc1" style="margin-top:5px"></div>
+    <div class="row pzrow"><button id="pzsave">💾 Guardar situación</button><button id="pzopen">📂 Abrir</button></div>
+   </details>
+   <div class="msg" id="pzmsg"></div>
+  </div>
+  <div class="pzbox"><svg id="pzsvg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg></div>
+ </div>
+ <div id="pztxt" class="hide pzpop"><div class="pzpin"><div class="lbl" style="margin-top:0">Texto</div><input id="pztxtin" maxlength="60" placeholder="Ej.: Draw al 4 pies"><div class="row" style="margin-top:8px"><select id="pztxtsz"><option value="0.6">Pequeño</option><option value="0.9" selected>Mediano</option><option value="1.4">Grande</option></select><button id="pztxtno">Cancelar</button><button id="pztxtok" class="pri">Poner</button></div></div></div>
+ <div id="pzsv" class="hide pzpop"><div class="pzpin"><div class="lbl" style="margin-top:0">Nombre de la situación</div><input id="pzsvname" maxlength="60" placeholder="Ej.: End 6 · última piedra"><div class="row" style="margin-top:8px"><button id="pzsvno">Cancelar</button><button id="pzsvok" class="pri">Guardar</button></div></div></div>
+ <div id="pzo" class="hide pzpop"><div class="pzpin"><div class="vhead"><b>Situaciones guardadas</b><button id="pzoclose">✕</button></div><div id="pzolist"></div></div></div>
+</div>
+<div id="bench" class="hide">
+ <div class="pzbar"><button id="bmhome" title="Inicio">🏠</button><b>Benchmark</b><button id="bmav" class="avb" title="Mi perfil"><img class="avimg" alt=""><span id="bmwho"></span></button></div>
+ <div class="bmin">
+  <div id="bmtabs" class="pzseg" style="margin-top:10px"><button data-t="new" class="on">➕ Nuevo benchmark</button><button data-t="hist">📈 Mis resultados</button></div>
+  <div class="msg" id="bmpend"></div>
+  <div id="bmnew">
+   <div class="card">
+    <div class="row"><div style="flex:2"><div class="lbl">Lugar (localidad de la pista)</div><input id="bmplace" list="bmplaces" placeholder="Ej.: Jaca"><datalist id="bmplaces"></datalist></div>
+     <div><div class="lbl">Fecha</div><input id="bmdate" type="date"></div></div>
+    <div class="lbl">Rotación</div><div class="chips" id="bmrot"></div><div class="xt" id="bmrotinfo"></div>
+    <div class="lbl">Auxiliares</div><div class="chips bmauxc" id="bmaux"></div>
+   </div>
+   <div class="card">
+    <div class="lbl" style="margin-top:0">Medición</div><select id="bmmeas"></select>
+    <div id="bmdef"></div>
+    <div class="lbl">Número de repeticiones</div>
+    <div class="bmrow"><span class="bmlab">Repeticiones</span><button class="bmrstep" data-d="-1">−</button><input id="bmreps" type="number" inputmode="numeric" min="1" placeholder="Ej.: 10"><button class="bmrstep" data-d="1">+</button></div>
+    <div id="bmscore"></div>
+    <div class="bmsum" id="bmsum"></div>
+   </div>
+   <button class="big" id="bmsend">Enviar benchmark</button>
+  </div>
+  <div id="bmres" class="hide">
+   <div id="bmresb"></div>
+   <div class="msg" id="bmsent"></div>
+   <button class="big" id="bmpdf" style="margin-top:8px">📄 Mi informe PDF (todos mis benchmarks)</button>
+   <div class="row"><button class="big sec" id="bmshare">📤 Compartir resultado</button><button class="big sec" id="bmagain">➕ Otro benchmark</button></div>
+  </div>
+  <div id="bmhist" class="hide">
+   <button class="big sec" id="bmpdf2" style="margin-top:10px">📄 Mi informe PDF (todos mis benchmarks)</button>
+   <select id="bmhf" style="margin-top:10px"></select>
+   <div id="bmhl"></div>
+  </div>
+  <div class="xt" style="margin-top:20px">© 2026 Mikel Unanue. Todos los derechos reservados.</div>
+ </div>
+</div>
+<div id="avm" class="hide pzpop"><div class="pzpin">
+ <div class="vhead"><b>Mi perfil</b><button id="avclose">✕</button></div>
+ <div class="avbig"><img id="avprev" alt=""><div><button id="avpick" class="pri">📷 Elegir foto</button><button id="avdel">Quitar foto</button></div></div>
+ <input type="file" id="avfile" accept="image/*" class="hide">
+ <div class="lbl">Nombre y apellidos</div><input id="avname" maxlength="100">
+ <div class="lbl">Club o federación</div><input id="avclub" maxlength="100">
+ <div class="xt" id="avmail"></div>
+ <div class="msg" id="avmsg"></div>
+ <div class="row" style="margin-top:8px"><button id="avno">Cancelar</button><button id="avok" class="pri">Guardar</button></div>
+ <button class="big sec g-out" style="margin-top:10px">Cerrar sesión</button>
 </div></div>
 <main>
 <section id="tiros">
@@ -888,12 +1035,12 @@ $("sok").onclick=function(){var v=$("sin").value.trim();if(!v){$("sout").textCon
 /* ---------- Dobles mixto: piedras colocadas (normal / power play) ---------- */
 // Normal: piedra del hammer con su borde trasero en el borde trasero del 4 pies; guardia central a medio camino entre la hog y la casa.
 // Power play: piedra del hammer con el borde trasero en la T-line, partida entre el 8 y el 12 pies; guardia en la línea piedra-hack, misma distancia.
-var SR=0.48,GY=(YHOG+6)/2,HACK=126;
+var PSR=0.48,GY=(YHOG+6)/2,HACK=126;
 function placeSet(e){
  var h=hammerOf(e),cfg=S.endset[e]||{pp:0};if(h!==0&&h!==1)return false;
  var L=(S.boards[e]||[]).filter(function(x){return x.n!==0}),hs,gs;
- if(cfg.pp){var sd=cfg.side==="R"?1:-1;hs={x:4*sd,y:SR};gs={x:Math.round(4*sd*(HACK-GY)/(HACK-SR)*100)/100,y:GY}}
- else{hs={x:0,y:-2+SR};gs={x:0,y:GY}}
+ if(cfg.pp){var sd=cfg.side==="R"?1:-1;hs={x:4*sd,y:PSR};gs={x:Math.round(4*sd*(HACK-GY)/(HACK-PSR)*100)/100,y:GY}}
+ else{hs={x:0,y:-2+PSR};gs={x:0,y:GY}}
  L.unshift({t:h,n:0,x:hs.x,y:hs.y},{t:1-h,n:0,x:gs.x,y:gs.y});S.boards[e]=L;S.base=S.base||{};S.base[e]=JSON.parse(JSON.stringify(L.filter(function(x){return x.n===0})));S.bsel=-1;return true
 }
 function ppUsed(t,except){var r=null;Object.keys(S.endset).forEach(function(e){var c=S.endset[e];if(e!==except&&c&&c.pp&&hammerOf(e)===t)r=e});return r}
@@ -1596,21 +1743,48 @@ function compPdf(R,P,np,need,gy,sy,cut,fx){var c=R.c,y,team=R.ms.length?R.ms[0].
  sy(y)}
 
 /* ---------- Puerta de acceso (la lógica de Firebase está en el módulo del final) ---------- */
+function benchOk(s){return s==="approved"||s==="bench"||s==="benchpend"}
 var GATE={ADMIN:"mikel.unanue.zabala@gmail.com",KEY:"statsCurlingAuth",esc:esc,
  cache:function(){try{return JSON.parse(localStorage.getItem(this.KEY)||"null")}catch(e){return null}},
- clear:function(){try{localStorage.removeItem(this.KEY)}catch(e){}$("uadm").className=$("uadm2").className="big sec hide";$("sess").innerHTML=""},
- view:function(v,msg){$("gate").className="";document.querySelectorAll("#gate .gv").forEach(function(d){d.className="gv"+(d.id==="g-"+v?"":" hide")});
+ clear:function(){try{localStorage.removeItem(this.KEY)}catch(e){}$("hav").className="hide";$("uadm").className=$("uadm2").className="big sec hide";$("sess").innerHTML=""},
+ mode:null,cur:{v:"load"},
+ view:function(v,msg){this.cur={v:v,msg:msg};if(!this.mode){$("gate").className="hide";return}$("gate").className="";this.texts();document.querySelectorAll("#gate .gv").forEach(function(d){d.className="gv"+(d.id==="g-"+v?"":" hide")});
   if(v==="no")$("g-not").textContent=msg||"";else if(v==="load")$("g-loadm").textContent=msg||"Comprobando tu acceso…";this.msg(v==="no"||v==="load"?"":(msg||""))},
+ texts:function(){var b=this.mode==="bench";$("gsub").textContent=b?"Benchmark · registro con aprobación":"Estadísticas y competición";
+  $("gintro").innerHTML=b?"El <b>Benchmark</b> es gratuito. Regístrate una vez (o entra con tu cuenta). El administrador aprobará tu registro y después podrás enviar tus benchmarks.":"";
+  var w=document.querySelector("#g-reg .xt");if(w)w.textContent=b?"Tu cuenta quedará pendiente hasta que el administrador apruebe tu acceso al Benchmark.":"Tu cuenta quedará pendiente hasta que el administrador la apruebe."},
+ route:function(u,d,err,adm){this.U=u;this.D=d;this.ERR=err;this.ADM=!!adm;this.ok=true;var md=this.mode;
+  if(!u){this.clear();if(md==="bench")benchClose(true);this.view("login");return}
+  if(err){var c=this.cache();
+   if(md==="stats"){if(c&&c.uid===u.uid&&c.status==="approved")this.enter(u,c,adm);else this.view("login","No se ha podido comprobar tu acceso. Revisa la conexión a internet.")}
+   else if(md==="bench"){if(c&&c.uid===u.uid&&benchOk(c.status)){$("gate").className="hide";benchEnter(u,c)}else this.view("login","No se ha podido comprobar tu acceso. Revisa la conexión a internet.")}
+   else this.view("load");return}
+  if(!d){this.view("prof");$("gp-name").value=u.displayName||"";$("gp-mail").textContent=u.email;return}
+  if(d.status!=="approved"){try{var cc=this.cache()||{};if(cc.uid!==u.uid||cc.status!=="approved")localStorage.setItem(this.KEY,JSON.stringify({uid:u.uid,email:u.email,name:d.name||"",club:d.club||"",status:d.status,ts:Date.now()}))}catch(e){}}
+  if(d.status==="disabled"){this.view("no","Tu acceso está desactivado.");return}
+  if(md==="bench"){if(benchOk(d.status)){if(d.status==="approved")this.enter(u,d,adm);$("gate").className="hide";benchEnter(u,d);if(window.FBX)FBX.track();return}
+   if(d.status==="pending"||d.status==="pendbench"){this.view("wait");$("gw-mail").textContent=u.email}else this.view("no","Tu solicitud de acceso al Benchmark no ha sido aprobada.");return}
+  if(d.status==="approved"){this.enter(u,d,adm);if(md==="stats"&&window.FBX)FBX.track();return}
+  if(!md){this.view("load");return}
+  if(d.status==="pending"||d.status==="benchpend"){this.view("wait");$("gw-mail").textContent=u.email}
+  else if(d.status==="bench"||d.status==="pendbench")this.view("sreq");
+  else this.view("no","Tu solicitud de acceso a Estadísticas no ha sido aprobada.")},
+ go:function(m){this.mode=m;if(this.ok)this.route(this.U,this.D,this.ERR,this.ADM);
+  else{var c=this.cache();if(m==="stats"&&c&&c.status==="approved")$("gate").className="hide";else if(m==="bench"&&c&&benchOk(c.status)){$("gate").className="hide";benchEnter({uid:c.uid,email:c.email},c)}else this.view(this.cur.v,this.cur.msg)}},
+ home:function(){this.mode=null;$("gate").className="hide";benchClose(true);hubShow()},
  msg:function(t,ok){var e=$("g-msg");e.textContent=t||"";e.className="msg"+(ok?" ok":"")},
- enter:function(u,d,adm){try{localStorage.setItem(this.KEY,JSON.stringify({uid:u.uid,email:u.email,name:d.name||"",status:"approved",ts:Date.now()}))}catch(e){}
-  $("gate").className="hide";$("uadm").className=$("uadm2").className=adm?"big sec":"big sec hide";
-  $("sess").innerHTML="Sesión: "+esc(u.email)+' · <a href="#" id="sout">Cerrar sesión</a>';$("sout").onclick=function(e){e.preventDefault();var b=document.querySelector(".g-out");if(b)b.click()}},
+ enter:function(u,d,adm){var un=d.until&&d.until.toDate?d.until.toDate().getTime():(typeof d.until==="number"?d.until:(d.until&&d.until.seconds?d.until.seconds*1000:null));
+  try{localStorage.setItem(this.KEY,JSON.stringify({uid:u.uid,email:u.email,name:d.name||"",status:"approved",ts:Date.now(),plan:d.plan||"",until:un}))}catch(e){}
+  accSet(adm?"":(d.plan||""),adm?null:un);
+  if(this.mode!=="bench")$("gate").className="hide";$("uadm").className=$("uadm2").className=adm?"big sec":"big sec hide";$("hav").className="";if(window.avPaint)avPaint();
+  $("sess").innerHTML="Sesión: "+esc(u.email)+' · <a href="#" id="sout">Cerrar sesión</a>';$("sout").onclick=function(e){e.preventDefault();var b=document.querySelector(".g-out");if(b)b.click()};accSet(ACC.plan,ACC.until)},
  form:function(p){var d={name:$(p+"-name").value.trim(),club:$(p+"-club").value.trim(),role:$(p+"-role").value};
   if(!d.name||!d.club||!d.role){this.msg("Rellena nombre, club o federación y función.");return null}
   if(!$(p+"-ok").checked){this.msg("Para continuar, acepta el aviso de privacidad.");return null}return d}};
 $("gl-reg").onclick=function(e){e.preventDefault();GATE.view("reg")};
 $("gr-back").onclick=function(e){e.preventDefault();GATE.view("login")};
-(function(){var c=GATE.cache();if(c&&c.status==="approved"){$("gate").className="hide";$("sess").textContent="Sesión: "+c.email}else GATE.view("load");
+$("ghome").onclick=function(){GATE.home()};
+(function(){var c=GATE.cache();if(c&&c.status==="approved"){$("gate").className="hide";$("sess").textContent="Sesión: "+c.email;$("hav").className="";setTimeout(function(){if(window.avPaint)avPaint()},0)}else GATE.view("load");
  setTimeout(function(){if(!window.FBOK&&$("gate").className!=="hide")GATE.view("load","Para entrar la primera vez necesitas conexión a internet. Conéctate y vuelve a abrir la app.")},12000)})();
 
 /* ---------- Pantalla ancha (ordenador o tableta en horizontal) y atajos de teclado ---------- */
@@ -1620,7 +1794,7 @@ document.addEventListener("keydown",function(e){
  if(e.ctrlKey||e.metaKey||e.altKey)return;var t=e.target,tg=t&&t.tagName;
  if(tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT"||(t&&t.isContentEditable))return;
  if($("tiros").classList.contains("hide"))return;
- var ov=["gate","start","hist","vidm","attv","cform","cdsc","uadmv","tform","dlg","guide"];for(var i=0;i<ov.length;i++){var el=$(ov[i]);if(el&&!el.classList.contains("hide")&&el.offsetParent!==null)return}
+ var ov=["gate","start","hist","vidm","attv","cform","cdsc","uadmv","tform","dlg","guide","hub","pz"];for(var i=0;i<ov.length;i++){var el=$(ov[i]);if(el&&!el.classList.contains("hide")&&el.offsetParent!==null)return}
  var k=e.key,idx={"x":0,"X":0,"0":1,"1":2,"2":3,"3":4,"4":5,"5":6}[k];
  if(idx!==undefined){var b=document.querySelectorAll("#c-score button")[idx];if(!b)return;e.preventDefault();
   if(b.classList.contains("off")){var mm=$("scmsg");mm.textContent="Esa puntuación no existe para este tiro según la guía.";mm.style.display="block";return}
@@ -1628,10 +1802,435 @@ document.addEventListener("keydown",function(e){
  if(k==="Enter"){e.preventDefault();$("add").click()}});
 
 /* ---------- Bloqueo del scroll de fondo: solo mientras haya una ventana encima abierta ---------- */
-(function(){var OV=["gate","start","hist","vidm","guide","tform","attv","cform","cdsc","uadmv"];
+(function(){var OV=["gate","start","hist","vidm","guide","tform","attv","cform","cdsc","uadmv","hub","pz"];
  function sync(){var any=OV.some(function(id){var e=$(id);return e&&!e.classList.contains("hide")});var v=any?"hidden":"";if(document.body.style.overflow!==v)document.body.style.overflow=v}
  var mo=new MutationObserver(sync);OV.forEach(function(id){var e=$(id);if(e)mo.observe(e,{attributes:true,attributeFilter:["class"]})});
  mo.observe(document.body,{attributes:true,attributeFilter:["style"]});sync()})();
+
+/* ---------- Acceso por plan y fecha («acceso hasta») ---------- */
+var PLANS={"":"Sin plan","prueba":"Prueba","individual":"Individual","equipo":"Equipo / club","federacion":"Federación","cortesia":"Cortesía"};
+var ACC={plan:"",until:null,expired:false};
+function fdate(t){var d=new Date(t);return("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)+"/"+d.getFullYear()}
+function accSet(plan,until){var now=Date.now(),exp=!!(until&&now>until),days=until?Math.ceil((until-now)/86400000):null;ACC={plan:plan,until:until,expired:exp,days:days};
+ var b=$("accban");if(exp){b.className="bad";b.innerHTML="⛔ Tu acceso caducó el <b>"+fdate(until)+"</b>. Puedes consultar y descargar tus partidos guardados, pero no crear partidos nuevos ni registrar tiros. Para renovarlo escribe a "+esc(GATE.ADMIN)+"."}
+ else if(until&&days<=15){b.className="warn";b.innerHTML="⏳ Tu acceso"+(plan?" ("+esc(PLANS[plan]||plan)+")":"")+" caduca el <b>"+fdate(until)+"</b> ("+(days<=1?"mañana":"en "+days+" días")+")."}
+ else{b.className="hide";b.innerHTML=""}
+ var ss=$("sess");if(ss&&ss.innerHTML&&plan!==undefined){var t=ss.querySelector(".splan");if(!t){t=document.createElement("div");t.className="splan";ss.appendChild(t)}
+  t.textContent=plan||until?"Plan: "+(PLANS[plan]||"—")+(until?" · acceso hasta "+fdate(until):" · sin caducidad"):""}}
+function accBlocked(){if(!ACC.expired)return false;dialog("Acceso caducado","Tu acceso caducó el "+fdate(ACC.until)+". Puedes ver y descargar tus partidos guardados, pero no crear partidos ni registrar tiros nuevos. Para renovarlo escribe a "+GATE.ADMIN+".",[{t:"Entendido",v:1,pri:true}]);return true}
+(function(){var c=GATE.cache();if(c&&c.status==="approved"&&c.email!==GATE.ADMIN)accSet(c.plan||"",c.until||null)})();
+// Bloqueo de crear partido y añadir tiro cuando el acceso ha caducado (se intercepta antes que el botón)
+["go","add"].forEach(function(id){$(id).addEventListener("click",function(e){if(accBlocked()){e.stopImmediatePropagation();e.preventDefault()}},true)});
+/* ---------- 📸 Captura de pantalla para descargar o compartir ---------- */
+function loadCap(){return window.html2canvas?Promise.resolve():new Promise(function(res,rej){var s=document.createElement("script");s.src="captura.js";s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+$("snap").onclick=function(){var btn=this;btn.disabled=true;btn.textContent="⏳";
+ loadCap().then(function(){var W=window.innerWidth,H=window.innerHeight;
+  return html2canvas(document.body,{x:window.scrollX,y:window.scrollY,width:W,height:H,windowWidth:document.documentElement.clientWidth,windowHeight:H,scale:Math.min(2,window.devicePixelRatio||1),backgroundColor:"#ffffff",useCORS:true,logging:false,
+   ignoreElements:function(el){return el.id==="snap"||el.id==="copy"},
+   onclone:function(doc){doc.querySelectorAll("details:not([open])").forEach(function(dt){Array.prototype.slice.call(dt.children).forEach(function(ch){if(ch.tagName!=="SUMMARY")ch.remove()})});
+    doc.querySelectorAll("summary").forEach(function(s){s.style.listStyle="none";s.style.display="block"});
+    var st=doc.createElement("style");st.textContent="button,.chips button{white-space:nowrap}";doc.head.appendChild(st)}})})
+ .then(function(cv){var fh=Math.round(34*cv.width/window.innerWidth),out=document.createElement("canvas");out.width=cv.width;out.height=cv.height+fh;var g=out.getContext("2d");
+  g.fillStyle="#fff";g.fillRect(0,0,out.width,out.height);g.drawImage(cv,0,0);g.fillStyle="#1f6feb";g.fillRect(0,cv.height,out.width,fh);
+  g.fillStyle="#fff";g.font="600 "+Math.round(fh*0.42)+"px system-ui,sans-serif";g.textBaseline="middle";
+  var d=new Date(),ds=fdate(d.getTime())+" "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
+  g.fillText("Stats Curling · "+ds,fh*0.4,cv.height+fh/2);g.font=Math.round(fh*0.32)+"px system-ui,sans-serif";g.textAlign="right";g.fillText("© 2026 Mikel Unanue",out.width-fh*0.4,cv.height+fh/2);
+  return new Promise(function(res){out.toBlob(function(b){res(b)},"image/png")})})
+ .then(function(blob){btn.disabled=false;btn.textContent="📸";if(!blob)throw 0;
+  var name="StatsCurling_"+new Date().toISOString().slice(0,16).replace(/[:T]/g,"-")+".png",file=new File([blob],name,{type:"image/png"});
+  var canSh=navigator.canShare&&navigator.canShare({files:[file]});
+  dialog("Captura de pantalla","Se ha hecho la captura de lo que se ve ahora en pantalla. ¿Qué quieres hacer?",(canSh?[{t:"📤 Compartir (WhatsApp, correo, redes…)",v:"sh",pri:true}]:[]).concat([{t:"⬇ Descargar imagen",v:"dl",pri:!canSh},{t:"Cancelar",v:null}])).then(function(v){
+   if(v==="sh")navigator.share({files:[file],title:"Stats Curling"}).catch(function(){});else if(v==="dl")dl(blob,name)})})
+ .catch(function(){btn.disabled=false;btn.textContent="📸";dialog("Captura de pantalla","No se ha podido hacer la captura. La primera vez necesita conexión a internet para cargar la herramienta.",[{t:"Entendido",v:1,pri:true}])})};
+
+/* =====================================================================
+   Pantalla de inicio (3 accesos) y Pizarra de curling (gratuita)
+   ===================================================================== */
+function hubShow(){$("hub").className="";$("pz").className="hide"}
+function hubGo(w){if(w==="labs"){dialog("Labs Curling","Labs Curling está en desarrollo y estará disponible próximamente desde aquí.",[{t:"Entendido",v:1,pri:true}]);return}if(w==="stats"){$("hub").className="hide";GATE.go("stats")}else if(w==="board"){$("hub").className="hide";GATE.mode=null;pzOpen()}else if(w==="bench"){$("hub").className="hide";GATE.go("bench")}}
+document.querySelectorAll("#hub .htile").forEach(function(b){b.onclick=function(){hubGo(b.dataset.go)}});
+$("home").onclick=function(){GATE.home()};
+
+/* ---------- Pizarra ---------- */
+var PZK="statsCurlingPizarra",PZ=null,PZH=[],PZT="move",PZC="#d62828",PZW=0.16,PZSEL=null,PZDRAG=null,PZNEW=null;
+function pzFresh(){var st=[];[0,1].forEach(function(t){for(var n=1;n<=8;n++)st.push({t:t,n:n,on:false,x:0,y:0})});return{v:1,colors:["rojo","amarillo"],nums:true,view:"amp",stones:st,shapes:[],name:""}}
+function pzLoad(){try{PZ=JSON.parse(localStorage.getItem(PZK)||"null")}catch(e){PZ=null}if(!PZ||!PZ.stones)PZ=pzFresh()}
+function pzSave(){try{localStorage.setItem(PZK,JSON.stringify(PZ))}catch(e){}}
+function pzPush(){PZH.push(JSON.stringify(PZ));if(PZH.length>60)PZH.shift()}
+function pzUndo(){if(!PZH.length)return;PZ=JSON.parse(PZH.pop());pzSave();pzDraw()}
+var PZV={amp:[-7.6,-8.2,15.2,31],casa:[-7.4,-7.4,14.8,14.8],hog:[-7.6,-8.2,15.2,42]};
+function pzCol(t){var c=COLS[PZ.colors[t]]||COLS.rojo;return c[1]}
+function pzSvgInner(forImg){var v=PZV[PZ.view]||PZV.amp,y0=v[1],y1=v[1]+v[3],h="";
+ h+='<rect x="'+v[0]+'" y="'+y0+'" width="'+v[2]+'" height="'+v[3]+'" fill="#dfe6ee"/>';
+ h+='<rect x="-7.25" y="'+y0+'" width="14.5" height="'+(y1-y0)+'" fill="#fff"/>';
+ h+='<rect x="-7.25" y="'+y0+'" width="14.5" height="'+(-6-y0)+'" fill="#eceff3"/>';
+ [[6,"#cfe0f5"],[4,"#ffffff"],[2,"#f7c6c6"],[0.5,"#ffffff"]].forEach(function(r){h+='<circle cx="0" cy="0" r="'+r[0]+'" fill="'+r[1]+'" stroke="#7a8fa8" stroke-width="0.06"/>'});
+ h+='<line x1="-7.25" y1="0" x2="7.25" y2="0" stroke="#7a8fa8" stroke-width="0.05"/><line x1="0" y1="'+y0+'" x2="0" y2="'+y1+'" stroke="#7a8fa8" stroke-width="0.05"/>';
+ h+='<line x1="-7.25" y1="-6" x2="7.25" y2="-6" stroke="#36465a" stroke-width="0.09"/>';
+ if(y1>21)h+='<line x1="-7.25" y1="21" x2="7.25" y2="21" stroke="#d62828" stroke-width="0.14"/>';
+ if(y1>33)h+='<text x="0" y="'+(y1-0.6)+'" font-size="0.55" text-anchor="middle" fill="#8a96a6">zona de guardias · hog line en rojo</text>';
+ // dibujos
+ PZ.shapes.forEach(function(s,i){var c=s.c||"#d62828",w=s.w||0.16,hit=forImg?'':' data-i="'+i+'"',o;
+  if(s.k==="free"){o='<path d="M'+s.p.map(function(q){return q[0].toFixed(2)+" "+q[1].toFixed(2)}).join(" L")+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"';h+=o+hit+'/>';if(!forImg)h+=o.replace('stroke="'+c+'"','stroke="transparent"').replace('stroke-width="'+w+'"','stroke-width="0.8"')+hit+' class="pzhit"/>'}
+  else if(s.k==="line"||s.k==="arrow"){h+='<line x1="'+s.a[0]+'" y1="'+s.a[1]+'" x2="'+s.b[0]+'" y2="'+s.b[1]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"'+(s.k==="arrow"?' marker-end="url(#pzar'+i+')"':'')+hit+'/>';
+   if(s.k==="arrow")h+='<defs><marker id="pzar'+i+'" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="'+c+'"/></marker></defs>';
+   if(!forImg)h+='<line x1="'+s.a[0]+'" y1="'+s.a[1]+'" x2="'+s.b[0]+'" y2="'+s.b[1]+'" stroke="transparent" stroke-width="0.8"'+hit+' class="pzhit"/>'}
+  else if(s.k==="circle"){h+='<circle cx="'+s.a[0]+'" cy="'+s.a[1]+'" r="'+Math.max(0.1,s.r)+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"'+hit+'/>';if(!forImg)h+='<circle cx="'+s.a[0]+'" cy="'+s.a[1]+'" r="'+Math.max(0.1,s.r)+'" fill="none" stroke="transparent" stroke-width="0.8"'+hit+' class="pzhit"/>'}
+  else if(s.k==="text"){h+='<text x="'+s.a[0]+'" y="'+s.a[1]+'" font-size="'+(s.fs||0.9)+'" font-weight="700" fill="'+c+'" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="0.12"'+hit+(forImg?'':' class="pzhit"')+'>'+esc(s.s)+'</text>'}});
+ // piedras
+ PZ.stones.forEach(function(st,i){if(!st.on)return;var c=pzCol(st.t),sel=PZSEL===i;
+  h+='<g'+(forImg?'':' data-s="'+i+'"')+' class="pzst"><circle cx="'+st.x+'" cy="'+st.y+'" r="0.48" fill="#9aa5b1" stroke="#333" stroke-width="0.04"/><circle cx="'+st.x+'" cy="'+st.y+'" r="0.36" fill="'+c+'" stroke="'+(sel?"#1f6feb":"rgba(0,0,0,.35)")+'" stroke-width="'+(sel?0.12:0.04)+'"/>'+
+   (PZ.nums?'<text x="'+st.x+'" y="'+st.y+'" dy="0.15" font-size="0.42" font-weight="700" text-anchor="middle" fill="'+(PZ.colors[st.t]==="amarillo"?"#111":"#fff")+'" style="pointer-events:none">'+st.n+'</text>':'')+'</g>'});
+ if(PZNEW)h+=PZNEW;
+ return h}
+function pzDraw(){var v=PZV[PZ.view]||PZV.amp,s=$("pzsvg");s.setAttribute("viewBox",v.join(" "));s.innerHTML=pzSvgInner(false);
+ // bandeja
+ [0,1].forEach(function(t){var el=$("pztr"+t);el.innerHTML="";var c=pzCol(t);
+  PZ.stones.forEach(function(st,i){if(st.t!==t||st.on)return;var b=document.createElement("button");b.className="pzs"+(PZSEL===i?" on":"");b.style.background=c;b.style.color=PZ.colors[t]==="amarillo"?"#111":"#fff";b.textContent=PZ.nums?st.n:"";
+   b.onclick=function(){PZSEL=PZSEL===i?null:i;PZT="move";pzTools();pzDraw();$("pzmsg").textContent=PZSEL===i?"Toca en la calle dónde colocar la piedra.":""};el.appendChild(b)});
+  if(!el.children.length)el.innerHTML='<span class="xt">todas en la calle</span>'});
+ ["pzc0","pzc1"].forEach(function(id,t){var el=$(id);el.innerHTML="";COLK.forEach(function(k){if(k==="blanco")return;var b=document.createElement("button");b.className="pzcol"+(PZ.colors[t]===k?" on":"");b.style.background=COLS[k][1];b.title=COLS[k][0];
+  b.onclick=function(){pzPush();if(PZ.colors[1-t]===k)PZ.colors[1-t]=PZ.colors[t];PZ.colors[t]=k;pzSave();pzDraw()};el.appendChild(b)})});
+ $("pznum").checked=!!PZ.nums;document.querySelectorAll("#pzview button").forEach(function(b){b.className=b.dataset.v===PZ.view?"on":""})}
+function pzTools(){document.querySelectorAll("#pztools button[data-t]").forEach(function(b){b.className=b.dataset.t===PZT?"on":""});
+ document.querySelectorAll("#pzcolors button").forEach(function(b){b.className=b.dataset.c===PZC?"on":""});
+ $("pzsvg").style.cursor=PZT==="move"?"grab":(PZT==="erase"?"not-allowed":"crosshair")}
+function pzPt(e){var s=$("pzsvg"),p=s.createSVGPoint();p.x=e.clientX;p.y=e.clientY;p=p.matrixTransform(s.getScreenCTM().inverse());return[Math.round(p.x*100)/100,Math.round(p.y*100)/100]}
+function pzInSheet(p){var v=PZV[PZ.view]||PZV.amp;return p[0]>=-7.25&&p[0]<=7.25&&p[1]>=v[1]&&p[1]<=v[1]+v[3]}
+function pzOpen(){pzLoad();$("pzmore").open=window.matchMedia("(min-width:900px) and (orientation:landscape)").matches;PZH=[];PZSEL=null;$("pz").className="";pzTools();pzDraw();$("pzmsg").textContent="Arrastra las piedras de la bandeja a la calle (o tócalas y toca la calle). Para quitar una, arrástrala fuera de la calle."}
+(function(){var s=$("pzsvg");
+ s.addEventListener("pointerdown",function(e){var p=pzPt(e),tg=e.target,g=tg.closest?tg.closest("[data-s]"):null;
+  if(PZT==="erase"){var di=tg.getAttribute&&tg.getAttribute("data-i");if(di!=null){pzPush();PZ.shapes.splice(+di,1);pzSave();pzDraw()}else if(g){pzPush();PZ.stones[+g.dataset.s].on=false;pzSave();pzDraw()}return}
+  if(PZT==="move"){
+   if(g){var i=+g.dataset.s;pzPush();PZDRAG={i:i,dx:PZ.stones[i].x-p[0],dy:PZ.stones[i].y-p[1],moved:false};PZSEL=i;s.setPointerCapture(e.pointerId);e.preventDefault();return}
+   if(PZSEL!=null&&!PZ.stones[PZSEL].on&&pzInSheet(p)){pzPush();var st=PZ.stones[PZSEL];st.on=true;st.x=p[0];st.y=p[1];PZSEL=null;pzSave();pzDraw();$("pzmsg").textContent="";return}
+   PZSEL=null;pzDraw();return}
+  if(PZT==="text"){pzText(p);return}
+  pzPush();PZDRAG={draw:true,a:p,pts:[p]};s.setPointerCapture(e.pointerId);e.preventDefault()});
+ s.addEventListener("pointermove",function(e){if(!PZDRAG)return;var p=pzPt(e);
+  if(PZDRAG.draw){var a=PZDRAG.a,c=PZC,w=PZW;if(PZT==="free"){PZDRAG.pts.push(p);PZNEW='<path d="M'+PZDRAG.pts.map(function(q){return q[0]+" "+q[1]}).join(" L")+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'}
+   else if(PZT==="circle"){PZNEW='<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+Math.hypot(p[0]-a[0],p[1]-a[1])+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>'}
+   else PZNEW='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+   PZDRAG.b=p;$("pzsvg").innerHTML=pzSvgInner(false);return}
+  var st=PZ.stones[PZDRAG.i];st.x=Math.round((p[0]+PZDRAG.dx)*100)/100;st.y=Math.round((p[1]+PZDRAG.dy)*100)/100;PZDRAG.moved=true;$("pzsvg").innerHTML=pzSvgInner(false)});
+ function end(e){if(!PZDRAG)return;var d=PZDRAG;PZDRAG=null;
+  if(d.draw){PZNEW=null;var b=d.b||d.a,len=Math.hypot(b[0]-d.a[0],b[1]-d.a[1]);
+   if(PZT==="free"&&d.pts.length>1)PZ.shapes.push({k:"free",p:d.pts,c:PZC,w:PZW});
+   else if((PZT==="line"||PZT==="arrow")&&len>0.2)PZ.shapes.push({k:PZT,a:d.a,b:b,c:PZC,w:PZW});
+   else if(PZT==="circle"&&len>0.15)PZ.shapes.push({k:"circle",a:d.a,r:Math.round(len*100)/100,c:PZC,w:PZW});
+   else PZH.pop();pzSave();pzDraw();return}
+  var st=PZ.stones[d.i];if(!pzInSheet([st.x,st.y])){st.on=false;PZSEL=null}if(!d.moved)PZH.pop();pzSave();pzDraw()}
+ s.addEventListener("pointerup",end);s.addEventListener("pointercancel",end)})();
+function pzText(p){$("pztxt").className="";$("pztxtin").value="";$("pztxtin").focus();
+ $("pztxtok").onclick=function(){var t=$("pztxtin").value.trim();$("pztxt").className="hide";if(!t)return;pzPush();PZ.shapes.push({k:"text",a:p,s:t.slice(0,60),c:PZC,fs:+$("pztxtsz").value||0.9});pzSave();pzDraw()};
+ $("pztxtno").onclick=function(){$("pztxt").className="hide"}}
+document.querySelectorAll("#pztools button[data-t]").forEach(function(b){b.onclick=function(){PZT=b.dataset.t;PZSEL=null;pzTools();pzDraw();
+ $("pzmsg").textContent={move:"Mover: arrastra las piedras. Fuera de la calle vuelven a la bandeja.",free:"Trazo libre: dibuja con el dedo.",line:"Línea: arrastra de un punto a otro.",arrow:"Flecha: arrastra en el sentido del movimiento.",circle:"Círculo: arrastra desde el centro.",text:"Texto: toca dónde quieres escribir.",erase:"Borrar: toca un dibujo, un texto o una piedra."}[PZT]||""}});
+document.querySelectorAll("#pzcolors button").forEach(function(b){b.style.background=b.dataset.c;b.onclick=function(){PZC=b.dataset.c;pzTools()}});
+$("pzw").onchange=function(){PZW=+this.value};
+$("pzundo").onclick=pzUndo;
+$("pzclr").onclick=function(){if(!PZ.shapes.length)return;pzPush();PZ.shapes=[];pzSave();pzDraw()};
+$("pzreset").onclick=function(){pzPush();PZ.stones.forEach(function(s){s.on=false});PZSEL=null;pzSave();pzDraw()};
+$("pznum").onchange=function(){PZ.nums=this.checked;pzSave();pzDraw()};
+document.querySelectorAll("#pzview button").forEach(function(b){b.onclick=function(){PZ.view=b.dataset.v;pzSave();pzDraw()}});
+$("pzhome").onclick=function(){GATE.home()};
+// Situaciones guardadas
+var PZLK="statsCurlingPizarras";
+function pzList(){try{return JSON.parse(localStorage.getItem(PZLK)||"[]")}catch(e){return[]}}
+$("pzsave").onclick=function(){$("pzsv").className="";$("pzsvname").value=PZ.name||"";$("pzsvname").focus()};
+$("pzsvno").onclick=function(){$("pzsv").className="hide"};
+$("pzsvok").onclick=function(){var n=$("pzsvname").value.trim()||("Pizarra "+new Date().toLocaleString("es-ES"));PZ.name=n;var L=pzList().filter(function(x){return x.name!==n});L.unshift({name:n,at:Date.now(),d:JSON.parse(JSON.stringify(PZ))});try{localStorage.setItem(PZLK,JSON.stringify(L.slice(0,50)))}catch(e){}$("pzsv").className="hide";pzSave();$("pzmsg").textContent="✓ Guardada como «"+n+"»."};
+$("pzopen").onclick=function(){var L=pzList(),b=$("pzolist");b.innerHTML=L.length?"":'<div class="xt">Aún no has guardado ninguna situación.</div>';
+ L.forEach(function(x,k){var d=document.createElement("div");d.className="pzoi";d.innerHTML='<b>'+esc(x.name)+'</b><small>'+new Date(x.at).toLocaleString("es-ES")+'</small><span><button data-a="o">Abrir</button><button data-a="d" class="del">Borrar</button></span>';
+  d.querySelector('[data-a=o]').onclick=function(){pzPush();PZ=JSON.parse(JSON.stringify(x.d));pzSave();$("pzo").className="hide";pzDraw()};
+  d.querySelector('[data-a=d]').onclick=function(){var L2=pzList();L2.splice(k,1);localStorage.setItem(PZLK,JSON.stringify(L2));$("pzopen").onclick()};b.appendChild(d)});$("pzo").className=""};
+$("pzoclose").onclick=function(){$("pzo").className="hide"};
+// Foto de la pizarra para compartir
+$("pzsnap").onclick=function(){var v=PZV[PZ.view]||PZV.amp,W=900,H=Math.round(W*v[3]/v[2]),FH=70,TH=PZ.name?60:0;
+ var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="'+v.join(" ")+'" font-family="Arial, Helvetica, sans-serif">'+pzSvgInner(true)+'</svg>';
+ var img=new Image();img.onload=function(){var cv=document.createElement("canvas");cv.width=W;cv.height=H+FH+TH;var g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);
+  if(TH){g.fillStyle="#1b2430";g.font="700 30px Arial";g.textBaseline="middle";g.fillText(PZ.name,24,TH/2)}
+  g.drawImage(img,0,TH,W,H);g.fillStyle="#1f6feb";g.fillRect(0,H+TH,W,FH);g.fillStyle="#fff";g.font="700 26px Arial";g.textBaseline="middle";g.textAlign="left";g.fillText("Pizarra de curling · Stats Curling",24,H+TH+FH/2);
+  g.font="20px Arial";g.textAlign="right";g.fillText("© 2026 Mikel Unanue",W-24,H+TH+FH/2);
+  cv.toBlob(function(blob){var name="Pizarra_curling_"+new Date().toISOString().slice(0,16).replace(/[:T]/g,"-")+".png",file=new File([blob],name,{type:"image/png"}),canSh=navigator.canShare&&navigator.canShare({files:[file]});
+   if(canSh){navigator.share({files:[file],title:"Pizarra de curling"}).catch(function(e){if(e&&e.name!=="AbortError")dl(blob,name)})}else dl(blob,name)},"image/png")};
+ img.onerror=function(){dialog("Foto","No se ha podido crear la imagen.",[{t:"Entendido",v:1,pri:true}])};
+ img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)};
+(function(){var hs=(location.hash||"").toLowerCase();if(hs==="#stats"||hs==="#estadisticas")hubGo("stats");else if(hs==="#pizarra")hubGo("board");else if(hs==="#benchmark")hubGo("bench");else hubShow()})();
+
+/* ---------- 🎥 Vídeo de la pizarra (baja resolución, máx. 60 s) ---------- */
+var PZR=null;
+function pzRecMime(){if(!window.MediaRecorder)return null;var o=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];for(var i=0;i<o.length;i++)if(MediaRecorder.isTypeSupported(o[i]))return o[i];return""}
+$("pzrec").onclick=function(){if(PZR){pzRecStop();return}
+ var mime=pzRecMime();if(mime===null||!HTMLCanvasElement.prototype.captureStream){dialog("Vídeo","Este navegador no permite grabar vídeo. Prueba con Chrome o con la app instalada.",[{t:"Entendido",v:1,pri:true}]);return}
+ var v=PZV[PZ.view]||PZV.amp,W=360,H=Math.round(W*v[3]/v[2]/2)*2,FH=34,cv=document.createElement("canvas");cv.width=W;cv.height=H+FH;var g=cv.getContext("2d");
+ var st=cv.captureStream(15),chunks=[],rec;
+ try{rec=mime?new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:450000}):new MediaRecorder(st,{videoBitsPerSecond:450000})}catch(e){dialog("Vídeo","No se ha podido empezar la grabación.",[{t:"Entendido",v:1,pri:true}]);return}
+ rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+ var img=null,busy=false,t0=Date.now(),MAX=60000;
+ function frame(){if(!PZR)return;
+  if(!busy){busy=true;var vv=PZV[PZ.view]||PZV.amp,svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="'+vv.join(" ")+'" preserveAspectRatio="xMidYMid meet" font-family="Arial, Helvetica, sans-serif">'+pzSvgInner(true)+'</svg>',im=new Image();
+   im.onload=function(){img=im;busy=false};im.onerror=function(){busy=false};im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)}
+  g.fillStyle="#dfe6ee";g.fillRect(0,0,W,H);if(img)g.drawImage(img,0,0,W,H);
+  g.fillStyle="#1f6feb";g.fillRect(0,H,W,FH);g.fillStyle="#fff";g.font="700 13px Arial";g.textBaseline="middle";g.textAlign="left";g.fillText("Pizarra de curling · Stats Curling",10,H+FH/2);g.font="10px Arial";g.textAlign="right";g.fillText("© 2026 Mikel Unanue",W-10,H+FH/2);
+  var el=Date.now()-t0,s=Math.floor(el/1000);$("pzrec").textContent="⏹ Parar "+Math.floor(s/60)+":"+("0"+s%60).slice(-2);
+  if(el>=MAX){pzRecStop();return}PZR.raf=requestAnimationFrame(frame)}
+ rec.onstop=function(){var type=(rec.mimeType||mime||"video/webm").split(";")[0],ext=type.indexOf("mp4")>=0?"mp4":"webm",blob=new Blob(chunks,{type:type});
+  $("pzrec").className="";$("pzrec").textContent="🎥 Vídeo";
+  if(!blob.size){dialog("Vídeo","La grabación ha salido vacía. Inténtalo de nuevo.",[{t:"Entendido",v:1,pri:true}]);return}
+  var name="Pizarra_curling_"+new Date().toISOString().slice(0,16).replace(/[:T]/g,"-")+"."+ext,file=new File([blob],name,{type:type}),canSh=navigator.canShare&&navigator.canShare({files:[file]});
+  dialog("Vídeo grabado","Vídeo de "+Math.max(1,Math.round((Date.now()-t0)/1000))+" s ("+(blob.size>1048576?(blob.size/1048576).toFixed(1).replace(".",",")+" MB":Math.max(1,Math.round(blob.size/1024))+" KB")+"). ¿Qué quieres hacer?",(canSh?[{t:"📤 Compartir (WhatsApp, correo, redes…)",v:"sh",pri:true}]:[]).concat([{t:"⬇ Descargar vídeo",v:"dl",pri:!canSh},{t:"Descartar",v:null}])).then(function(x){
+   if(x==="sh")navigator.share({files:[file],title:"Pizarra de curling"}).catch(function(){});else if(x==="dl")dl(blob,name)})};
+ PZR={rec:rec};$("pzrec").className="on";$("pzmsg").textContent="🔴 Grabando: mueve las piedras y dibuja; pulsa «Parar» cuando termines (máximo 60 s).";
+ frame();setTimeout(function(){if(PZR)rec.start(500)},150)}
+function pzRecStop(){if(!PZR)return;var r=PZR.rec;cancelAnimationFrame(PZR.raf);PZR=null;try{r.requestData()}catch(e){}r.stop();$("pzmsg").textContent=""}
+var _pzHome=$("pzhome").onclick;$("pzhome").onclick=function(){if(PZR)pzRecStop();_pzHome()};
+
+/* =====================================================================
+   BENCHMARK (gratuito, con registro): series de entrenamiento del Plan Nacional
+   ===================================================================== */
+var BM_DEF={
+ draw:["No llega a la casa, se pasa o queda fuera del rango.","Llega, pero no toca el rango.","100 % en el rango."],
+ guard:["No entra en juego, entra en la casa, sale o queda fuera del rango.","Queda de guardia, pero no en el rango.","100 % completa, en el rango."],
+ to:["No toca la piedra o no la saca.","La saca, pero la tuya también sale.","Take out con hit and stay (la saca y la tuya se queda)."],
+ peel:["No toca la piedra o no la saca del rango.","La saca del rango, pero no la elimina.","100 % completo: la elimina."],
+ c2:["Los dos tiros fallan.","Al menos uno de los dos tiros es perfecto.","Los dos tiros son perfectos."],
+ c4:["Más de dos tiros por debajo del 100 %.","Dos tiros al 100 %.","Los cuatro tiros al 100 % (vale 4 puntos)."]};
+var BM_MEAS=[["Draw central","ind","draw"],["Draw lateral","ind","draw"],["Guardia central","ind","guard"],["Guardia lateral","ind","guard"],["Take out central","ind","to"],["Take out lateral","ind","to"],["Peel central","ind","peel"],["Peel lateral","ind","peel"],
+ ["Guardia/Draw","c2","c2"],["Take out/Draw","c2","c2"],["Take out/Peel","c2","c2"],["Guardia/Draw/Take out/Peel","c4","c4"]];
+var BM_TYPE={ind:"Tiro individual",c2:"Combinado de 2 tiros",c4:"Combinado de 4 tiros"};
+var BM_AUX=["Solo/a","1 barredor","2 barredores","Skip + 1 barredor","Skip + 2 barredores","He combinado varios (p. ej. 5 sin barredor y 5 con barredor)"];
+var BM_ROT=["In-turn","Out-turn","Ambas"];
+var BM={u:null,d:null,f:null,hist:[],tab:"new"};
+function bmKey(){return"statsCurlingBench_"+(BM.u?BM.u.uid:"x")}
+function bmLocal(){try{return JSON.parse(localStorage.getItem(bmKey())||"[]")}catch(e){return[]}}
+function bmSetLocal(L){try{localStorage.setItem(bmKey(),JSON.stringify(L.slice(0,500)))}catch(e){}}
+function bmFresh(){var last=(bmLocal()[0])||{};return{place:last.place||"",date:new Date().toISOString().slice(0,10),rot:"",aux:"",meas:"",reps:"",n:[0,0,0]}}
+function benchEnter(u,d){BM.u=u;BM.d=d||{};$("bench").className="";avPaint();
+ if(!BM.f)BM.f=bmFresh();bmTab(BM.tab==="res"?"new":BM.tab);bmSync();bmFlush()}
+function benchClose(silent){$("bench").className="hide";BM.tab="new"}
+$("bmhome").onclick=function(){GATE.home()};
+document.querySelectorAll("#bmtabs button").forEach(function(b){b.onclick=function(){bmTab(b.dataset.t)}});
+function bmTab(t){BM.tab=t;document.querySelectorAll("#bmtabs button").forEach(function(b){b.className=b.dataset.t===t||(t==="res"&&b.dataset.t==="new")?"on":""});
+ $("bmnew").className=t==="new"?"":"hide";$("bmres").className=t==="res"?"":"hide";$("bmhist").className=t==="hist"?"":"hide";
+ if(t==="new")bmForm();if(t==="hist")bmHist();window.scrollTo(0,0);$("bench").scrollTop=0}
+function bmChips(id,opts,cur,pick){var el=$(id);el.innerHTML="";opts.forEach(function(o){var b=document.createElement("button");b.textContent=o;if(o===cur)b.className="on";b.onclick=function(){pick(o)};el.appendChild(b)})}
+function bmMeas(){return BM_MEAS.find(function(x){return x[0]===BM.f.meas})||null}
+function bmForm(){var f=BM.f;
+ $("bmplace").value=f.place;$("bmdate").value=f.date;
+ var pl=$("bmplaces");pl.innerHTML="";var seen={};bmLocal().forEach(function(x){if(x.place&&!seen[x.place]){seen[x.place]=1;pl.insertAdjacentHTML("beforeend",'<option value="'+esc(x.place)+'">')}});
+ bmChips("bmrot",BM_ROT,f.rot,function(v){f.rot=v;bmForm()});
+ bmChips("bmaux",BM_AUX,f.aux,function(v){f.aux=v;bmForm()});
+ var s=$("bmmeas");if(!s.options.length){s.innerHTML='<option value="">Elige la medición…</option>'+[["ind","Tiros individuales"],["c2","Combinados de 2 tiros"],["c4","Combinado de 4 tiros"]].map(function(g){return'<optgroup label="'+g[1]+'">'+BM_MEAS.filter(function(x){return x[1]===g[0]}).map(function(x){return'<option>'+x[0]+'</option>'}).join("")+'</optgroup>'}).join("")}
+ s.value=f.meas;var M=bmMeas();
+ $("bmreps").value=f.reps;
+ var dv=$("bmdef");if(!M){dv.innerHTML='<div class="xt">Elige la medición para ver qué significa cada puntuación.</div>';$("bmscore").innerHTML="";bmCheck();return}
+ var D=BM_DEF[M[2]],pts=M[1]==="c4"?[0,1,4]:[0,1,2],pc=["0 %","50 %","100 %"];
+ dv.innerHTML='<div class="bmdefs"><div class="lbl" style="margin-top:0">'+esc(M[0])+' · '+BM_TYPE[M[1]]+'</div>'+D.map(function(t,i){return'<div class="bmd bmd'+i+'"><b>'+i+'</b><span>'+esc(t)+'<small>'+(M[1]==="c4"?pts[i]+(pts[i]===1?" punto":" puntos")+" · ":"")+pc[i]+'</small></span></div>'}).join("")+'</div>';
+ var sc=$("bmscore");sc.innerHTML='<div class="lbl">¿Cuántas repeticiones han sido…?</div>';
+ [0,1,2].forEach(function(i){var r=document.createElement("div");r.className="bmrow bmr"+i;r.innerHTML='<span class="bmlab"><b>'+i+'</b> '+(i===0?"fallo":i===1?"parcial":"perfecta")+'</span><button data-d="-1">−</button><input type="number" inputmode="numeric" min="0" value="'+(f.n[i]||0)+'"><button data-d="1">+</button>';
+  var inp=r.querySelector("input");inp.oninput=function(){f.n[i]=Math.max(0,parseInt(inp.value,10)||0);bmCheck()};
+  r.querySelectorAll("button").forEach(function(b){b.onclick=function(){f.n[i]=Math.max(0,(f.n[i]||0)+(+b.dataset.d));inp.value=f.n[i];bmCheck()}});sc.appendChild(r)});
+ bmCheck()}
+$("bmplace").oninput=function(){BM.f.place=this.value};
+$("bmdate").oninput=function(){BM.f.date=this.value};
+$("bmmeas").onchange=function(){BM.f.meas=this.value;bmForm()};
+$("bmreps").oninput=function(){BM.f.reps=this.value;bmCheck()};
+document.querySelectorAll(".bmrstep").forEach(function(b){b.onclick=function(){var v=Math.max(0,(parseInt(BM.f.reps,10)||0)+(+b.dataset.d));BM.f.reps=v?String(v):"";$("bmreps").value=BM.f.reps;bmCheck()}});
+function bmCheck(){var f=BM.f,r=parseInt(f.reps,10)||0,s=(f.n[0]||0)+(f.n[1]||0)+(f.n[2]||0),el=$("bmsum");
+ var rt=f.rot==="Ambas"&&r?(r%2?'<span class="bad">Con «Ambas» las repeticiones deben ser pares (mismo número de in-turn y out-turn).</span>':'In-turn: <b>'+(r/2)+'</b> · Out-turn: <b>'+(r/2)+'</b>'):"";
+ $("bmrotinfo").innerHTML=rt;
+ if(!bmMeas()||!r){el.innerHTML="";return}
+ el.innerHTML=s===r?'<span class="ok">✓ Suma: '+s+' de '+r+' repeticiones</span>':'<span class="bad">Suma: '+s+' de '+r+' repeticiones'+(s>r?" (te sobran "+(s-r)+")":" (faltan "+(r-s)+")")+'</span>'}
+function bmCalc(b){var M=BM_MEAS.find(function(x){return x[0]===b.meas}),c4=M&&M[1]==="c4",r=b.reps;
+ b.type=M?M[1]:"";b.typeTxt=M?BM_TYPE[M[1]]:"";b.pts=b.n1*1+b.n2*(c4?4:2);b.maxPts=r*(c4?4:2);
+ b.perfectPct=Math.round(b.n2/r*1000)/10;b.partPct=Math.round(b.n1/r*1000)/10;b.failPct=Math.round(b.n0/r*1000)/10;b.mean=Math.round((b.n1*50+b.n2*100)/r*10)/10;return b}
+$("bmsend").onclick=function(){var f=BM.f,r=parseInt(f.reps,10)||0,s=(f.n[0]||0)+(f.n[1]||0)+(f.n[2]||0),err=[];
+ if(!f.place.trim())err.push("el lugar (localidad de la pista)");if(!f.date)err.push("la fecha");if(!f.rot)err.push("la rotación");if(!f.aux)err.push("los auxiliares");if(!f.meas)err.push("la medición");if(!r)err.push("el número de repeticiones");
+ if(err.length){dialog("Faltan datos","Completa "+err.join(", ")+".",[{t:"Entendido",v:1,pri:true}]);return}
+ if(f.rot==="Ambas"&&r%2){dialog("Repeticiones","Con rotación «Ambas» se hacen las mismas in-turn que out-turn, así que las repeticiones deben ser un número par.",[{t:"Entendido",v:1,pri:true}]);return}
+ if(s!==r){dialog("Los resultados no cuadran","Has puesto "+r+" repeticiones, pero los resultados (0, 1 y 2) suman "+s+". Revisa los números antes de enviar.",[{t:"Revisar",v:1,pri:true}]);return}
+ var b=bmCalc({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:f.date,place:f.place.trim(),rot:f.rot,inN:f.rot==="Ambas"?r/2:(f.rot==="In-turn"?r:0),outN:f.rot==="Ambas"?r/2:(f.rot==="Out-turn"?r:0),
+  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v23",at:Date.now(),sent:{fs:false,sheet:false}});
+ var L=bmLocal();L.unshift(b);bmSetLocal(L);BM.hist=L;
+ var keep={place:f.place,date:f.date,rot:f.rot,aux:f.aux};BM.f=bmFresh();Object.assign(BM.f,keep);
+ bmShow(b);bmFlush()};
+// Envío: Firestore (historial) + hoja de Google; si no hay conexión queda pendiente y se reintenta
+var BMFL=false;
+function bmFlush(){if(BMFL||!window.FBX||!BM.u)return;var L=bmLocal(),pend=L.filter(function(x){return!x.sent||!x.sent.fs||!x.sent.sheet});if(!pend.length){bmPendMsg();return}BMFL=true;
+ var url=null;try{url=localStorage.getItem("statsCurlingBenchUrl")}catch(e){}
+ var cfgP=FBX.config().then(function(c){if(c&&c.benchUrl){url=c.benchUrl;try{localStorage.setItem("statsCurlingBenchUrl",url)}catch(e){}}}).catch(function(){});
+ var newest=pend.reduce(function(m,x){return!m||(x.at||0)>(m.at||0)?x:m},null);
+ cfgP.then(function(){return pend.reduce(function(pr,b){return pr.then(function(){
+  var clean=JSON.parse(JSON.stringify(b));delete clean.sent;delete clean.name;delete clean.club;
+  var p1=b.sent.fs?Promise.resolve():FBX.saveBench(clean).then(function(){b.sent.fs=true});
+  return p1.catch(function(){}).then(function(){if(b.sent.sheet||!url)return;
+   return FBX.idToken().then(function(tk){var body=Object.assign({},clean,{idToken:tk,name:b.name||BM.d.name||"",club:b.club||BM.d.club||"",date:b.date.split("-").reverse().join("/")});
+    if(b===newest){try{var rp=bmPdf(bmLocal(),bmWho());body.pdf=btoa(rp.bin);body.pdfName=rp.name}catch(e){}}
+    return fetch(url,{method:"POST",body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){b.sent.sheet=true;if(j.mailed)b.mailed=true}})}).catch(function(){})})})},Promise.resolve())})
+ .then(function(){var L2=bmLocal();pend.forEach(function(b){var k=L2.findIndex(function(x){return x.id===b.id});if(k>=0){L2[k].sent=b.sent;if(b.mailed)L2[k].mailed=true}});bmSetLocal(L2);BMFL=false;bmPendMsg();if(BM.tab==="res"&&BM.cur)bmSentTxt(BM.cur)})}
+function bmPendMsg(){var n=bmLocal().filter(function(x){return!x.sent||!x.sent.fs||!x.sent.sheet}).length;$("bmpend").textContent=n?"⏳ "+n+(n===1?" benchmark pendiente":" benchmarks pendientes")+" de enviar (se enviará al tener conexión).":""}
+window.BENCHREADY=function(){if(BM.u)bmFlush()};
+window.addEventListener("online",function(){bmFlush()});
+// Historial desde Firestore (por si cambia de dispositivo)
+function bmSync(){if(!window.FBX)return;FBX.listBench().then(function(R){var L=bmLocal(),ids={};L.forEach(function(x){ids[x.id]=1});
+ R.forEach(function(x){if(!ids[x.id]){x.sent={fs:true,sheet:true};L.push(x)}});L.sort(function(a,b){return(b.date||"")<(a.date||"")?-1:(b.date||"")>(a.date||"")?1:(b.at||0)-(a.at||0)});bmSetLocal(L);if(BM.tab==="hist")bmHist()}).catch(function(){})}
+// Resultado
+function bmSentTxt(b){var L=bmLocal(),x=L.find(function(y){return y.id===b.id})||b,s=x.sent||{};
+ $("bmsent").innerHTML=s.fs&&s.sheet?'✓ Enviado y guardado.'+(x.mailed?' 📧 Te hemos enviado por correo tu informe PDF acumulado.':''):(s.fs?'✓ Guardado en tu historial. '+(localStorage.getItem("statsCurlingBenchUrl")?'⏳ Pendiente de enviar a la hoja.':''):'⏳ Guardado en este dispositivo; se enviará al tener conexión.')}
+function bmShow(b){BM.cur=b;bmTab("res");var c4=b.type==="c4";
+ var prev=bmLocal().filter(function(x){return x.meas===b.meas&&x.id!==b.id&&(x.date||"")<=(b.date||"")}).slice(0,9).reverse();
+ var h='<div class="bmcard" id="bmcard"><div class="bmhead"><b>'+esc(b.meas)+'</b><small>'+esc(b.date.split("-").reverse().join("/"))+' · '+esc(b.place)+' · '+esc(b.rot)+(b.rot==="Ambas"?" ("+b.inN+" in / "+b.outN+" out)":"")+' · '+esc(b.aux)+'</small><small>'+esc(BM.d.name||"")+'</small></div>';
+ h+='<div class="bmkpi"><div><span>'+fmtP(b.mean)+'</span><small>Media<br>(escala 0-50-100 %)</small></div><div class="k2"><span>'+fmtP(b.perfectPct)+'</span><small>Perfectas (2)</small></div><div class="k0"><span>'+fmtP(b.failPct)+'</span><small>Fallos (0)</small></div></div>';
+ h+='<div class="bmpts">'+b.reps+' repeticiones · '+b.pts+' de '+b.maxPts+' puntos'+(c4?' (en el combinado de 4, la perfecta vale 4 puntos)':'')+'</div>';
+ h+='<div class="bmbars">'+[2,1,0].map(function(i){var n=b["n"+i],p=b.reps?n/b.reps*100:0;return'<div class="bmbar"><span class="bl">'+i+' · '+(i===2?"perfecta":i===1?"parcial":"fallo")+'</span><span class="bt"><i class="b'+i+'" style="width:'+p+'%"></i></span><span class="bn">'+n+' · '+fmtP(Math.round(p*10)/10)+'</span></div>'}).join("")+'</div>';
+ if(prev.length){var pts=prev.concat([b]),W=300,H=90,mx=pts.length-1||1;
+  var path=pts.map(function(x,k){return(k?"L":"M")+(10+k*(W-20)/mx).toFixed(1)+" "+(H-10-(x.mean/100)*(H-25)).toFixed(1)}).join(" ");
+  h+='<div class="lbl">Evolución en «'+esc(b.meas)+'» (media %)</div><svg viewBox="0 0 '+W+' '+H+'" class="bmspark"><line x1="10" y1="'+(H-10)+'" x2="'+(W-10)+'" y2="'+(H-10)+'" stroke="#d7dde5"/><path d="'+path+'" fill="none" stroke="#1f6feb" stroke-width="2.5"/>'+
+   pts.map(function(x,k){var cx=10+k*(W-20)/mx,cy=H-10-(x.mean/100)*(H-25);return'<circle cx="'+cx+'" cy="'+cy+'" r="4" fill="'+(k===pts.length-1?"#d62828":"#1f6feb")+'"/><text x="'+cx+'" y="'+(cy-7)+'" font-size="9" text-anchor="middle" fill="#555">'+Math.round(x.mean)+'</text>'}).join("")+'</svg>';
+  var avg=prev.reduce(function(s,x){return s+x.mean},0)/prev.length,df=Math.round((b.mean-avg)*10)/10;
+  h+='<div class="xt">Tu media anterior en esta medición: <b>'+fmtP(Math.round(avg*10)/10)+'</b> ('+prev.length+(prev.length===1?" benchmark":" benchmarks")+'). Hoy: <b class="'+(df>=0?"ok":"bad")+'">'+(df>=0?"+":"")+String(df).replace(".",",")+' puntos</b>.</div>'}
+ else h+='<div class="xt">Es tu primer benchmark de «'+esc(b.meas)+'». Cuando hagas más, aquí verás tu evolución.</div>';
+ h+='<div class="bmfoot">Benchmark · Stats Curling · © 2026 Mikel Unanue</div></div>';
+ $("bmresb").innerHTML=h;bmSentTxt(b)}
+function fmtP(v){return String(v).replace(".",",")+" %"}
+$("bmagain").onclick=function(){bmTab("new")};
+$("bmpdf").onclick=$("bmpdf2").onclick=function(){var L=bmLocal();if(!L.length){dialog("Informe PDF","Aún no has registrado ningún benchmark.",[{t:"Entendido",v:1,pri:true}]);return}bmPdfShare(L,bmWho())};
+$("bmshare").onclick=function(){var btn=this;btn.disabled=true;loadCap().then(function(){return html2canvas($("bmcard"),{scale:2,backgroundColor:"#ffffff",logging:false})}).then(function(cv){return new Promise(function(res){cv.toBlob(res,"image/png")})}).then(function(blob){btn.disabled=false;
+  var name="Benchmark_"+(BM.cur.meas||"").replace(/[^\wÀ-ÿ]+/g,"_")+"_"+BM.cur.date+".png",file=new File([blob],name,{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file],title:"Benchmark"}).catch(function(){});else dl(blob,name)})
+ .catch(function(){btn.disabled=false;dialog("Compartir","No se ha podido crear la imagen. La primera vez necesita conexión a internet.",[{t:"Entendido",v:1,pri:true}])})};
+// Historial
+function bmHist(){var L=bmLocal(),sel=$("bmhf"),cur=sel.value;
+ var ms={};L.forEach(function(x){ms[x.meas]=(ms[x.meas]||0)+1});sel.innerHTML='<option value="">Todas las mediciones ('+L.length+')</option>'+BM_MEAS.filter(function(m){return ms[m[0]]}).map(function(m){return'<option'+(m[0]===cur?" selected":"")+'>'+m[0]+'</option>'}).join("");
+ var F=L.filter(function(x){return!sel.value||x.meas===sel.value}),b=$("bmhl");
+ b.innerHTML=F.length?"":'<div class="msg">Aún no has registrado ningún benchmark.</div>';
+ F.forEach(function(x){var d=document.createElement("div");d.className="hitem bmhi";var s=x.sent||{};
+  d.innerHTML='<div class="hs">'+esc(x.meas)+' <span class="ust u-approved">'+fmtP(x.mean)+'</span>'+(!(s.fs&&s.sheet)?' <span class="ust u-pending">pendiente</span>':'')+'</div><div class="hm">'+esc((x.date||"").split("-").reverse().join("/"))+' · '+esc(x.place||"")+' · '+esc(x.rot||"")+' · '+esc(x.aux||"")+'<br>'+x.reps+' rep. · perfectas '+fmtP(x.perfectPct)+' · fallos '+fmtP(x.failPct)+'</div>';
+  d.onclick=function(){bmShow(x)};b.appendChild(d)})}
+$("bmhf").onchange=bmHist;
+/* ---------- Perfil y avatar (Estadísticas y Benchmark; la pizarra es libre) ---------- */
+var AV={data:null};
+function avInitials(n){var p=String(n||"?").trim().split(/\s+/);var t=((p[0]||"?")[0]+((p[1]||"")[0]||"")).toUpperCase();
+ return"data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#1f6feb"/><text x="32" y="41" font-family="Arial" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">'+t.replace(/[<&>]/g,"")+'</text></svg>')}
+function avKey(){var c=GATE.cache();return"statsCurlingAv_"+(c?c.uid:"x")}
+function avCur(){var d=GATE.D||{},c=GATE.cache()||{},a=d.avatar;if(!a){try{a=localStorage.getItem(avKey())}catch(e){}}return a||avInitials(d.name||c.name||c.email)}
+function avPaint(){var src=avCur();document.querySelectorAll(".avimg").forEach(function(i){i.src=src});var d=GATE.D||{},c=GATE.cache()||{};$("bmwho").textContent=d.name||c.name||c.email||""}
+function avOpen(){var d=GATE.D||{},c=GATE.cache()||{};AV.data=d.avatar||null;$("avprev").src=avCur();$("avname").value=d.name||c.name||"";$("avclub").value=d.club||c.club||"";$("avmail").textContent="Cuenta: "+(c.email||(GATE.U&&GATE.U.email)||"");$("avmsg").textContent="";$("avm").className="pzpop"}
+$("bmav").onclick=avOpen;$("hav").onclick=avOpen;
+$("avclose").onclick=$("avno").onclick=function(){$("avm").className="hide pzpop"};
+$("avpick").onclick=function(){$("avfile").value="";$("avfile").click()};
+$("avdel").onclick=function(){AV.data="";$("avprev").src=avInitials($("avname").value)};
+$("avfile").onchange=function(){var f=this.files[0];if(!f)return;var u=URL.createObjectURL(f),im=new Image();
+ im.onload=function(){var s=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement("canvas");c.width=c.height=160;var g=c.getContext("2d");
+  g.drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,0,0,160,160);URL.revokeObjectURL(u);AV.data=c.toDataURL("image/jpeg",0.8);$("avprev").src=AV.data};
+ im.onerror=function(){$("avmsg").textContent="No se ha podido leer la imagen."};im.src=u};
+$("avok").onclick=function(){var n=$("avname").value.trim(),cl=$("avclub").value.trim();if(!n){$("avmsg").textContent="Escribe tu nombre.";return}
+ var v={name:n,club:cl};if(AV.data!==null)v.avatar=AV.data;
+ if(!window.FBX){$("avmsg").textContent="Necesitas conexión a internet para guardar el perfil.";return}
+ $("avok").disabled=true;FBX.saveProfile(v).then(function(){GATE.D=Object.assign(GATE.D||{},v);try{if(v.avatar!==undefined)localStorage.setItem(avKey(),v.avatar||"");var c=GATE.cache();if(c){c.name=n;c.club=cl;localStorage.setItem(GATE.KEY,JSON.stringify(c))}}catch(e){}
+  BM.d=Object.assign(BM.d||{},v);avPaint();$("avm").className="hide pzpop"}).catch(function(e){$("avmsg").textContent="No se ha podido guardar: "+(e.code||e)}).then(function(){$("avok").disabled=false})};
+document.querySelectorAll("#avm .g-out").forEach(function(b){b.addEventListener("click",function(){$("avm").className="hide pzpop"})});
+
+$("shome").onclick=function(){GATE.home()};
+/* ---------- Informe PDF acumulado del Benchmark (todos los benchmarks del deportista) ---------- */
+function bmPdf(list,who){who=who||{};
+ var L=(list||[]).filter(function(x){return x&&x.reps}).map(function(x){return bmCalc(Object.assign({},x))});
+ L.sort(function(a,b){return(a.date||"")<(b.date||"")?-1:(a.date||"")>(b.date||"")?1:(a.at||0)-(b.at||0)});
+ var COPY="© 2026 Mikel Unanue. Todos los derechos reservados. Prohibido compartir sin el consentimiento del autor.";
+ function wa(t){return String(t==null?"":t).replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,"-").replace(/→/g,"->").replace(/[^\x00-\xff]/g,"").replace(/[\\()]/g,"\\$&")}
+ function fx(n){return String(Math.round(n*100)/100)}
+ function rgb(h){return[1,3,5].map(function(i){return(parseInt(h.substr(i,2),16)/255).toFixed(3)}).join(" ")}
+ function tw(t,sz,b){return String(t).length*sz*(b?0.56:0.5)}
+ function cut(t,n){t=String(t==null?"":t);return t.length>n?t.substr(0,n-1)+".":t}
+ function dt(s){return s?String(s).split("-").reverse().join("/"):""}
+ function pc(v){return v==null||isNaN(v)?"-":String(Math.round(v*10)/10).replace(".",",")+" %"}
+ function auxS(a){a=String(a||"");return/^He combinado/.test(a)?"Combinado":a}
+ function rotS(b){return b.rot==="Ambas"?"Ambas ("+b.inN+"/"+b.outN+")":(b.rot||"")}
+ var pages=[],cur,y,W=595,M=40;
+ var P={fill:function(h){cur.push(rgb(h)+" rg")},stk:function(h){cur.push(rgb(h)+" RG")},lw:function(w){cur.push(fx(w)+" w")},
+  rect:function(x,yy,w,h,m){cur.push([fx(x),fx(yy),fx(w),fx(h),"re",m].join(" "))},
+  line:function(a,b,c,d){cur.push([fx(a),fx(b),"m",fx(c),fx(d),"l S"].join(" "))},
+  txt:function(x,yy,t,sz,b,col){cur.push((col?rgb(col):"0.1 0.1 0.1")+" rg BT /"+(b?"F2":"F1")+" "+sz+" Tf "+fx(x)+" "+fx(yy)+" Td ("+wa(t)+") Tj ET")},
+  rtxt:function(x,yy,t,sz,b,col){P.txt(x-tw(t,sz,b),yy,t,sz,b,col)},
+  ctxt:function(x,yy,t,sz,b,col){P.txt(x-tw(t,sz,b)/2,yy,t,sz,b,col)},
+  circ:function(cx,cy,r){var k=0.5523*r;cur.push([fx(cx+r),fx(cy),"m",fx(cx+r),fx(cy+k),fx(cx+k),fx(cy+r),fx(cx),fx(cy+r),"c",fx(cx-k),fx(cy+r),fx(cx-r),fx(cy+k),fx(cx-r),fx(cy),"c",fx(cx-r),fx(cy-k),fx(cx-k),fx(cy-r),fx(cx),fx(cy-r),"c",fx(cx+k),fx(cy-r),fx(cx+r),fx(cy-k),fx(cx+r),fx(cy),"c h f"].join(" "))}};
+ function np(){cur=[];pages.push(cur);y=800;
+  P.fill("#1f6feb");P.rect(0,822,W,20,"f");P.txt(M,828,"Benchmark · Informe acumulado",9,1,"#ffffff");P.rtxt(W-M,828,cut(who.name||"",50),9,1,"#ffffff")}
+ function need(h){if(y-h<50)np()}
+ function h2(t){need(40);y-=8;P.txt(M,y,t,13,1,"#14324f");y-=6;P.stk("#1f6feb");P.lw(1);P.line(M,y,W-M,y);y-=16}
+ // Tabla genérica: cols=[{t,w,al}] ; rows=[[...]]
+ function table(cols,rows,opt){opt=opt||{};var rh=opt.rh||14,sz=opt.sz||8;
+  function head(){P.fill("#eef3fa");P.rect(M,y-4,W-2*M,rh,"f");var x=M+3;cols.forEach(function(c){if(c.al==="r")P.rtxt(x+c.w-4,y,c.t,sz,1,"#14324f");else if(c.al==="c")P.ctxt(x+c.w/2,y,c.t,sz,1,"#14324f");else P.txt(x,y,c.t,sz,1,"#14324f");x+=c.w});y-=rh}
+  need(rh*2+4);head();
+  rows.forEach(function(r,i){if(y-rh<50){np();head()}if(i%2){P.fill("#f7f9fc");P.rect(M,y-4,W-2*M,rh,"f")}
+   var x=M+3;cols.forEach(function(c,k){var v=r[k],col=null,b=false;if(v&&typeof v==="object"){col=v.c;b=v.b;v=v.t}
+    if(c.al==="r")P.rtxt(x+c.w-4,y,v,sz,b,col);else if(c.al==="c")P.ctxt(x+c.w/2,y,v,sz,b,col);else P.txt(x,y,cut(v,Math.floor(c.w/(sz*0.5))),sz,b,col);x+=c.w});y-=rh});y-=6}
+ function agg(A){var r=0,n0=0,n1=0,n2=0;A.forEach(function(b){r+=b.reps;n0+=b.n0;n1+=b.n1;n2+=b.n2});return{n:A.length,reps:r,mean:r?(n1*50+n2*100)/r:0,perf:r?n2/r*100:0,fail:r?n0/r*100:0}}
+ function trendTxt(d){if(d==null)return{t:"-"};var s=Math.round(d*10)/10;return{t:(s>0?"+":"")+String(s).replace(".",","),c:s>0?"#1a7f37":s<0?"#c62828":"#555555",b:true}}
+ np();
+ // Portada / cabecera
+ y=785;P.txt(M,y,"Informe acumulado de Benchmark",20,1,"#14324f");y-=22;
+ P.txt(M,y,(who.name||"")+(who.club?" · "+who.club:""),11,1);y-=15;
+ var G=agg(L);
+ P.txt(M,y,L.length?("Periodo: "+dt(L[0].date)+" - "+dt(L[L.length-1].date)+"   ·   "+L.length+(L.length===1?" benchmark":" benchmarks")+"   ·   "+G.reps+" repeticiones"):"Sin benchmarks registrados",9,0,"#555555");y-=12;
+ var now=new Date();P.txt(M,y,"Generado el "+dt(now.toISOString().slice(0,10))+" con Stats Curling. Escala de puntuación: 0 = fallo (0 %), 1 = parcial (50 %), 2 = perfecta (100 %).",8,0,"#777777");y-=22;
+ // KPI
+ var kw=(W-2*M-20)/3;[["Media global",pc(G.mean),"#1f6feb"],["Perfectas (2)",pc(G.perf),"#1a7f37"],["Fallos (0)",pc(G.fail),"#c62828"]].forEach(function(k,i){var x=M+i*(kw+10);
+  P.fill("#f4f7fb");P.stk("#d7dde5");P.lw(0.6);P.rect(x,y-44,kw,50,"B");P.ctxt(x+kw/2,y-18,k[1],20,1,k[2]);P.ctxt(x+kw/2,y-34,k[0],8,0,"#555555")});y-=66;
+ if(!L.length){P.txt(M,y,"Todavía no hay benchmarks.",10)}
+ else{
+  // Resumen por medición
+  var byM=BM_MEAS.map(function(m){return{m:m,A:L.filter(function(b){return b.meas===m[0]})}}).filter(function(o){return o.A.length});
+  h2("Resumen por medición");
+  table([{t:"Medición",w:150},{t:"Bench.",w:40,al:"r"},{t:"Rep.",w:38,al:"r"},{t:"Media",w:50,al:"r"},{t:"Perfectas",w:54,al:"r"},{t:"Fallos",w:46,al:"r"},{t:"Mejor",w:46,al:"r"},{t:"Última",w:46,al:"r"},{t:"Tend.",w:40,al:"r"}],
+   byM.map(function(o){var a=agg(o.A),best=Math.max.apply(null,o.A.map(function(b){return b.mean})),last=o.A[o.A.length-1].mean,first=o.A[0].mean;
+    return[o.m[0],String(a.n),String(a.reps),{t:pc(a.mean),b:true},pc(a.perf),pc(a.fail),pc(best),pc(last),o.A.length>1?trendTxt(last-first):{t:"-"}]}));
+  P.txt(M,y+2,"Media en escala 0-50-100 %. Tend. = diferencia (puntos) entre el último y el primer benchmark de cada medición.",7,0,"#777777");y-=14;
+  // Barras
+  h2("Media por medición");
+  var bx=M+150,bw=W-M-bx-50;need(byM.length*16+24);
+  P.stk("#d7dde5");P.lw(0.5);[0,50,100].forEach(function(v){var x=bx+bw*v/100;P.line(x,y+8,x,y-byM.length*16+4);P.ctxt(x,y-byM.length*16-6,v+" %",7,0,"#777777")});
+  byM.forEach(function(o){var a=agg(o.A);P.txt(M,y-2,o.m[0],8.5);P.fill(o.m[1]==="ind"?"#1f6feb":o.m[1]==="c2"?"#7b4bd6":"#e08a00");P.rect(bx,y-4,Math.max(1,bw*a.mean/100),10,"f");P.txt(bx+bw*a.mean/100+4,y-2,pc(a.mean),8,1);y-=16});y-=18;
+  P.fill("#1f6feb");P.rect(M,y,8,8,"f");P.txt(M+12,y+1,"Tiro individual",7.5);P.fill("#7b4bd6");P.rect(M+85,y,8,8,"f");P.txt(M+97,y+1,"Combinado de 2",7.5);P.fill("#e08a00");P.rect(M+170,y,8,8,"f");P.txt(M+182,y+1,"Combinado de 4",7.5);y-=20;
+  // Rotación y auxiliares
+  h2("Por rotación y auxiliares");
+  var rotR=BM_ROT.map(function(r){var A=L.filter(function(b){return b.rot===r});return A.length?[r,A]:null}).filter(Boolean);
+  var auxR=BM_AUX.map(function(r){var A=L.filter(function(b){return b.aux===r});return A.length?[auxS(r),A]:null}).filter(Boolean);
+  var rows=[];rotR.forEach(function(r){var a=agg(r[1]);rows.push([{t:"Rotación",c:"#777777"},r[0],String(a.n),String(a.reps),{t:pc(a.mean),b:true},pc(a.perf),pc(a.fail)])});
+  auxR.forEach(function(r){var a=agg(r[1]);rows.push([{t:"Auxiliares",c:"#777777"},r[0],String(a.n),String(a.reps),{t:pc(a.mean),b:true},pc(a.perf),pc(a.fail)])});
+  table([{t:"",w:70},{t:"Opción",w:150},{t:"Bench.",w:50,al:"r"},{t:"Rep.",w:50,al:"r"},{t:"Media",w:62,al:"r"},{t:"Perfectas",w:66,al:"r"},{t:"Fallos",w:62,al:"r"}],rows);
+  // Detalle por medición
+  byM.forEach(function(o){var A=o.A,a=agg(A);
+   need(A.length>1?200:90);h2(o.m[0]+"  ·  "+BM_TYPE[o.m[1]]);
+   P.txt(M,y,A.length+(A.length===1?" benchmark":" benchmarks")+" · "+a.reps+" repeticiones · media "+pc(a.mean)+" · perfectas "+pc(a.perf)+" · fallos "+pc(a.fail),8.5,0,"#333333");y-=16;
+   if(A.length>1){var gh=110,gx=M+28,gw=W-2*M-40,top=y,bot=y-gh,mx=A.length-1;
+    P.stk("#e1e6ed");P.lw(0.5);[0,25,50,75,100].forEach(function(v){var yy=bot+gh*v/100;P.line(gx,yy,gx+gw,yy);P.rtxt(gx-4,yy-2.5,v+"%",7,0,"#777777")});
+    var pts=A.map(function(b,k){return[gx+(mx?k*gw/mx:gw/2),bot+gh*b.mean/100]});
+    P.stk("#1f6feb");P.lw(1.6);cur.push(pts.map(function(p,k){return fx(p[0])+" "+fx(p[1])+(k?" l":" m")}).join(" ")+" S");
+    var step=Math.max(1,Math.ceil(A.length/14));
+    pts.forEach(function(p,k){P.fill(k===pts.length-1?"#d62828":"#1f6feb");P.circ(p[0],p[1],2.6);
+     if(k%step===0||k===pts.length-1){P.ctxt(p[0],p[1]+5,String(Math.round(A[k].mean)),7,1,"#333333");P.ctxt(p[0],bot-11,dt(A[k].date).slice(0,5),6.5,0,"#777777")}});
+    y=bot-26}
+   table([{t:"Fecha",w:52},{t:"Lugar",w:80},{t:"Rotación",w:66},{t:"Auxiliares",w:92},{t:"Rep.",w:30,al:"r"},{t:"0",w:24,al:"r"},{t:"1",w:24,al:"r"},{t:"2",w:24,al:"r"},{t:"Puntos",w:52,al:"r"},{t:"Media",w:48,al:"r"}],
+    A.map(function(b){return[dt(b.date),b.place||"",rotS(b),auxS(b.aux),String(b.reps),String(b.n0),String(b.n1),String(b.n2),b.pts+"/"+b.maxPts,{t:pc(b.mean),b:true}]}),{rh:13,sz:7.6})});
+ }
+ // Montaje del PDF
+ var objs=[],n=pages.length;objs[1]="<</Type/Catalog/Pages 2 0 R>>";
+ var kids=[];for(var i=0;i<n;i++)kids.push((5+2*i)+" 0 R");objs[2]="<</Type/Pages/Kids["+kids.join(" ")+"]/Count "+n+">>";
+ objs[3]="<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>";objs[4]="<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>";
+ pages.forEach(function(c,i){c.push("0.45 0.45 0.45 rg BT /F1 6.5 Tf 30 18 Td ("+wa(COPY)+") Tj ET","0.45 0.45 0.45 rg BT /F1 6.5 Tf 545 18 Td ("+(i+1)+"/"+n+") Tj ET");var st=c.join("\n");
+  objs[5+2*i]="<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents "+(6+2*i)+" 0 R>>";
+  objs[6+2*i]="<</Length "+st.length+">>\nstream\n"+st+"\nendstream"});
+ var out="%PDF-1.4\n",offs=[];for(var k=1;k<objs.length;k++){offs[k]=out.length;out+=k+" 0 obj\n"+objs[k]+"\nendobj\n"}
+ var xr=out.length;out+="xref\n0 "+objs.length+"\n0000000000 65535 f \n";for(var k=1;k<objs.length;k++)out+=("0000000000"+offs[k]).slice(-10)+" 00000 n \n";
+ out+="trailer\n<</Size "+objs.length+"/Root 1 0 R/Info <</Author (Mikel Unanue)/Title (Benchmark - "+wa(who.name||"")+")/Subject ("+wa(COPY)+")>>>>\nstartxref\n"+xr+"\n%%EOF";
+ var u=new Uint8Array(out.length);for(var j=0;j<out.length;j++)u[j]=out.charCodeAt(j)&255;
+ var nm="Benchmark_"+String(who.name||"informe").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\w]+/g,"_")+"_"+now.toISOString().slice(0,10)+".pdf";
+ return{blob:new Blob([u],{type:"application/pdf"}),name:nm,bin:out}}
+function bmPdfShare(list,who){var r=bmPdf(list,who),file=new File([r.blob],r.name,{type:"application/pdf"});
+ if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file],title:"Informe de Benchmark"}).catch(function(e){if(e&&e.name!=="AbortError")dl(r.blob,r.name)});else dl(r.blob,r.name)}
+function bmWho(){var d=BM.d||{},c=GATE.cache()||{};return{name:d.name||c.name||c.email||"",club:d.club||c.club||""}}
 /*XLSX-START*/
 var CT=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 function crc(b){var c=0xFFFFFFFF;for(var i=0;i<b.length;i++)c=CT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
@@ -1886,7 +2485,7 @@ loadInfo();draw();drawEnds();showStart();
 // ---------- Acceso con cuenta (Firebase): registro, aprobación por el administrador y panel de usuarios ----------
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signInWithPopup,signInWithRedirect,getRedirectResult,GoogleAuthProvider,sendPasswordResetEmail,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,updateDoc,collection,getDocs,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,collection,getDocs,serverTimestamp,increment,arrayUnion,Timestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const cfg={apiKey:"AIzaSyBgCKT-l02SUBqXum4NTpPwTS7MjQNrjMY",authDomain:"stats-curling.firebaseapp.com",projectId:"stats-curling",storageBucket:"stats-curling.firebasestorage.app",messagingSenderId:"552928708878",appId:"1:552928708878:web:1b62affd94e10cb04bef5f"};
 const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);auth.languageCode="es";window.FBOK=true;
 const G=window.GATE,$=id=>document.getElementById(id);
@@ -1895,19 +2494,31 @@ let REG=null;
 const errTxt=e=>({"auth/invalid-credential":"Correo o contraseña incorrectos.","auth/wrong-password":"Correo o contraseña incorrectos.","auth/user-not-found":"No hay ninguna cuenta con ese correo.","auth/invalid-email":"El correo no es válido.",
  "auth/email-already-in-use":"Ya existe una cuenta con ese correo. Entra con él o recupera la contraseña.","auth/weak-password":"La contraseña debe tener al menos 6 caracteres.","auth/network-request-failed":"Sin conexión a internet. Inténtalo cuando tengas conexión.",
  "auth/too-many-requests":"Demasiados intentos. Espera unos minutos.","auth/popup-closed-by-user":"Has cerrado la ventana de Google antes de terminar."}[e&&e.code]||("No se ha podido completar ("+(e&&e.code||e)+")."));
-async function profile(u,d){await setDoc(doc(db,"users",u.uid),{email:u.email,name:d.name,club:d.club,role:d.role,status:isAdmin(u)?"approved":"pending",createdAt:serverTimestamp(),lastSeen:serverTimestamp(),privacyAt:serverTimestamp()})}
+async function profile(u,d){await setDoc(doc(db,"users",u.uid),{email:u.email,name:d.name,club:d.club,role:d.role,status:isAdmin(u)?"approved":(G.mode==="bench"?"pendbench":"pending"),createdAt:serverTimestamp(),lastSeen:serverTimestamp(),privacyAt:serverTimestamp()})}
+// Estado de la cuenta → la puerta decide según la zona (Estadísticas o Benchmark)
 async function check(u){
- if(!u){G.clear();G.view("login");return}
+ if(!u){G.route(null,null);return}
  try{const ref=doc(db,"users",u.uid);let s=await getDoc(ref);
   if(!s.exists()){
    if(REG){await profile(u,REG);REG=null;s=await getDoc(ref)}
-   else if(isAdmin(u)){await profile(u,{name:u.displayName||"Administrador",club:"",role:"Administrador"});s=await getDoc(ref)}
-   else{G.view("prof");$("gp-name").value=u.displayName||"";$("gp-mail").textContent=u.email;return}}
-  const d=s.data();
-  if(d.status==="approved"){G.enter(u,d,isAdmin(u));updateDoc(ref,{lastSeen:serverTimestamp()}).catch(()=>{})}
-  else if(d.status==="pending"){G.clear();G.view("wait");$("gw-mail").textContent=u.email}
-  else{G.clear();G.view("no",d.status==="rejected"?"Tu solicitud no ha sido aprobada.":"Tu acceso está desactivado.")}
- }catch(e){const c=G.cache();if(c&&c.uid===u.uid&&c.status==="approved")G.enter(u,c,isAdmin(u));else G.view("login","No se ha podido comprobar tu acceso. Revisa la conexión a internet.")}}
+   else if(isAdmin(u)){await profile(u,{name:u.displayName||"Administrador",club:"",role:"Administrador"});s=await getDoc(ref)}}
+  G.route(u,s.exists()?s.data():null,null,isAdmin(u))
+ }catch(e){G.route(u,null,"offline",isAdmin(u))}}
+// Registro de uso: dispositivo (código anónimo), aperturas y días con actividad
+const APPV="v23";
+function devId(){let k=null;try{k=localStorage.getItem("statsCurlingDev");if(!k){k="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("statsCurlingDev",k)}}catch(e){k="sin-id"}return k}
+function devInfo(){const ua=navigator.userAgent||"",tp=navigator.maxTouchPoints||0;let pl="Otro";
+ if(/iPhone|iPod/.test(ua))pl="iPhone";else if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1))pl="iPad";else if(/Android/.test(ua))pl=/Mobile/.test(ua)?"Android (móvil)":"Android (tableta)";
+ else if(/Windows/.test(ua))pl="Windows";else if(/Macintosh|Mac OS X/.test(ua))pl="Mac";else if(/CrOS/.test(ua))pl="Chromebook";else if(/Linux/.test(ua))pl="Linux";
+ const br=/Edg\//.test(ua)?"Edge":/SamsungBrowser/.test(ua)?"Samsung Internet":/OPR\//.test(ua)?"Opera":/CriOS|Chrome\//.test(ua)?"Chrome":/FxiOS|Firefox\//.test(ua)?"Firefox":/Safari\//.test(ua)?"Safari":"Otro";
+ const inst=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;return{platform:pl,browser:br,installed:!!inst}}
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+async function track(u){const id=devId(),inf=devInfo(),uref=doc(db,"users",u.uid),dref=doc(db,"users",u.uid,"devices",id);
+ let first=false;try{first=!(await getDoc(dref)).exists()}catch(e){}
+ const dv={platform:inf.platform,browser:inf.browser,installed:inf.installed,lastSeen:serverTimestamp(),opens:increment(1),appVersion:APPV};if(first)dv.firstSeen=serverTimestamp();
+ await setDoc(dref,dv,{merge:true});
+ await setDoc(doc(db,"users",u.uid,"days",today()),{n:increment(1),devs:arrayUnion(id),last:serverTimestamp()},{merge:true});
+ await updateDoc(uref,{lastSeen:serverTimestamp(),opens:increment(1),devs:arrayUnion(id),lastDev:inf})}
 onAuthStateChanged(auth,check);
 getRedirectResult(auth).catch(e=>G.msg(errTxt(e)));
 const busy=(b,on)=>{b.disabled=on};
@@ -1922,28 +2533,92 @@ $("gr-go").onclick=async function(){G.msg("");const d=G.form("gr");if(!d)return;
  busy(this,true);REG=d;try{await createUserWithEmailAndPassword(auth,m,pw)}catch(e){REG=null;G.msg(errTxt(e))}busy(this,false)};
 $("gp-go").onclick=async function(){G.msg("");const d=G.form("gp");if(!d)return;busy(this,true);try{await profile(auth.currentUser,d);await check(auth.currentUser)}catch(e){G.msg(errTxt(e))}busy(this,false)};
 $("gw-again").onclick=()=>check(auth.currentUser);
+$("gs-go").onclick=async function(){this.disabled=true;try{await updateDoc(doc(db,"users",auth.currentUser.uid),{status:G.D&&G.D.status==="pendbench"?"pending":"benchpend"});await check(auth.currentUser)}catch(e){G.msg(errTxt(e))}this.disabled=false};
+// Funciones para el Benchmark (las usa la parte normal de la app)
+window.FBX={
+ track:()=>auth.currentUser&&track(auth.currentUser).catch(()=>{}),
+ idToken:()=>auth.currentUser?auth.currentUser.getIdToken():Promise.reject("sin-sesion"),
+ saveProfile:async(v)=>{await updateDoc(doc(db,"users",auth.currentUser.uid),v)},
+ saveBench:async(b)=>{const u=auth.currentUser;await setDoc(doc(db,"users",u.uid,"bench",b.id),Object.assign({},b,{createdAt:serverTimestamp()}));await updateDoc(doc(db,"users",u.uid),{benchN:increment(1),lastBench:serverTimestamp()})},
+ benchOf:async(uid)=>{const qs=await getDocs(collection(db,"users",uid,"bench")),L=[];qs.forEach(s=>{const x=s.data();delete x.createdAt;L.push(x)});return L},
+ listBench:async()=>{const u=auth.currentUser,qs=await getDocs(collection(db,"users",u.uid,"bench")),L=[];qs.forEach(s=>{const x=s.data();delete x.createdAt;L.push(x)});return L},
+ config:async()=>{const s=await getDoc(doc(db,"config","app"));return s.exists()?s.data():{}},
+ setConfig:async(v)=>{await setDoc(doc(db,"config","app"),v,{merge:true})},
+ allBench:async()=>{const qs=await getDocs(collection(db,"users")),U=[];qs.forEach(s=>U.push(Object.assign({id:s.id},s.data())));const R=[];
+  await Promise.all(U.map(async x=>{const b=await getDocs(collection(db,"users",x.id,"bench"));b.forEach(s=>{const y=s.data();R.push(Object.assign({uname:x.name||"",uemail:x.email||"",uclub:x.club||""},y))})}));return R}};
+if(window.BENCHREADY)window.BENCHREADY();
 document.querySelectorAll(".g-out").forEach(b=>b.onclick=()=>{G.clear();signOut(auth)});
 // Panel de usuarios (solo administrador)
-const ST={pending:"Pendiente",approved:"Aprobado",rejected:"Rechazado",disabled:"Desactivado"};
-const fd=t=>t&&t.toDate?t.toDate().toLocaleDateString("es-ES"):"";
+const BO=x=>["bench","pendbench","benchpend"].includes(x.status);
+const ST={pending:"Pendiente",approved:"Aprobado",rejected:"Rechazado",disabled:"Desactivado",bench:"Solo Benchmark",pendbench:"Pendiente (Benchmark)",benchpend:"Benchmark · pide Estadísticas"},PLANS=window.PLANS;
+const tsd=t=>t&&t.toDate?t.toDate():(t&&t.seconds?new Date(t.seconds*1000):null);
+const fd=t=>{const d=tsd(t);return d?d.toLocaleDateString("es-ES"):""};
+const fdt=t=>!tsd(t)?"":tsd(t).toLocaleString("es-ES",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+const devTxt=v=>v?(v.platform||"")+(v.browser?" · "+v.browser:"")+(v.installed?" · app instalada":" · navegador"):"";
+async function devList(uid){const qs=await getDocs(collection(db,"users",uid,"devices"));const L=[];qs.forEach(s=>L.push(Object.assign({id:s.id},s.data())));L.sort((a,c)=>((c.lastSeen&&c.lastSeen.seconds)||0)-((a.lastSeen&&a.lastSeen.seconds)||0));return L}
+async function dayList(uid){const qs=await getDocs(collection(db,"users",uid,"days"));const L=[];qs.forEach(s=>L.push(Object.assign({day:s.id},s.data())));L.sort((a,c)=>a.day<c.day?1:-1);return L}
 async function users(){const b=$("uab");b.innerHTML='<div class="msg">Cargando…</div>';
  try{const qs=await getDocs(collection(db,"users"));const L=[];qs.forEach(s=>L.push(Object.assign({id:s.id},s.data())));
-  const ord={pending:0,approved:1,disabled:2,rejected:3};L.sort((a,c)=>(ord[a.status]-ord[c.status])||((c.createdAt&&c.createdAt.seconds||0)-(a.createdAt&&a.createdAt.seconds||0)));
-  const np=L.filter(x=>x.status==="pending").length;
-  b.innerHTML='<div class="msg">'+L.length+' usuarios · <b>'+np+' pendientes</b> · '+L.filter(x=>x.status==="approved").length+' aprobados</div>';
+  const ord={pending:0,pendbench:0,benchpend:0,approved:1,bench:2,disabled:3,rejected:4};L.sort((a,c)=>(ord[a.status]-ord[c.status])||((c.createdAt&&c.createdAt.seconds||0)-(a.createdAt&&a.createdAt.seconds||0)));
+  const np=L.filter(x=>x.status==="pending"||x.status==="pendbench"||x.status==="benchpend").length;
+  b.innerHTML='<div class="msg">'+L.length+' usuarios · <b>'+np+' pendientes</b> · '+L.filter(x=>x.status==="approved").length+' aprobados · '+L.filter(x=>x.status==="bench"||x.status==="benchpend").length+' solo Benchmark</div>';
   L.forEach(x=>{const d=document.createElement("div");d.className="hitem";const e=G.esc;
-   d.innerHTML='<div class="hs">'+e(x.name||"(sin nombre)")+' <span class="ust u-'+x.status+'">'+(ST[x.status]||x.status)+'</span></div><div class="hm">'+[x.email,x.club,x.role].filter(Boolean).map(e).join(" · ")+'<br>Alta: '+fd(x.createdAt)+(x.lastSeen?' · Último acceso: '+fd(x.lastSeen):'')+'</div><div class="hb"></div>';
+   const nd=(x.devs||[]).length;
+   const ut=x.until&&x.until.toDate?x.until.toDate():(x.until&&x.until.seconds?new Date(x.until.seconds*1000):null),ud=ut?Math.ceil((ut-Date.now())/86400000):null,
+    accTx=x.email===G.ADMIN?"":(x.plan||ut?'<br>🔑 Plan: <b>'+e(PLANS[x.plan]||"—")+'</b> · '+(ut?(ud<0?'<span class="acc-bad">caducado el '+fd(x.until)+'</span>':ud<=15?'<span class="acc-warn">hasta '+fd(x.until)+' (quedan '+ud+' días)</span>':'<span class="acc-ok">hasta '+fd(x.until)+'</span>'):'sin caducidad'):'<br>🔑 Sin plan asignado (acceso sin caducidad)');
+   d.innerHTML='<div class="hs">'+(x.avatar?'<img class="uav" src="'+e(x.avatar)+'">':'')+e(x.name||"(sin nombre)")+' <span class="ust u-'+x.status+'">'+(ST[x.status]||x.status)+'</span>'+(ut&&ud<0&&x.email!==G.ADMIN?' <span class="ust u-rejected">Caducado</span>':'')+'</div><div class="hm">'+[x.email,x.club,x.role].filter(Boolean).map(e).join(" · ")+'<br>Alta: '+fd(x.createdAt)+(x.lastSeen?' · Último acceso: '+fdt(x.lastSeen):'')+
+    '<br>📱 '+nd+(nd===1?' dispositivo':' dispositivos')+' · '+(x.opens||0)+((x.opens||0)===1?' acceso':' accesos')+(x.lastDev?' · último desde '+e(devTxt(x.lastDev)):'')+'<br>🎯 '+(x.benchN||0)+((x.benchN||0)===1?' benchmark':' benchmarks')+(x.lastBench?' · último: '+fdt(x.lastBench):'')+(BO(x)?'':accTx)+'</div>'+(nd?'<button class="udev">Ver dispositivos y días ▾</button><div class="udl hide"></div>':'')+((x.benchN||0)?'<button class="udev ubpdf">📄 Informe de Benchmark (PDF)</button>':'')+'<div class="hb"></div>';
+   const ub=d.querySelector(".udev:not(.ubpdf)");if(ub)ub.onclick=async()=>{const box=d.querySelector(".udl");if(!box.classList.contains("hide")){box.classList.add("hide");ub.textContent="Ver dispositivos y días ▾";return}
+    box.classList.remove("hide");ub.textContent="Ocultar ▴";box.innerHTML='<div class="xt">Cargando…</div>';
+    try{const [dl,dy]=await Promise.all([devList(x.id),dayList(x.id)]);
+     box.innerHTML='<table class="dtab"><tr><th>Dispositivo</th><th>Accesos</th><th>Primer uso</th><th>Último</th></tr>'+dl.map(v=>'<tr><td>'+e(devTxt(v))+(v.appVersion?' <small>('+e(v.appVersion)+')</small>':'')+'</td><td>'+(v.opens||0)+'</td><td>'+fd(v.firstSeen)+'</td><td>'+fdt(v.lastSeen)+'</td></tr>').join("")+'</table>'+
+      '<div class="xt" style="margin-top:6px">Días con actividad ('+dy.length+'): '+dy.slice(0,30).map(z=>z.day.split("-").reverse().join("/")+' ('+(z.n||0)+')').join(" · ")+(dy.length>30?" …":"")+'</div>'}
+    catch(err){box.innerHTML='<div class="xt">No se ha podido cargar: '+e(err.code||String(err))+'</div>'}};
    const hb=d.querySelector(".hb"),add=(t,st,cls)=>{const k=document.createElement("button");k.textContent=t;if(cls)k.className=cls;k.onclick=async()=>{k.disabled=true;try{await updateDoc(doc(db,"users",x.id),{status:st,updatedAt:serverTimestamp()});users()}catch(err){alertMsg(err)}};hb.appendChild(k)};
+   if(x.email!==G.ADMIN&&x.status!=="rejected"&&!BO(x)){const ac=document.createElement("div");ac.className="uacc";
+    const iso=t=>t?t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"):"";
+    ac.innerHTML='<div class="lbl" style="margin-top:0">Acceso</div><div class="row"><div><select class="ap">'+Object.keys(PLANS).map(k=>'<option value="'+k+'"'+((x.plan||"")===k?" selected":"")+'>'+PLANS[k]+'</option>').join("")+'</select></div><div><input type="date" class="au" value="'+iso(ut)+'"></div></div>'+
+     '<div class="qb"><button data-q="14">Prueba 14 días</button><button data-q="m1">+1 mes</button><button data-q="y1">+1 año</button><button data-q="0">Sin caducidad</button><button class="pri" data-q="save">Guardar</button></div><div class="xt am"></div>';
+    const ap=ac.querySelector(".ap"),au=ac.querySelector(".au"),am=ac.querySelector(".am");
+    ac.querySelectorAll("button").forEach(k=>k.onclick=async()=>{const q=k.dataset.q;
+     if(q==="14"){const t=new Date();t.setDate(t.getDate()+14);au.value=iso(t);ap.value="prueba";am.textContent="Pulsa Guardar para aplicar.";return}
+     if(q==="m1"||q==="y1"){const base=au.value?new Date(au.value+"T23:59:59"):new Date(),t=base<new Date()?new Date():base;if(q==="m1")t.setMonth(t.getMonth()+1);else t.setFullYear(t.getFullYear()+1);au.value=iso(t);am.textContent="Pulsa Guardar para aplicar.";return}
+     if(q==="0"){au.value="";am.textContent="Pulsa Guardar para aplicar.";return}
+     k.disabled=true;try{await updateDoc(doc(db,"users",x.id),{plan:ap.value,until:au.value?Timestamp.fromDate(new Date(au.value+"T23:59:59")):null,updatedAt:serverTimestamp()});users()}catch(err){alertMsg(err);k.disabled=false}});
+    d.insertBefore(ac,hb)}
+   const bp=d.querySelector(".ubpdf");if(bp)bp.onclick=async()=>{bp.disabled=true;try{const L=await window.FBX.benchOf(x.id);window.bmPdfShare(L,{name:x.name||x.email,club:x.club||""})}catch(err){alertMsg(err)}bp.disabled=false};
    if(x.email===G.ADMIN)hb.innerHTML='<div class="xt">Administrador</div>';
-   else if(x.status==="pending"){add("✓ Aprobar","approved","pri");add("Rechazar","rejected","del")}
+   else if(x.status==="pending"){add("✓ Aprobar (Estadísticas + Benchmark)","approved","pri");add("Solo Benchmark","bench");add("Rechazar","rejected","del")}
+   else if(x.status==="pendbench"){add("✓ Aprobar Benchmark","bench","pri");add("Aprobar también Estadísticas","approved");add("Rechazar","rejected","del")}
+   else if(x.status==="benchpend"){add("✓ Dar acceso a Estadísticas","approved","pri");add("Rechazar Estadísticas","bench");add("Desactivar","disabled","del")}
    else if(x.status==="approved")add("Desactivar","disabled","del");
+   else if(x.status==="bench"){add("Dar acceso a Estadísticas","approved","pri");add("Desactivar","disabled","del")}
    else add("Reactivar","approved","pri");
    b.appendChild(d)})}
  catch(err){b.innerHTML='<div class="msg">No se ha podido cargar la lista: '+G.esc(err.code||String(err))+'. Comprueba la conexión y que las reglas de Firestore están publicadas.</div>'}}
 function alertMsg(err){$("uab").insertAdjacentHTML("afterbegin",'<div class="msg" style="color:var(--bad)">No se ha podido cambiar: '+G.esc(err.code||String(err))+'</div>')}
-$("uadm").onclick=$("uadm2").onclick=()=>{$("uadmv").className="";document.body.style.overflow="hidden";users()};
+$("uadm").onclick=$("uadm2").onclick=()=>{$("uadmv").className="";document.body.style.overflow="hidden";users();cfgLoad()};
 $("uaclose").onclick=()=>{$("uadmv").className="hide";document.body.style.overflow=""};
 $("uarefresh").onclick=users;
+async function cfgLoad(){try{const c=await window.FBX.config();$("uaurl").value=c.benchUrl||"";try{localStorage.setItem("statsCurlingBenchUrl",c.benchUrl||"")}catch(e){}}catch(e){}}
+$("uaurlok").onclick=async function(){const v=$("uaurl").value.trim();if(v&&!/^https:\/\/script\.google\.com\//.test(v)){$("uaurlm").textContent="La dirección debe empezar por https://script.google.com/";return}
+ try{await window.FBX.setConfig({benchUrl:v});localStorage.setItem("statsCurlingBenchUrl",v);$("uaurlm").textContent="✓ Guardada. Los benchmarks se enviarán a la hoja."}catch(e){$("uaurlm").textContent="No se ha podido guardar: "+(e.code||e)}};
+// Exportar a Excel: usuarios, dispositivos y días con actividad
+$("uaxl").onclick=async function(){const b=this;b.disabled=true;const t0=b.textContent;b.textContent="Preparando…";
+ try{const qs=await getDocs(collection(db,"users"));const U=[];qs.forEach(s=>U.push(Object.assign({id:s.id},s.data())));
+  const D=await Promise.all(U.map(x=>devList(x.id))),Y=await Promise.all(U.map(x=>dayList(x.id)));const L="ABCDEFGHIJKLMNOPQRSTU";
+  const mk=(head,rowsArr,cols)=>{const R={1:{}};head.forEach((h,i)=>R[1][i]={v:h,s:1});rowsArr.forEach((r,k)=>{R[k+2]={};r.forEach((v,i)=>{if(v!==""&&v!=null)R[k+2][i]={v:v,s:0}})});
+   return'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols>'+cols.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join("")+'</cols><sheetData>'+rowsXml(R,L)+'</sheetData></worksheet>'};
+  const accSt=x=>{if(x.email===G.ADMIN)return"Administrador";const t=x.until&&x.until.toDate?x.until.toDate():(x.until&&x.until.seconds?new Date(x.until.seconds*1000):null);if(!t)return"Sin caducidad";const dd=Math.ceil((t-Date.now())/86400000);return dd<0?"Caducado":dd<=15?"Caduca en "+dd+" días":"Vigente"};
+  const s1=mk(["Nombre","Correo","Club o federación","Función","Estado","Plan","Acceso hasta","Situación del acceso","Alta","Último acceso","Accesos","Dispositivos","Último dispositivo","Benchmarks","Último benchmark"],U.map((x,i)=>[x.name||"",x.email||"",x.club||"",x.role||"",ST[x.status]||x.status||"",BO(x)?"":(PLANS[x.plan||""]||""),fd(x.until),BO(x)?(ST[x.status]||""):accSt(x),fd(x.createdAt),fdt(x.lastSeen),x.opens||0,D[i].length,devTxt(x.lastDev),x.benchN||0,fdt(x.lastBench)]),[26,30,24,16,14,14,13,18,12,18,10,12,36,12,18]);
+  const r2=[];U.forEach((x,i)=>D[i].forEach(v=>r2.push([x.name||"",x.email||"",v.platform||"",v.browser||"",v.installed?"Instalada":"Navegador",v.opens||0,fd(v.firstSeen),fdt(v.lastSeen),v.appVersion||""])));
+  const s2=mk(["Nombre","Correo","Dispositivo","Navegador","Uso","Accesos","Primer uso","Último uso","Versión app"],r2,[26,30,20,16,12,10,12,18,12]);
+  const r3=[];U.forEach((x,i)=>Y[i].forEach(z=>r3.push([x.name||"",x.email||"",z.day.split("-").reverse().join("/"),z.n||0,(z.devs||[]).length])));
+  const s3=mk(["Nombre","Correo","Día","Accesos","Dispositivos"],r3,[26,30,12,10,12]);
+  const BB=await window.FBX.allBench();BB.sort((p,q)=>(p.date||"")<(q.date||"")?1:-1);
+  const s4=mk(["Deportista","Correo","Club","Fecha","Lugar","Rotación","In-turn","Out-turn","Auxiliares","Medición","Tipo","Repeticiones","Resultado 0","Resultado 1","Resultado 2","Puntos","Puntos máx.","% perfectas","% parciales","% fallos","Media %"],BB.map(b=>[b.uname,b.uemail,b.uclub,b.date?b.date.split("-").reverse().join("/"):"",b.place||"",b.rot||"",b.inN||"",b.outN||"",b.aux||"",b.meas||"",b.typeTxt||"",b.reps,b.n0,b.n1,b.n2,b.pts,b.maxPts,b.perfectPct,b.partPct,b.failPct,b.mean]),[22,28,18,11,16,10,8,8,22,22,14,11,10,10,10,8,9,10,10,9,9]);
+  dl(xlsxPack([{name:"Usuarios",xml:s1},{name:"Dispositivos",xml:s2},{name:"Días con actividad",xml:s3},{name:"Benchmarks",xml:s4}]),"Usuarios_Stats_Curling_"+today()+".xlsx")}
+ catch(err){alertMsg(err)}b.disabled=false;b.textContent=t0};
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body>
