@@ -1444,7 +1444,8 @@ function histItem(o,curId,pre){
 function histAct(a,o,btn){
  if(a==="open"){if(o.id!==S.id)archiveCurrent();S=JSON.parse(JSON.stringify(o));migrateS();save();loadInfo();draw();drawEnds();$("hist").className="hide";$("start").className="hide";document.body.style.overflow="";showTab("tiros");return}
  if(a==="exp"){exportMatch(o);return}
- if(a==="del"){arm(btn,function(){if(o.id!==S.id)matchAtts(o).forEach(function(a){mDel(a.id)});HIST=HIST.filter(function(x){return x.id!==o.id});saveHist();histDraw()});return}
+ if(a==="del"){arm(btn,function(){var cur=o.id===S.id;matchAtts(cur?S:o).forEach(function(a){mDel(a.id)});HIST=HIST.filter(function(x){return x.id!==o.id});saveHist();
+  if(cur){var md=S.mode;S=fresh();S.mode=md;migrateS();save();loadInfo();draw();drawEnds();showStart()}histDraw()});return}
  if(a==="zip"){attZip(o);return}
  var go=function(){if(a==="xl")withMatch(o,function(){dl(buildXlsx(S),mFile(o,"xlsx"))});else askPhotos(o,function(){pdfFor(o,mFile(o,"pdf"))})};
  var n=(o.shots||[]).filter(function(s){return s.otras}).length;
@@ -1577,7 +1578,7 @@ $("cfsave").onclick=function(){var nm=$("cf-name").value.trim(),rr=parseInt($("c
  if(!CF.c){if(CF.from==="start"){compSelects();$("scomp").value=c.id;$("sphw").className=""}
   else if(CF.from==="partido"){S.compId=c.id;S.info.tipo=nm;S.phase=S.phase||"RR";save();archiveCurrent()}}
  save();compSelects();cformClose();if($("hist").className!=="hide")histDraw()};
-$("cfdel").onclick=function(){var c=CF.c;if(!c)return;arm($("cfdel"),function(){HIST.forEach(function(o){if(o.compId===c.id)delete o.compId});if(S.compId===c.id){delete S.compId;save()}
+$("cfdel").onclick=function(){var c=CF.c;if(!c)return;arm($("cfdel"),function(){HIST.forEach(function(o){if(o.compId===c.id){delete o.compId;if(o.info)o.info.tipo=""}});if(S.compId===c.id){delete S.compId;S.info.tipo="";save()}
  COMPS=COMPS.filter(function(x){return x.id!==c.id});saveComps();saveHist();compSelects();cformClose();histDraw()})};
 // Partidos de una competición, ordenados por fecha
 function dkey(f){var m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(f||"");return m?m[3]+("0"+m[2]).slice(-2)+("0"+m[1]).slice(-2):"99999999"}
@@ -2051,7 +2052,7 @@ $("bmsend").onclick=function(){var f=BM.f,r=parseInt(f.reps,10)||0,s=(f.n[0]||0)
  if(f.rot==="Ambas"&&r%2){dialog("Repeticiones","Con rotación «Ambas» se hacen las mismas in-turn que out-turn, así que las repeticiones deben ser un número par.",[{t:"Entendido",v:1,pri:true}]);return}
  if(s!==r){dialog("Los resultados no cuadran","Has puesto "+r+" repeticiones, pero los resultados (0, 1 y 2) suman "+s+". Revisa los números antes de enviar.",[{t:"Revisar",v:1,pri:true}]);return}
  var b=bmCalc({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:f.date,place:f.place.trim(),rot:f.rot,inN:f.rot==="Ambas"?r/2:(f.rot==="In-turn"?r:0),outN:f.rot==="Ambas"?r/2:(f.rot==="Out-turn"?r:0),
-  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v25",at:Date.now(),sent:{fs:false,sheet:false}});
+  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v26",at:Date.now(),sent:{fs:false,sheet:false}});
  var L=bmLocal();L.unshift(b);bmSetLocal(L);BM.hist=L;
  var keep={place:f.place,date:f.date,rot:f.rot,aux:f.aux};BM.f=bmFresh();Object.assign(BM.f,keep);
  bmShow(b);bmFlush()};
@@ -2505,7 +2506,7 @@ async function check(u){
   G.route(u,s.exists()?s.data():null,null,isAdmin(u))
  }catch(e){G.route(u,null,"offline",isAdmin(u))}}
 // Registro de uso: dispositivo (código anónimo), aperturas y días con actividad
-const APPV="v25";
+const APPV="v26";
 function devId(){let k=null;try{k=localStorage.getItem("statsCurlingDev");if(!k){k="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("statsCurlingDev",k)}}catch(e){k="sin-id"}return k}
 function devInfo(){const ua=navigator.userAgent||"",tp=navigator.maxTouchPoints||0;let pl="Otro";
  if(/iPhone|iPod/.test(ua))pl="iPhone";else if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1))pl="iPad";else if(/Android/.test(ua))pl=/Mobile/.test(ua)?"Android (móvil)":"Android (tableta)";
